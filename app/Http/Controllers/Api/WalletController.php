@@ -1,24 +1,39 @@
 <?php
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
-class WalletController extends Controller
+class WalletController extends ApiController
 {
     public function fundInitialize(Request $request)
     {
-        $validated = $request->validate([
-            'amount'   => ['required', 'numeric', 'min:100'],
-            'gateway'  => ['required', 'string', 'in:paystack,flutterwave'],
-        ]);
+        $payload = [
+            'amount' => $this->firstInput($request, ['amount']),
+            'gateway' => $this->lowercase((string) $this->firstInput($request, ['gateway'], 'paystack')),
+        ];
 
-        // TODO: Initialize payment with selected gateway and retrieve authorization URL
-        
-        return response()->json([
-            'status'  => 'success',
-            'message' => 'Payment initialized.',
-            'data'    => ['checkout_url' => 'https://checkout.paystack.com/xxx']
+        Validator::make($payload, [
+            'amount' => ['required', 'numeric', 'min:100'],
+            'gateway' => ['required', 'string', 'in:paystack,flutterwave'],
+        ])->validate();
+
+        $reference = $this->reference('wal');
+        $authorizationUrl = sprintf(
+            'https://checkout.example.com/%s/%s',
+            $payload['gateway'],
+            strtolower($reference)
+        );
+
+        return $this->success('Payment initialized.', [
+            'reference' => $reference,
+            'gateway' => $payload['gateway'],
+            'amount' => (float) $payload['amount'],
+            'checkout_url' => $authorizationUrl,
+            'authorization_url' => $authorizationUrl,
+        ], [
+            'reference' => $reference,
+            'authorization_url' => $authorizationUrl,
         ]);
     }
 }

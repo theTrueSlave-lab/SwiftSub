@@ -65,6 +65,24 @@ class SwiftsubDoctorTest extends TestCase
         $this->assertFileExists(base_path(self::CACHE_DIR.'/packages.php'), 'a VALID manifest is kept');
     }
 
+    public function test_doctor_flags_default_admin_credentials(): void
+    {
+        \App\Models\User::create([
+            'name'            => 'SwiftSub Admin',
+            'email'           => 'admin@swiftsub.ng',
+            'phone'           => '07048773865',
+            'password'        => 'admin123',
+            'transaction_pin' => '1234',
+            'tier_level'      => 3,
+            'is_active'       => true,
+            'is_admin'        => true,
+        ]);
+
+        $this->artisan('swiftsub:doctor')
+            ->expectsOutputToContain('Default admin credential')
+            ->assertFailed();
+    }
+
     public function test_doctor_removes_stale_route_cache(): void
     {
         if (! is_dir(base_path(self::CACHE_DIR))) {

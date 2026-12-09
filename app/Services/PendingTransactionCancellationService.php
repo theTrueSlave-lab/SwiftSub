@@ -69,12 +69,9 @@ class PendingTransactionCancellationService
             'target_user_id' => $refunded->user_id,
         ]);
 
-        $this->notifications->create([
-            'title' => 'Automatic transaction refund',
-            'body' => "Transaction {$refunded->reference} was cancelled and ₦" . number_format((float) $refunded->total_debited, 2) . ' refunded after the 15-minute pending timeout.',
-            'type' => Notification::TYPE_INFO,
-            'audience' => Notification::AUDIENCE_TIER_3,
-        ]);
+        // NOTE: the refund notice goes ONLY to the affected user. Never
+        // broadcast another customer's reference/amount to a wider audience
+        // (e.g. AUDIENCE_TIER_3) — that leaks transaction data across users.
 
         Log::warning('Pending transaction automatically cancelled and refunded', [
             'transaction_id' => $refunded->id,

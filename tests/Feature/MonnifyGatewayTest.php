@@ -76,6 +76,41 @@ class MonnifyGatewayTest extends TestCase
         $this->assertEquals(2500.0, (float) $user->wallet->fresh()->main_balance);
     }
 
+    /**
+     * Monnify reserved accounts send a STABLE product.reference (the merchant
+     * account reference) on every transfer. The ledger idempotency key must be
+     * the per-transfer paymentReference, otherwise every deposit after the
+     * first is silently swallowed as a duplicate.
+     */
+    public function test_same_product_reference_credits_each_distinct_payment_reference(): void
+    {
+        $user = $this->demo();
+        $va = app(MonnifyService::class)->ensureVirtualAccount($user);
+
+        $payloadFor = fn (string $paymentReference, float $amount): array => [
+            'eventType' => 'SUCCESSFUL_TRANSACTION',
+            'eventData' => [
+                'product' => ['reference' => 'swiftsub-user-'.$user->id], // stable per account
+                'paymentReference' => $paymentReference,
+                'amountPaid' => $amount,
+                'destinationAccountInformation' => ['accountNumber' => $va->account_number],
+            ],
+        ];
+
+        $first = $payloadFor('MON-PAY-AAA', 1500);
+        $this->postJson('/webhook/monnify', $first, $this->signedHeaders($first))->assertOk();
+        $this->assertEquals(1500.0, (float) $user->wallet->fresh()->main_balance);
+
+        // Replay of the SAME paymentReference remains idempotent.
+        $this->postJson('/webhook/monnify', $first, $this->signedHeaders($first))->assertOk();
+        $this->assertEquals(1500.0, (float) $user->wallet->fresh()->main_balance);
+
+        // A second transfer (new paymentReference, same product.reference) must credit.
+        $second = $payloadFor('MON-PAY-BBB', 2500);
+        $this->postJson('/webhook/monnify', $second, $this->signedHeaders($second))->assertOk();
+        $this->assertEquals(4000.0, (float) $user->wallet->fresh()->main_balance);
+    }
+
     public function test_tampered_signature_is_rejected_before_ledger(): void
     {
         $user = $this->demo();

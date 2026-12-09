@@ -33,11 +33,16 @@ class NotificationBotService
             if ($outcome === self::OUTCOME_INSUFFICIENT_BALANCE) {
                 $this->alertAdminInsufficientBalance($transaction, $vendorPayload);
             } elseif ($outcome === self::OUTCOME_FAILED) {
-                Log::error('Transaction failed — full payload for debugging', [
+                // Redacted: raw vendor payloads can contain exam PINs/tokens.
+                $error = $vendorPayload['vendor_error'] ?? $vendorPayload['error'] ?? $vendorPayload['message'] ?? 'unknown';
+                if (is_array($error)) {
+                    $error = json_encode($error);
+                }
+                Log::error('Transaction failed', [
                     'ref' => $transaction->reference,
                     'user_id' => $transaction->user_id,
                     'service_type' => $transaction->service_type,
-                    'payload' => $vendorPayload,
+                    'error' => $this->redactForLog((string) $error),
                 ]);
             }
 
@@ -115,6 +120,15 @@ class NotificationBotService
         $parts[] = is_array($payload['error'] ?? null) ? json_encode($payload['error']) : '';
 
         return strtolower(implode(' ', $parts));
+    }
+
+    /** Mask PIN-like digit runs and token-ish values before logging/notifying. */
+    protected function redactForLog(string $text): string
+    {
+        $text = preg_replace('/\b\d{10,16}\b/', '[REDACTED]', $text) ?? $text;
+        $text = preg_replace('/\b(sk|pk|whsec|Bearer|Token)[_:\s-]*[A-Za-z0-9._-]{8,}/i', '$1 [REDACTED]', $text) ?? $text;
+
+        return mb_substr($text, 0, 300);
     }
 
     protected function containsInsufficientBalance(string $haystack): bool
@@ -339,12 +353,17 @@ class NotificationBotService
         $provider = $payload['driver'] ?? $payload['provider'] ?? $payload['routing']['provider'] ?? 'unknown';
         $attempts = $payload['attempts'] ?? [];
 
+        $error = $payload['vendor_error'] ?? $payload['error'] ?? 'unknown';
+        if (is_array($error)) {
+            $error = json_encode($error);
+        }
+
         $message = "ADMIN ALERT - Insufficient Provider Balance\n".
             "Ref: {$ref}\n".
             "Service: {$service} NGN {$amount}\n".
             "Provider: {$provider}\n".
             "User: {$tx->user_id}\n".
-            "Payload: ".mb_substr(json_encode($payload), 0, 500)."\n".
+            "Error: ".$this->redactForLog((string) $error)."\n".
             "Time: ".now()->toDateTimeString()."\n".
             "Action: Fund provider wallet ASAP! Customer saw generic delay message.";
 

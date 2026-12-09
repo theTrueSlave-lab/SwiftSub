@@ -14,7 +14,10 @@ echo "Running migrate:fresh..."
 php artisan config:clear
 php artisan cache:clear
 rm -f bootstrap/cache/config.php
-php artisan migrate:fresh --force --seed
+php artisan migrate:fresh --force
+# Production-safe catalog only — NEVER DatabaseSeeder (it creates
+# demo/admin accounts with known passwords in non-production envs).
+php artisan db:seed --class=CatalogSeeder --force
 
 echo ""
 echo "Done! Checking status..."
@@ -24,4 +27,4 @@ echo ""
 echo "=== ALTERNATIVE: If you want to DROP the whole database manually ==="
 echo "Run these mysql commands instead:"
 echo "mysql -u klygguzr_swiftsub -p -e 'DROP DATABASE klygguzr_SwiftSub; CREATE DATABASE klygguzr_SwiftSub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'"
-echo "Then: php artisan migrate --force --seed"
+echo "Then: php artisan migrate --force && php artisan db:seed --class=CatalogSeeder --force"

@@ -126,7 +126,7 @@ cPanel → **Terminal** (or SSH). If Terminal not available, use **Cron Jobs** t
 cd /home/username/swiftsub
 php artisan key:generate --force
 php artisan migrate --force
-php artisan db:seed --force   (if you need initial catalog)
+php artisan db:seed --class=CatalogSeeder --force   (production-safe catalog only — never DatabaseSeeder)
 php artisan storage:link
 php artisan config:cache
 php artisan route:cache

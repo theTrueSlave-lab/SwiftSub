@@ -51,10 +51,14 @@ class MonnifyWebhookController extends Controller
         }
 
         $event = (array) ($payload['eventData'] ?? []);
-        $reference = (string) ($event['product']['reference']
-            ?? $event['paymentReference']
-            ?? $payload['transactionReference']
+        // Per-transfer references first: product.reference is the merchant
+        // account reference (stable per reserved account), so using it as the
+        // ledger idempotency key would silently swallow every deposit after
+        // the first one. It is only a last-resort fallback.
+        $reference = (string) ($event['paymentReference']
             ?? $event['transactionReference']
+            ?? $payload['transactionReference']
+            ?? $event['product']['reference']
             ?? '');
         $gross = (float) ($event['amountPaid'] ?? $event['amount'] ?? 0);
         $fee   = (float) ($event['fee'] ?? $event['fees'] ?? $event['gatewayFee'] ?? $event['transactionFee'] ?? 0);
@@ -79,9 +83,10 @@ class MonnifyWebhookController extends Controller
 
         $creditedTransaction = null;
         $isDuplicate = false;
+        $user = null;
 
         try {
-            $result = \Illuminate\Support\Facades\DB::transaction(function () use ($reference, $amount, $gross, $net, $fee, $deductFeeFromUser, $destination, &$creditedTransaction, &$isDuplicate): array {
+            $result = \Illuminate\Support\Facades\DB::transaction(function () use ($reference, $amount, $gross, $net, $fee, $deductFeeFromUser, $destination, &$creditedTransaction, &$isDuplicate, &$user): array {
                 // Resolve the user via the reserved account destination OR the
                 // card-deposit reference (paymentReference we generated).
                 $account = VirtualAccount::where('provider', 'monnify')

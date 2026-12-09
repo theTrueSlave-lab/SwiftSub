@@ -15,43 +15,47 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // ── Demo account (matches the SwiftSub spec screens) ──────────
-        $demo = User::updateOrCreate(
-            ['email' => 'demo@swiftsub.ng'],
-            [
-                'name'            => 'Simplicit',
-                'phone'           => '08031234567',
-                'password'        => Hash::make('password'),
-                'transaction_pin' => Hash::make('1234'),
-                'tier_level'      => 1,
-                'is_active'       => true,
-                'email_verified_at' => now(), // seeded demo account ships verified
-            ],
-        );
+        // ── Demo + admin accounts (LOCAL/TESTING ONLY) ────────────────
+        // Never create these in production: they ship with known passwords.
+        if (app()->environment(['local', 'testing'])) {
+            // Demo account (matches the SwiftSub spec screens)
+            $demo = User::updateOrCreate(
+                ['email' => 'demo@swiftsub.ng'],
+                [
+                    'name'            => 'Simplicit',
+                    'phone'           => '08031234567',
+                    'password'        => Hash::make('password'),
+                    'transaction_pin' => Hash::make('1234'),
+                    'tier_level'      => 1,
+                    'is_active'       => true,
+                    'email_verified_at' => now(), // seeded demo account ships verified
+                ],
+            );
 
-        Wallet::firstOrCreate(['user_id' => $demo->id]);
+            Wallet::firstOrCreate(['user_id' => $demo->id]);
 
-        $paymentPoint = app(PaymentPointService::class);
-        try {
-            $paymentPoint->ensureVirtualAccount($demo);
-        } catch (\Throwable $e) {
-            $this->command?->warn('DVA seeding deferred: '.$e->getMessage());
+            $paymentPoint = app(PaymentPointService::class);
+            try {
+                $paymentPoint->ensureVirtualAccount($demo);
+            } catch (\Throwable $e) {
+                $this->command?->warn('DVA seeding deferred: '.$e->getMessage());
+            }
+
+            // Admin account
+            User::updateOrCreate(
+                ['email' => 'admin@swiftsub.ng'],
+                [
+                    'name'            => 'SwiftSub Admin',
+                    'phone'           => '07048773865',
+                    'password'        => Hash::make('admin123'),
+                    'transaction_pin' => Hash::make('1234'),
+                    'tier_level'      => 3,
+                    'is_active'       => true,
+                    'is_admin'        => true,
+                    'email_verified_at' => now(), // seeded admin ships verified
+                ],
+            );
         }
-
-        // ── Admin account ──────────────────────────────────────────────
-        User::updateOrCreate(
-            ['email' => 'admin@swiftsub.ng'],
-            [
-                'name'            => 'SwiftSub Admin',
-                'phone'           => '07048773865',
-                'password'        => Hash::make('admin123'),
-                'transaction_pin' => Hash::make('1234'),
-                'tier_level'      => 3,
-                'is_active'       => true,
-                'is_admin'        => true,
-                'email_verified_at' => now(), // seeded admin ships verified
-            ],
-        );
 
         // ── PaymentPoint gateway row (sandbox until live keys are added
         //    from the admin panel) ──────────────────────────────────────

@@ -849,12 +849,12 @@ class VendorRouterService
             if (is_array($vendorError)) $vendorError = implode(', ', array_map(fn($v)=>is_array($v)?json_encode($v):$v, $vendorError));
 
             if (!$successful) {
+                // Never log raw e-pin bodies or parsed payloads (they carry
+                // the exam PINs). Status + redacted vendor message only.
                 \Illuminate\Support\Facades\Log::info("OpenDataSub epin {$exam} failed", [
                     'http_status' => $response->status(),
-                    'raw_body' => substr($bodyText,0,1000),
-                    'parsed' => $raw,
-                    'vendor_error' => $vendorError,
-                    'provider' => $provider->slug
+                    'provider' => $provider->slug,
+                    'vendor_error' => $this->redactForLog((string) ($vendorError ?? '')),
                 ]);
             }
 
@@ -933,15 +933,12 @@ class VendorRouterService
                 $vendorError = $vendorError ?: "HTTP 404 - endpoint not found. Provider base_url is '{$host}' with endpoint '{$endpoint}' => full URL '{$host}{$endpoint}'. Fix: set base_url to https://alrahuzdata.com.ng (without /api) in Admin → API Providers → Edit. Raw: ".substr($bodyText,0,200);
             }
 
-            // Log for failover debugging with full details
+            // Log for failover debugging without the e-pin payload.
             if (!$successful) {
                 \Illuminate\Support\Facades\Log::info("Alrahuz epin {$exam} failed via {$host}", [
                     'http_status' => $response->status(),
                     'endpoint' => $endpoint,
-                    'full_url' => $host.$endpoint,
-                    'raw_body' => substr($bodyText,0,1000),
-                    'parsed' => $raw,
-                    'vendor_error' => $vendorError
+                    'vendor_error' => $this->redactForLog((string) ($vendorError ?? '')),
                 ]);
             }
 
@@ -1407,6 +1404,19 @@ class VendorRouterService
         $last  = ['OKONKWO', 'ADEBAYO', 'BELLO', 'EZE', 'OGUNLEYE', 'DANJUMA', 'NWOSU', 'LAWAL'];
 
         return $first[crc32($seed) % count($first)].' '.$last[crc32(strrev($seed)) % count($last)];
+    }
+
+    /**
+     * Strip PIN-like digit runs and token-ish values from vendor text before
+     * it reaches a log line. Keeps logs useful without leaking exam PINs or
+     * credentials echoed back by a provider.
+     */
+    private function redactForLog(string $text): string
+    {
+        $text = preg_replace('/\b\d{10,16}\b/', '[REDACTED]', $text) ?? $text;
+        $text = preg_replace('/\b(sk|pk|whsec|Bearer|Token)[_:\s-]*[A-Za-z0-9._-]{8,}/i', '$1 [REDACTED]', $text) ?? $text;
+
+        return mb_substr($text, 0, 200);
     }
 
     private function isInvalidPlanError(string $message): bool

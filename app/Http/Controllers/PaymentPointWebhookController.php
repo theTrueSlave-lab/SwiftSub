@@ -35,39 +35,11 @@ class PaymentPointWebhookController extends Controller
             ?? $request->header('Authorization');
 
         if (! $this->paymentPoint->verifyWebhookSignature($request->getContent(), $signature)) {
-            // DIAGNOSTIC MODE: capture the incoming scheme so the exact
-            // signature format can be identified and pinned. Remove the
-            // payload dump after go-live (keep headers until then).
-            $raw = $request->getContent();
-            $candidateSecrets = array_filter([
-                'webhook_secret' => $this->paymentPoint->gateway()?->webhook_secret,
-                'secret_key'     => $this->paymentPoint->gateway()?->secret_key,
-                'api_key'        => $this->paymentPoint->gateway()?->api_key,
-                'business_id'    => $this->paymentPoint->gateway()?->business_id,
-            ]);
-
-            $computed = [];
-            foreach ($candidateSecrets as $label => $secret) {
-                $secret = (string) $secret;
-                $computed[$label] = [
-                    'hmac_sha512' => substr(hash_hmac('sha512', $raw, $secret), 0, 16).'…',
-                    'hmac_sha256' => substr(hash_hmac('sha256', $raw, $secret), 0, 16).'…',
-                    'sha256_cat'  => substr(hash('sha256', $raw.$secret), 0, 16).'…',
-                    'md5_hmac'    => substr(hash_hmac('md5', $raw, $secret), 0, 16).'…',
-                ];
-            }
-
+            // Never log the payload, signature values or secret-derived
+            // material here — only the fact that verification failed.
             Log::warning('PaymentPoint webhook rejected: invalid signature.', [
-                'ip'               => $request->ip(),
-                'signature_header' => substr((string) $signature, 0, 64),
-                'all_sig_headers'  => array_filter([
-                    'pp-sig'      => $request->header('Paymentpoint-Signature'),
-                    'x-sig'       => $request->header('X-Signature'),
-                    'verif-hash'  => $request->header('Verif-Hash'),
-                    'x-verif-hash'=> $request->header('X-Verif-Hash'),
-                ]),
-                'body_head'        => substr($raw, 0, 200),
-                'expected_prefixes'=> $computed,
+                'ip'                => $request->ip(),
+                'signature_present' => $signature !== null && $signature !== '',
             ]);
 
             return response()->json(['status' => 'error', 'message' => 'Invalid signature'], 401);
@@ -151,9 +123,10 @@ class PaymentPointWebhookController extends Controller
 
         $creditedTransaction = null;
         $isDuplicate = false;
+        $user = null;
 
         try {
-            DB::transaction(function () use ($reference, $amount, $amountToCredit, $gross, $net, $fee, $deductFeeFromUser, $destination, $payload, $data, &$creditedTransaction, &$isDuplicate): void {
+            DB::transaction(function () use ($reference, $amount, $amountToCredit, $gross, $net, $fee, $deductFeeFromUser, $destination, $payload, $data, &$creditedTransaction, &$isDuplicate, &$user): void {
                 // ── 3a. Resolve the user via the dedicated virtual
                 //        account destination number (bank-transfer rail)…
                 $account = VirtualAccount::query()

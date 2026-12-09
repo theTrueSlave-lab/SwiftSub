@@ -434,12 +434,28 @@ class PaymentPointService
     /* ── Webhook signature ─────────────────────────────────────── */
 
     /**
+     * Values that look like secrets but are the shipped placeholders /
+     * common copy-paste defaults. They must never verify a webhook.
+     */
+    private const PLACEHOLDER_WEBHOOK_SECRETS = [
+        'generate-32-plus-random-bytes',
+        'changeme',
+        'change-me',
+        'your-webhook-secret',
+        'webhook-secret',
+        'placeholder',
+        'secret',
+        'test',
+    ];
+
+    /**
      * PaymentPoint sends header `PaymentPoint-Signature: <hmac>` where hmac is
-     * HMAC-SHA256 of the raw body using the gateway `secret_key` (observed live:
-     * secret_key hmac_sha256 matches the header). We accept SHA256 and SHA512
-     * against any configured secret (webhook_secret or secret_key) to handle
-     * both dashboard rotations and legacy configs where webhook_secret was
-     * mistakenly saved as a URL.
+     * HMAC of the raw body. We accept SHA256 and SHA512, but ONLY against the
+     * DEDICATED webhook secret (gateway row `webhook_secret` or
+     * PAYMENTPOINT_WEBHOOK_SECRET). The live API `secret_key`/`api_key` must
+     * never double as the webhook HMAC key: a leaked API credential would
+     * otherwise allow forged deposit webhooks. Empty/placeholder/URL-like
+     * secret values are rejected outright.
      */
     public function verifyWebhookSignature(string $rawBody, ?string $signatureHeader): bool
     {
@@ -452,13 +468,10 @@ class PaymentPointService
             : trim($signatureHeader);
         $provided = strtolower($provided);
 
-        // Collect candidate secrets - ignore URL-like values (common misconfig)
-        $candidates = array_filter([
+        $candidates = array_values(array_filter([
             $this->gateway()?->webhook_secret,
-            $this->gateway()?->secret_key,
             config('paymentpoint.webhook_secret'),
-            config('paymentpoint.secret_key'),
-        ], fn ($s) => $s !== null && $s !== '' && ! str_starts_with((string) $s, 'http'));
+        ], fn ($s) => $this->isUsableWebhookSecret($s)));
 
         if ($candidates === []) {
             return false;
@@ -475,6 +488,21 @@ class PaymentPointService
         }
 
         return false;
+    }
+
+    private function isUsableWebhookSecret(mixed $secret): bool
+    {
+        if ($secret === null) {
+            return false;
+        }
+
+        $secret = trim((string) $secret);
+
+        if ($secret === '' || str_starts_with($secret, 'http')) {
+            return false;
+        }
+
+        return ! in_array(strtolower($secret), self::PLACEHOLDER_WEBHOOK_SECRETS, true);
     }
 
     /* ── Admin: connection test ────────────────────────────────── */

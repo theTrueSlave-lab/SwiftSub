@@ -42,6 +42,7 @@ class SwiftsubDoctor extends Command
         $fix = (bool) $this->option('fix');
 
         $this->checkDatabase();
+        $this->checkDefaultAdminCredential();
         $this->checkCacheStore();
         $this->checkStorage();
         $this->checkBootCaches($fix);
@@ -78,6 +79,34 @@ class SwiftsubDoctor extends Command
             $this->markPass('Database connection');
         } catch (\Throwable $e) {
             $this->markFail('Database connection — '.mb_substr($e->getMessage(), 0, 120));
+        }
+    }
+
+    /**
+     * ⑤ The local/test seeder ships a known admin credential. If that account
+     * ever reaches production with its default password, the admin console is
+     * compromised. Flag it loudly (doctor exits non-zero).
+     */
+    private function checkDefaultAdminCredential(): void
+    {
+        try {
+            $admin = \App\Models\User::where('email', 'admin@swiftsub.ng')->first();
+
+            if (! $admin) {
+                $this->markPass('Default admin credential');
+
+                return;
+            }
+
+            if (\Illuminate\Support\Facades\Hash::check('admin123', (string) $admin->password)) {
+                $this->markFail('Default admin credential: admin@swiftsub.ng still uses "admin123" — change the password or delete the account');
+
+                return;
+            }
+
+            $this->markPass('Default admin credential', 'account exists, password changed');
+        } catch (\Throwable $e) {
+            $this->markFail('Default admin credential check — '.mb_substr($e->getMessage(), 0, 120));
         }
     }
 

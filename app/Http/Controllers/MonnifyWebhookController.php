@@ -7,6 +7,7 @@ use App\Models\VirtualAccount;
 use App\Services\MonnifyService;
 use App\Services\WalletService;
 use App\Services\WhatsApp\NotificationBotService;
+use App\Support\Money;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -77,7 +78,16 @@ class MonnifyWebhookController extends Controller
         $amount = $deductFeeFromUser ? $net : $gross;
         $destination = (string) ($event['destinationAccountInformation']['accountNumber'] ?? '');
 
-        if ($reference === '' || $amount <= 0.0) {
+        // Currency/unit guard: a USD or kobo-denominated payload must never
+        // be credited as naira. Only an explicit NGN is accepted.
+        $currency = strtoupper((string) ($event['currency'] ?? $payload['currency'] ?? ''));
+        if ($currency !== '' && $currency !== 'NGN') {
+            Log::warning('Monnify webhook rejected: unsupported currency.', ['currency' => $currency, 'reference' => $reference]);
+
+            return response()->json(['status' => 'error', 'message' => 'Unsupported currency'], 422);
+        }
+
+        if ($reference === '' || ! is_finite($amount) || $amount <= 0.0) {
             return response()->json(['status' => 'error', 'message' => 'Malformed payload'], 422);
         }
 
@@ -101,6 +111,15 @@ class MonnifyWebhookController extends Controller
 
                 $user = $account?->user ?? $deposit?->user;
                 abort_unless((bool) $user, 422, 'No matching Monnify account or deposit reference.');
+
+                // A checkout deposit must settle for exactly what was requested.
+                if ($deposit) {
+                    $expected = Money::toKobo($deposit->expected_amount);
+                    $settled  = Money::toKobo($gross > 0 ? $gross : $amount);
+                    if ($expected > 0 && $settled !== $expected) {
+                        abort(422, 'Settled amount does not match the expected checkout amount.');
+                    }
+                }
 
                 $credit = $this->wallets->creditDeposit(
                     user:             $user,

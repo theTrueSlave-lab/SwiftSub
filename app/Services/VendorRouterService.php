@@ -70,6 +70,12 @@ class VendorRouterService
 
     private const OK_STATUSES = ['success', 'successful', 'delivered', 'completed', 'approved', 'true', 1, true];
 
+    /** Normalized fulfilment outcomes. */
+    public const OUTCOME_SUCCESS = 'success';
+    public const OUTCOME_FAILED  = 'failed';
+    /** Indeterminate: the vendor may or may not have fulfilled. Never fail over or refund. */
+    public const OUTCOME_UNKNOWN = 'unknown';
+
     public function __construct(
         private readonly ?ProviderLiveBalanceService $liveBalance = null
     ) {}
@@ -77,8 +83,14 @@ class VendorRouterService
     /**
      * Execute fulfilment for an (already debited, pending) transaction.
      *
+     * Returns `outcome` = success|failed|unknown alongside the legacy
+     * `successful` boolean. `unknown` means the request MAY have reached the
+     * vendor (timeout, reset, 5xx, malformed 2xx): the router stops there — no
+     * secondary vendor attempt — and the caller must keep the debit and
+     * reconcile instead of refunding.
+     *
      * @param  array<string, mixed>  $payload
-     * @return array{successful: bool, payload: array<string, mixed>}
+     * @return array{successful: bool, outcome: string, payload: array<string, mixed>}
      */
     public function execute(Transaction $transaction, Service $service, array $payload): array
     {
@@ -129,12 +141,33 @@ class VendorRouterService
                     $attempts[] = ['provider' => $provider->slug, 'ok' => false, 'error' => 'invalid_plan_deleted', 'message' => 'Plan deleted - invalid on vendor'];
                     continue;
                 }
+
+                $result = ['successful' => false, 'payload' => ['error' => $e->getMessage()]];
+
+                // A timeout/reset may have reached the vendor: never fail over.
+                if ($this->classifyOutcome($result) === self::OUTCOME_UNKNOWN) {
+                    return $this->indeterminate($provider, $mapping, $transaction, $e->getMessage(), $attempts, $pool, $result['payload']);
+                }
+
                 Log::warning("Routing failover: {$provider->slug} threw for {$transaction->reference}: {$e->getMessage()}");
                 $attempts[] = ['provider' => $provider->slug, 'ok' => false, 'error' => mb_substr($e->getMessage(), 0, 200)];
                 continue;
             }
 
-            if (($result['successful'] ?? false) === false) {
+            $result['outcome'] = $this->classifyOutcome($result);
+
+            // Indeterminate: stop here. Trying another vendor could fulfil
+            // twice, and refunding could give value + money back.
+            if ($result['outcome'] === self::OUTCOME_UNKNOWN) {
+                $reason = $result['payload']['vendor_error'] ?? $result['payload']['error'] ?? 'indeterminate vendor response';
+                if (is_array($reason)) {
+                    $reason = (string) json_encode($reason);
+                }
+
+                return $this->indeterminate($provider, $mapping, $transaction, (string) $reason, $attempts, $pool, $result['payload']);
+            }
+
+            if ($result['outcome'] === self::OUTCOME_FAILED) {
                 $errorMsg = json_encode($result['payload']);
                 if ($this->isInvalidPlanError($errorMsg)) {
                     $this->handleInvalidPlan($mapping, $provider, $errorMsg);
@@ -143,7 +176,7 @@ class VendorRouterService
                 }
             }
 
-            if (($result['successful'] ?? false) === true) {
+            if ($result['outcome'] === self::OUTCOME_SUCCESS) {
                 // ── LIVE BALANCE EXTRACTION (replaces auto-funding) ──
                 $this->captureLiveBalance($provider, $result['payload']);
 
@@ -204,6 +237,7 @@ class VendorRouterService
                         $result['payload']['routing']['failed_over_from'] = $attempts;
                     }
                     Log::info("Routing: sandbox fallback succeeded via {$provider->slug} for {$transaction->reference}");
+                    $result['outcome'] = self::OUTCOME_SUCCESS;
                     return $result;
                 }
 
@@ -215,10 +249,109 @@ class VendorRouterService
 
         return [
             'successful' => false,
+            'outcome'    => self::OUTCOME_FAILED,
             'payload'    => [
                 'error'    => 'All providers in the routing pool failed for this plan. Tried '.count($attempts).' providers.',
                 'attempts' => $attempts,
             ],
+        ];
+    }
+
+    /**
+     * Normalize a dispatch result into success|failed|unknown.
+     *
+     * unknown = the vendor MAY have processed the request: transport timeout /
+     * reset, HTTP 5xx/408, any 2xx we could not parse as a success, or an
+     * explicit pending/processing status. Definite errors (4xx, refused
+     * connection, DNS failure, declined/pending-less vendor messages) stay
+     * failed so failover and refund remain safe.
+     */
+    public function classifyOutcome(array $result): string
+    {
+        if (($result['outcome'] ?? null) === self::OUTCOME_UNKNOWN) {
+            return self::OUTCOME_UNKNOWN;
+        }
+
+        if (($result['successful'] ?? false) === true) {
+            return self::OUTCOME_SUCCESS;
+        }
+
+        $payload = (array) ($result['payload'] ?? []);
+        $status = isset($payload['http_status']) ? (int) $payload['http_status'] : null;
+        $haystack = strtolower((string) json_encode($payload));
+
+        if ($status !== null && ($status >= 500 || $status === 408)) {
+            return self::OUTCOME_UNKNOWN;
+        }
+
+        // The vendor explicitly says the work is not finished yet.
+        foreach ([
+            '"status":"pending"', '"status": "pending"', '"status":"processing"',
+            '"status": "processing"', '"status":"queued"', '"status": "queued"', 'in progress',
+        ] as $needle) {
+            if (str_contains($haystack, $needle)) {
+                return self::OUTCOME_UNKNOWN;
+            }
+        }
+
+        // A 2xx that was not recognized as success: an explicit vendor
+        // answer (status/message/error present) is a definite failure; an
+        // empty or unparsable body is ambiguous.
+        if ($status !== null && $status >= 200 && $status < 300) {
+            $explicit = isset($payload['status']) || isset($payload['message']) || isset($payload['error'])
+                || isset($payload['vendor_error']) || isset($payload['success']);
+
+            return $explicit ? self::OUTCOME_FAILED : self::OUTCOME_UNKNOWN;
+        }
+
+        foreach ([
+            'timed out', 'timeout', 'curl error 28', 'curl error 52', 'curl error 56',
+            'connection reset', 'broken pipe', 'empty reply from server', 'unexpected eof',
+        ] as $needle) {
+            if (str_contains($haystack, $needle)) {
+                return self::OUTCOME_UNKNOWN;
+            }
+        }
+
+        return self::OUTCOME_FAILED;
+    }
+
+    /**
+     * Stop routing on an indeterminate vendor response: no failover (a second
+     * vendor could double-fulfil) and no refund. The caller keeps the debit
+     * and reconciles with the vendor using the request id.
+     */
+    private function indeterminate(
+        ApiProvider $provider,
+        ProviderServiceCode $mapping,
+        Transaction $transaction,
+        string $reason,
+        array $attempts,
+        $pool,
+        array $payload = [],
+    ): array {
+        Log::warning("Routing: INDETERMINATE outcome from {$provider->slug} for {$transaction->reference} - no failover, no refund; reconciliation required.");
+
+        $payload['routing'] = [
+            'provider'    => $provider->slug,
+            'vendor_cost' => $mapping->vendor_cost !== null ? (float) $mapping->vendor_cost : null,
+            'pool_size'   => $pool->count(),
+            'outcome'     => self::OUTCOME_UNKNOWN,
+            'request_id'  => $transaction->reference,
+        ];
+        if ($attempts !== []) {
+            $payload['routing']['failed_over_from'] = $attempts;
+        }
+
+        return [
+            'successful' => false,
+            'outcome'    => self::OUTCOME_UNKNOWN,
+            'payload'    => array_merge($payload, [
+                'outcome'    => self::OUTCOME_UNKNOWN,
+                'provider'   => $provider->slug,
+                'request_id' => $transaction->reference,
+                'reason'     => mb_substr($reason, 0, 300),
+            ]),
         ];
     }
 
@@ -718,7 +851,7 @@ class VendorRouterService
 
             return [
                 'successful' => $successful,
-                'payload'    => $body ?: ['http_status' => $response->status()],
+                'payload'    => array_merge($body, ['http_status' => $response->status()]),
             ];
         } catch (Throwable $e) {
             return [
@@ -801,7 +934,8 @@ class VendorRouterService
 
             return [
                 'successful' => $successful,
-                'payload'    => array_merge($raw !== [] ? $raw : ['http_status' => $response->status()], [
+                'payload'    => array_merge($raw, [
+                    'http_status' => $response->status(),
                     'driver'  => $provider->driver,
                     'request' => ['endpoint' => $endpoint, 'body' => $body],
                 ]),
@@ -1118,6 +1252,7 @@ class VendorRouterService
             return [
                 'successful' => $successful,
                 'payload'    => array_merge($raw, [
+                    'http_status' => $response->status(),
                     'driver'  => 'bilaldasub',
                     'request' => ['endpoint' => $endpoint, 'body' => $body],
                 ]),
@@ -1231,6 +1366,7 @@ class VendorRouterService
             return [
                 'successful' => $successful,
                 'payload'    => array_merge($raw, [
+                    'http_status' => $response->status(),
                     'driver'  => 'afrisub',
                     'request' => ['endpoint' => $endpoint, 'body' => $body],
                 ]),
@@ -1263,6 +1399,7 @@ class VendorRouterService
             return [
                 'successful' => $successful,
                 'payload'    => array_merge($raw, [
+                    'http_status' => $response->status(),
                     'driver'  => 'afrisub',
                     'request' => ['endpoint' => $endpoint, 'body' => $body],
                 ]),

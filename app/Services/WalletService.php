@@ -28,7 +28,14 @@ class WalletService
 
     /**
      * PHASE 1 — atomically debit the wallet and open a pending purchase.
-     * Uses LedgerService::debit with category purchase.
+     *
+     * The wallet debit (LedgerService), the pending Transaction row and the
+     * ledger→transaction link all live in ONE outer DB transaction, so a
+     * crash/DB error between the debit and the transaction insert rolls back
+     * both. The optional idempotency key is stored on the transaction under a
+     * (user_id, idempotency_key) unique index; a concurrent duplicate aborts
+     * this transaction (including the debit) with a unique-violation the
+     * caller can turn into an idempotent replay.
      */
     public function debitForPurchase(
         User $user,
@@ -38,6 +45,7 @@ class WalletService
         float $discount = 0.0,
         array $recipientDetails = [],
         ?string $ipAddress = null,
+        ?string $idempotencyKey = null,
     ): Transaction {
         $totalDebited = Money::toKobo($amount) + Money::toKobo($fee) - Money::toKobo($discount);
         $reference = $this->reference($serviceType);
@@ -47,34 +55,36 @@ class WalletService
             return $existingTx;
         }
 
-        // LedgerService handles lockForUpdate + immutable entry + user_id + category
-        $result = $this->ledger->debit(
-            user: $user,
-            reference: $reference,
-            amount: $totalDebited / 100,
-            category: LedgerEntry::CATEGORY_PURCHASE,
-            description: sprintf('%s purchase - Ref: %s', ucfirst($serviceType), $reference),
-            transactionId: null, // will link after tx creation
-            provider: $recipientDetails['provider'] ?? $recipientDetails['network'] ?? null,
-            meta: [
-                'service_type' => $serviceType,
-                'amount' => $amount,
-                'fee' => $fee,
-                'discount' => $discount,
-                'recipient' => $recipientDetails,
-                'ip' => $ipAddress,
-            ]
-        );
+        return DB::transaction(function () use ($user, $reference, $serviceType, $amount, $fee, $discount, $recipientDetails, $ipAddress, $totalDebited, $idempotencyKey): Transaction {
+            // LedgerService handles lockForUpdate + immutable entry + user_id + category
+            // (nested DB::transaction becomes a savepoint inside this one).
+            $result = $this->ledger->debit(
+                user: $user,
+                reference: $reference,
+                amount: $totalDebited / 100,
+                category: LedgerEntry::CATEGORY_PURCHASE,
+                description: sprintf('%s purchase - Ref: %s', ucfirst($serviceType), $reference),
+                transactionId: null, // will link after tx creation
+                provider: $recipientDetails['provider'] ?? $recipientDetails['network'] ?? null,
+                meta: [
+                    'service_type' => $serviceType,
+                    'amount' => $amount,
+                    'fee' => $fee,
+                    'discount' => $discount,
+                    'recipient' => $recipientDetails,
+                    'ip' => $ipAddress,
+                ]
+            );
 
-        if ($result['duplicate']) {
-            // Should not happen for new reference, but handle
-            $existing = Transaction::where('reference', $reference)->first();
-            if ($existing) return $existing;
-        }
+            if ($result['duplicate']) {
+                // Should not happen for a fresh reference, but repair safely:
+                // reuse the transaction if it exists, else link the entry below.
+                $existing = Transaction::where('reference', $reference)->first();
+                if ($existing) {
+                    return $existing;
+                }
+            }
 
-        // Create pending transaction linked to ledger entry
-        $transaction = DB::transaction(function () use ($user, $reference, $serviceType, $amount, $fee, $discount, $recipientDetails, $ipAddress, $totalDebited, $result) {
-            // Re-lock transaction table for safety
             $tx = Transaction::create([
                 'user_id' => $user->id,
                 'reference' => $reference,
@@ -86,6 +96,7 @@ class WalletService
                 'status' => Transaction::STATUS_PENDING,
                 'recipient_details' => $recipientDetails,
                 'ip_address' => $ipAddress,
+                'idempotency_key' => $idempotencyKey,
             ]);
 
             // Link ledger entry to transaction
@@ -93,8 +104,6 @@ class WalletService
 
             return $tx;
         });
-
-        return $transaction;
     }
 
     /**
@@ -155,6 +164,51 @@ class WalletService
                 'selling_price' => number_format($sellingPrice, 2, '.', ''),
                 'profit' => $profit !== null ? number_format($profit, 2, '.', '') : null,
                 'provider_slug' => $providerSlug ? substr((string) $providerSlug, 0, 60) : null,
+            ])->save();
+
+            return $tx->refresh();
+        });
+    }
+
+    /**
+     * PHASE 2 (indeterminate path) — the vendor outcome is UNKNOWN (timeout,
+     * connection reset, 5xx, malformed response). The wallet debit is kept
+     * (never refunded here) and the transaction moves to `processing` with the
+     * outbound request id persisted for vendor status reconciliation.
+     * Idempotent: only a still-pending transaction transitions.
+     */
+    public function markProcessing(Transaction $transaction, array $context = []): Transaction
+    {
+        return DB::transaction(function () use ($transaction, $context): Transaction {
+            /** @var Transaction $tx */
+            $tx = Transaction::whereKey($transaction->id)->lockForUpdate()->firstOrFail();
+
+            if ($tx->status !== Transaction::STATUS_PENDING) {
+                return $tx;
+            }
+
+            $provider = isset($context['provider']) && $context['provider'] !== ''
+                ? substr((string) $context['provider'], 0, 60)
+                : $tx->provider_slug;
+
+            $reason = $context['reason'] ?? 'indeterminate vendor response';
+            if (is_array($reason)) {
+                $reason = json_encode($reason);
+            }
+
+            $payload = $tx->vendor_response_payload ?? [];
+            $payload['reconciliation'] = [
+                'outcome'    => 'unknown',
+                'provider'   => $provider,
+                'request_id' => (string) ($context['request_id'] ?? $tx->reference),
+                'reason'     => mb_substr((string) $reason, 0, 300),
+                'at'         => now()->toIso8601String(),
+            ];
+
+            $tx->forceFill([
+                'status' => Transaction::STATUS_PROCESSING,
+                'provider_slug' => $provider ?: $tx->provider_slug,
+                'vendor_response_payload' => $payload,
             ])->save();
 
             return $tx->refresh();

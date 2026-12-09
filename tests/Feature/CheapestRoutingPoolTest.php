@@ -134,8 +134,10 @@ class CheapestRoutingPoolTest extends TestCase
         Http::assertSentCount(2); // tried maskawa first, then alrahuz
     }
 
-    public function test_timeout_on_cheapest_falls_through_to_next(): void
+    public function test_timeout_on_cheapest_is_indeterminate_and_never_fails_over(): void
     {
+        // A timeout MAY have reached the vendor: retrying elsewhere could
+        // double-fulfil, so routing must stop and reconcile instead.
         Http::fake(function ($request) {
             return str_contains((string) $request->url(), 'maskawasubapi.com')
                 ? throw new \Exception('cURL error 28: connection timed out')
@@ -145,20 +147,26 @@ class CheapestRoutingPoolTest extends TestCase
         $service = $this->planWithPool(600, ['alrahuz' => 550.0, 'maskawa' => 480.0]);
 
         $result = $this->execute($service);
-        $this->assertTrue($result['successful']);
-        $this->assertSame('alrahuz', $result['payload']['routing']['provider']);
-        $this->assertSame('maskawa', $result['payload']['routing']['failed_over_from'][0]['provider']);
+
+        $this->assertFalse($result['successful']);
+        $this->assertSame(VendorRouterService::OUTCOME_UNKNOWN, $result['outcome']);
+        $this->assertSame('maskawa', $result['payload']['routing']['provider']);
+        $this->assertStringStartsWith('POOL-', (string) $result['payload']['request_id']);
+        Http::assertSentCount(1); // no second vendor attempt
     }
 
     public function test_whole_pool_failing_returns_unsuccessful_with_attempts(): void
     {
-        Http::fake(fn () => Http::response(['status' => 'failed'], 500));
+        // A DEFINITE decline (HTTP 200 + explicit failed status) still fails
+        // over across the whole pool.
+        Http::fake(fn () => Http::response(['status' => 'failed', 'message' => 'declined'], 200));
 
         $service = $this->planWithPool(600, ['alrahuz' => 550.0, 'maskawa' => 480.0]);
 
         $result = $this->execute($service);
 
         $this->assertFalse($result['successful']);
+        $this->assertSame(VendorRouterService::OUTCOME_FAILED, $result['outcome']);
         $this->assertCount(2, $result['payload']['attempts']);
     }
 

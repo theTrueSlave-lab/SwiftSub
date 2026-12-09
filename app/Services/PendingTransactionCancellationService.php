@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Notification;
+use App\Models\ReconciliationIssue;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\Log;
 
@@ -14,11 +15,11 @@ class PendingTransactionCancellationService
         private readonly NotificationService $notifications,
     ) {}
 
-    /** @return array{scanned:int,cancelled:int,failed:int} */
+    /** @return array{scanned:int,cancelled:int,escalated:int,failed:int} */
     public function cancelStale(int $minutes = 15): array
     {
         $cutoff = now()->subMinutes($minutes);
-        $stats = ['scanned' => 0, 'cancelled' => 0, 'failed' => 0];
+        $stats = ['scanned' => 0, 'cancelled' => 0, 'escalated' => 0, 'failed' => 0];
 
         Transaction::query()
             ->whereIn('status', [Transaction::STATUS_PENDING, Transaction::STATUS_PROCESSING])
@@ -29,6 +30,17 @@ class PendingTransactionCancellationService
                 foreach ($transactions as $transaction) {
                     $stats['scanned']++;
                     try {
+                        // `processing` = indeterminate vendor outcome. A refund
+                        // here could pay back a purchase the vendor actually
+                        // delivered. Without a vendor status query we escalate
+                        // for human reconciliation instead.
+                        if ($transaction->status === Transaction::STATUS_PROCESSING) {
+                            if ($this->escalateForReconciliation($transaction)) {
+                                $stats['escalated']++;
+                            }
+                            continue;
+                        }
+
                         $result = $this->cancelOne($transaction);
                         if ($result) {
                             $stats['cancelled']++;
@@ -45,6 +57,44 @@ class PendingTransactionCancellationService
             });
 
         return $stats;
+    }
+
+    /**
+     * An indeterminate transaction must be checked against the vendor before
+     * any refund. The router has no uniform vendor status endpoint, so open a
+     * reconciliation issue (once) and leave the money untouched.
+     */
+    private function escalateForReconciliation(Transaction $transaction): bool
+    {
+        $alreadyOpen = ReconciliationIssue::where('transaction_id', $transaction->id)
+            ->where('status', 'open')
+            ->exists();
+
+        if ($alreadyOpen) {
+            return false;
+        }
+
+        ReconciliationIssue::create([
+            'type' => ReconciliationIssue::TYPE_DEBITED_VENDOR_FAILED,
+            'reference' => $transaction->reference,
+            'transaction_id' => $transaction->id,
+            'user_id' => $transaction->user_id,
+            'amount' => $transaction->total_debited,
+            'provider' => $transaction->provider_slug,
+            'description' => "Indeterminate vendor outcome for {$transaction->reference} (still processing after 15+ minutes). No vendor status endpoint is available - reconcile manually BEFORE refunding.",
+            'meta' => [
+                'reconciliation' => $transaction->vendor_response_payload['reconciliation'] ?? null,
+                'transaction' => $transaction->only(['id', 'reference', 'service_type', 'status', 'total_debited', 'created_at']),
+            ],
+            'status' => 'open',
+        ]);
+
+        Log::warning('Processing transaction escalated for reconciliation (no auto-refund)', [
+            'transaction_id' => $transaction->id,
+            'reference' => $transaction->reference,
+        ]);
+
+        return true;
     }
 
     private function cancelOne(Transaction $transaction): bool

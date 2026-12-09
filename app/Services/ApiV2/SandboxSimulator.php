@@ -144,13 +144,14 @@ class SandboxSimulator
     /**
      * Create a fake transaction for sandbox mode (does NOT touch wallet).
      */
-    public function createSandboxTransaction(User $user, Service $service, array $recipient, float $amount, string $outcome): Transaction
+    public function createSandboxTransaction(User $user, Service $service, array $recipient, float $amount, string $outcome, ?string $idempotencyKey = null): Transaction
     {
         $reference = 'SND-'.strtoupper(Str::random(10));
 
         return Transaction::create([
             'user_id' => $user->id,
             'reference' => $reference,
+            'idempotency_key' => $idempotencyKey,
             'service_type' => $service->category,
             'amount' => $amount,
             'fee' => '0.00',

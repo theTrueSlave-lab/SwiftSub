@@ -68,7 +68,8 @@ class WalletController extends Controller
         ]);
 
         $service = $this->gateways->service($gateway);
-        abort_unless($service !== null, 404, "Unknown funding gateway '{$gateway}'.");
+        $gatewayRow = \App\Models\PaymentGateway::where('slug', $gateway)->where('is_active', true)->first();
+        abort_unless($service !== null && $gatewayRow !== null, 404, "Unknown or inactive funding gateway '{$gateway}'.");
 
         [$checkoutUrl, $deposit] = $service->initializeCardDeposit(
             $request->user(),

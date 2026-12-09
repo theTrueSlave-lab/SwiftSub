@@ -35,6 +35,7 @@ class Transaction extends Model
         'user_id',
         'reference',
         'external_reference',
+        'idempotency_key',
         'service_type',
         'amount',
         'fee',

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V2;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use App\Models\Transaction;
+use App\Models\User;
 use App\Services\ApiV2\SandboxSimulator;
 use App\Services\VendorRouterService;
 use App\Services\WalletService;
@@ -82,24 +83,6 @@ class ResellerApiV2Controller extends Controller
             'simulate'      => ['nullable', 'string', 'in:success,ineligible,insufficient_balance,failure,ok,successful,failed'],
         ]);
 
-        // Idempotency: Idempotency-Key header OR external_ref — prevents double debit on retry
-        $idempotencyKey = $request->header('Idempotency-Key') ?: ($validated['external_ref'] ?? null);
-        if ($idempotencyKey) {
-            $existing = Transaction::where('user_id', $request->user()->id)
-                ->where('external_reference', $idempotencyKey)
-                ->where('created_at', '>=', now()->subHours(24))
-                ->latest('id')
-                ->first();
-            if ($existing) {
-                return response()->json([
-                    'status' => $existing->status === 'successful' ? 'success' : 'error',
-                    'message' => 'Idempotent replay — original transaction returned (no new debit).',
-                    'meta' => ['idempotent_replayed' => true, 'original_reference' => $existing->reference, 'sandbox' => (bool) ($existing->recipient_details['sandbox'] ?? false)],
-                    'transaction' => $this->txPayload($existing),
-                ])->header('X-Idempotent-Replayed', 'true');
-            }
-        }
-
         $service = Service::active()->findOrFail($validated['service_id']);
         $user = $request->user();
         $isSandbox = $request->attributes->get('is_sandbox', false);
@@ -151,15 +134,31 @@ class ResellerApiV2Controller extends Controller
                 return $this->fail('Unsupported service category.');
         }
 
+        // Idempotency: Idempotency-Key header OR external_ref. Stored ONLY in
+        // transactions.idempotency_key (never external_reference, which the
+        // fulfilment step owns).
+        $idempotencyKey = $this->idempotencyKey($request, $validated);
+
+        if ($idempotencyKey !== null) {
+            $replay = $this->replayResponseFor($user, $idempotencyKey, $service, $amount, $recipient);
+            if ($replay !== null) {
+                return $replay;
+            }
+        }
+
         try {
             // ── SANDBOX PATH ─────────────────────────────────────
             if ($isSandbox) {
                 $sim = $this->sandbox->simulate($validated, $service, $scenario);
-                $transaction = $this->sandbox->createSandboxTransaction($user, $service, $recipient, $amount, $sim['outcome']);
 
-                $finalExternalRef = $idempotencyKey ?: ($validated['external_ref'] ?? null);
-                if (!empty($finalExternalRef)) {
-                    $transaction->forceFill(['external_reference' => $finalExternalRef])->save();
+                try {
+                    $transaction = $this->sandbox->createSandboxTransaction($user, $service, $recipient, $amount, $sim['outcome'], $idempotencyKey);
+                } catch (\Illuminate\Database\UniqueConstraintViolationException $e) {
+                    $existing = $idempotencyKey !== null ? $this->findByIdempotencyKey($user, $idempotencyKey) : null;
+                    if ($existing !== null) {
+                        return $this->replayResponse($existing, $service, $amount, $recipient);
+                    }
+                    throw $e;
                 }
 
                 // Fire notifications + webhooks with simulated payload (no wallet impact)
@@ -177,7 +176,7 @@ class ResellerApiV2Controller extends Controller
                         'sandbox' => true,
                         'scenario' => $sim['payload']['scenario'] ?? 'success',
                         'outcome' => $sim['outcome'],
-                        'idempotent_key' => $finalExternalRef,
+                        'idempotent_key' => $idempotencyKey,
                     ],
                     'transaction' => $this->txPayload($transaction),
                     'webhook' => [
@@ -189,18 +188,25 @@ class ResellerApiV2Controller extends Controller
             }
 
             // ── LIVE PATH (same two-phase as web UI) ─────────────
-            $transaction = $this->wallets->debitForPurchase(
-                user: $user,
-                serviceType: $service->category,
-                amount: $amount,
-                discount: app(\App\Services\TierPricing::class)->discountFor($user, $service),
-                recipientDetails: $recipient,
-                ipAddress: $request->ip(),
-            );
-
-            $finalExternalRef = $idempotencyKey ?: ($validated['external_ref'] ?? null);
-            if (!empty($finalExternalRef)) {
-                $transaction->forceFill(['external_reference' => $finalExternalRef])->save();
+            // The idempotency key rides on the transaction under a
+            // (user_id, idempotency_key) unique index, so a concurrent
+            // duplicate aborts the WHOLE debit and is answered as a replay.
+            try {
+                $transaction = $this->wallets->debitForPurchase(
+                    user: $user,
+                    serviceType: $service->category,
+                    amount: $amount,
+                    discount: app(\App\Services\TierPricing::class)->discountFor($user, $service),
+                    recipientDetails: $recipient,
+                    ipAddress: $request->ip(),
+                    idempotencyKey: $idempotencyKey,
+                );
+            } catch (\Illuminate\Database\UniqueConstraintViolationException $e) {
+                $existing = $idempotencyKey !== null ? $this->findByIdempotencyKey($user, $idempotencyKey) : null;
+                if ($existing !== null) {
+                    return $this->replayResponse($existing, $service, $amount, $recipient);
+                }
+                throw $e;
             }
 
             try {
@@ -213,7 +219,25 @@ class ResellerApiV2Controller extends Controller
                 $result = ['successful' => false, 'payload' => ['error' => $e->getMessage()]];
             }
 
-            if ($result['successful']) {
+            $outcome = $result['outcome']
+                ?? (($result['successful'] ?? false) ? VendorRouterService::OUTCOME_SUCCESS : VendorRouterService::OUTCOME_FAILED);
+
+            if ($outcome === VendorRouterService::OUTCOME_UNKNOWN) {
+                // Indeterminate: keep the debit, no refund, reconcile later.
+                $transaction = $this->wallets->markProcessing($transaction, [
+                    'provider'   => $result['payload']['provider'] ?? ($result['payload']['routing']['provider'] ?? null),
+                    'request_id' => $result['payload']['request_id'] ?? $transaction->reference,
+                    'reason'     => $result['payload']['reason'] ?? ($result['payload']['error'] ?? 'indeterminate vendor response'),
+                ]);
+
+                return response()->json([
+                    'status' => 'processing',
+                    'message' => 'Vendor outcome is indeterminate. Your debit is held and will be reconciled; retry with the SAME Idempotency-Key.',
+                    'transaction' => $this->txPayload($transaction->fresh()),
+                ], 202);
+            }
+
+            if ($outcome === VendorRouterService::OUTCOME_SUCCESS) {
                 $transaction = $this->wallets->markSuccessful($transaction, $result['payload']);
 
                 try {
@@ -247,6 +271,74 @@ class ResellerApiV2Controller extends Controller
         } catch (\App\Exceptions\InsufficientFundsException $e) {
             return response()->json(['status' => 'error', 'message' => $e->getMessage(), 'error_code' => 'INSUFFICIENT_USER_BALANCE'], 422);
         }
+    }
+
+    private function idempotencyKey(Request $request, array $validated): ?string
+    {
+        $key = $request->header('Idempotency-Key') ?: ($validated['external_ref'] ?? null);
+        $key = is_string($key) ? trim($key) : '';
+
+        return $key === '' ? null : mb_substr($key, 0, 100);
+    }
+
+    private function findByIdempotencyKey(User $user, string $key): ?Transaction
+    {
+        return Transaction::where('user_id', $user->id)
+            ->where('idempotency_key', $key)
+            ->latest('id')
+            ->first();
+    }
+
+    private function replayResponseFor(User $user, string $key, Service $service, float $amount, array $recipient): ?JsonResponse
+    {
+        $existing = $this->findByIdempotencyKey($user, $key);
+
+        return $existing ? $this->replayResponse($existing, $service, $amount, $recipient) : null;
+    }
+
+    /** Same key + same request → original response; same key + different request → 409. */
+    private function replayResponse(Transaction $existing, Service $service, float $amount, array $recipient): JsonResponse
+    {
+        if (! $this->sameRequest($existing, $service, $amount, $recipient)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Idempotency-Key was already used with different request parameters.',
+                'error_code' => 'IDEMPOTENCY_KEY_REUSED',
+            ], 409);
+        }
+
+        $status = match ($existing->status) {
+            Transaction::STATUS_SUCCESSFUL => 'success',
+            Transaction::STATUS_PROCESSING => 'processing',
+            default => 'error',
+        };
+
+        return response()->json([
+            'status' => $status,
+            'message' => 'Idempotent replay — original transaction returned (no new debit).',
+            'meta' => [
+                'idempotent_replayed' => true,
+                'original_reference' => $existing->reference,
+                'sandbox' => (bool) ($existing->recipient_details['sandbox'] ?? false),
+            ],
+            'transaction' => $this->txPayload($existing),
+        ])->header('X-Idempotent-Replayed', 'true');
+    }
+
+    private function sameRequest(Transaction $existing, Service $service, float $amount, array $recipient): bool
+    {
+        $stored = (array) ($existing->recipient_details ?? []);
+
+        return $existing->service_type === $service->category
+            && abs((float) $existing->amount - $amount) < 0.01
+            && ($stored['service_name'] ?? null) === ($recipient['service_name'] ?? null)
+            && ($stored['phone'] ?? null) === ($recipient['phone'] ?? null)
+            && ($stored['network'] ?? null) === ($recipient['network'] ?? null)
+            && ($stored['provider'] ?? null) === ($recipient['provider'] ?? null)
+            && ($stored['disco'] ?? null) === ($recipient['disco'] ?? null)
+            && ($stored['meter_number'] ?? null) === ($recipient['meter_number'] ?? null)
+            && ($stored['iuc'] ?? null) === ($recipient['iuc'] ?? null)
+            && (int) ($stored['quantity'] ?? 1) === (int) ($recipient['quantity'] ?? 1);
     }
 
     public function status(Request $request, string $reference): JsonResponse

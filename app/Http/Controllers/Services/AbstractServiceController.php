@@ -124,7 +124,28 @@ abstract class AbstractServiceController extends Controller
                 $result = ['successful' => false, 'payload' => ['error' => $e->getMessage()]];
             }
 
-            if ($result['successful']) {
+            $outcome = $result['outcome']
+                ?? (($result['successful'] ?? false) ? VendorRouterService::OUTCOME_SUCCESS : VendorRouterService::OUTCOME_FAILED);
+
+            if ($outcome === VendorRouterService::OUTCOME_UNKNOWN) {
+                // The vendor may have fulfilled: never refund here. Keep the
+                // debit, mark processing and reconcile with the vendor later.
+                $transaction = $this->wallets->markProcessing($transaction, [
+                    'provider'   => $result['payload']['provider'] ?? ($result['payload']['routing']['provider'] ?? null),
+                    'request_id' => $result['payload']['request_id'] ?? $transaction->reference,
+                    'reason'     => $result['payload']['reason'] ?? ($result['payload']['error'] ?? 'indeterminate vendor response'),
+                ]);
+
+                Log::warning('Purchase outcome indeterminate - debit kept, awaiting vendor reconciliation.', [
+                    'ref' => $transaction->reference,
+                ]);
+
+                return $this->respond($request, $transaction, false,
+                    'Your purchase is being processed. We could not confirm the vendor response yet — your wallet will be reconciled automatically and you will be notified. Ref: '.$transaction->reference,
+                    202);
+            }
+
+            if ($outcome === VendorRouterService::OUTCOME_SUCCESS) {
                 $transaction = $this->wallets->markSuccessful($transaction, $result['payload']);
 
                 // ── NOTIFICATIONS + WEBHOOKS (never breaks flow) ───────
@@ -198,19 +219,23 @@ abstract class AbstractServiceController extends Controller
         ];
     }
 
-    protected function respond(Request $request, ?Transaction $transaction, bool $success, string $message)
+    protected function respond(Request $request, ?Transaction $transaction, bool $success, string $message, int $status = 0)
     {
         if ($request->expectsJson()) {
             return response()->json([
-                'status'      => $success ? 'success' : 'error',
+                'status'      => $success ? 'success' : ($status === 202 ? 'processing' : 'error'),
                 'message'     => $message,
                 'transaction' => $transaction?->only(['reference', 'service_type', 'amount', 'total_debited', 'status']),
-            ], $success ? 200 : 422);
+            ], $status ?: ($success ? 200 : 422));
         }
+
+        // A 202 (indeterminate/processing) is not an error the user can fix:
+        // flash it as info instead of a red failure.
+        $flashKey = ($success || $status === 202) ? 'purchase.success' : 'purchase.error';
 
         return redirect()
             ->route($this->successRoute())
-            ->with($success ? 'purchase.success' : 'purchase.error', $message)
+            ->with($flashKey, $message)
             ->with('tx.reference', $transaction?->reference);
     }
 

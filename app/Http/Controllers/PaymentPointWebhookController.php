@@ -7,6 +7,7 @@ use App\Models\Transaction;
 use App\Models\VirtualAccount;
 use App\Services\WalletService;
 use App\Services\WhatsApp\NotificationBotService;
+use App\Support\Money;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -107,8 +108,18 @@ class PaymentPointWebhookController extends Controller
                                 ?? $payload['accountNumber'] ?? $payload['data']['accountNumber']
                                 ?? '');
 
-        if ($reference === '' || $amount <= 0.0 || $destination === '') {
-            Log::warning('PaymentPoint webhook malformed payload', ['payload' => $payload]);
+        // Currency/unit guard: never credit a non-NGN (or kobo-denominated)
+        // payload as naira.
+        $currency = strtoupper((string) ($data['currency'] ?? $payload['currency'] ?? ''));
+        if ($currency !== '' && $currency !== 'NGN') {
+            Log::warning('PaymentPoint webhook rejected: unsupported currency.', ['currency' => $currency, 'reference' => $reference]);
+            return response()->json(['status' => 'error', 'message' => 'Unsupported currency'], 422);
+        }
+
+        // Destination is optional: card-checkout webhooks settle an existing
+        // PendingDeposit by reference and carry no virtual account number.
+        if ($reference === '' || ! is_finite($amount) || $amount <= 0.0) {
+            Log::warning('PaymentPoint webhook malformed payload', ['reference' => $reference]);
             return response()->json(['status' => 'error', 'message' => 'Malformed payload'], 422);
         }
 
@@ -129,11 +140,13 @@ class PaymentPointWebhookController extends Controller
             DB::transaction(function () use ($reference, $amount, $amountToCredit, $gross, $net, $fee, $deductFeeFromUser, $destination, $payload, $data, &$creditedTransaction, &$isDuplicate, &$user): void {
                 // ── 3a. Resolve the user via the dedicated virtual
                 //        account destination number (bank-transfer rail)…
-                $account = VirtualAccount::query()
-                    ->where('provider', 'paymentpoint')
-                    ->where('account_number', $destination)
-                    ->lockForUpdate()
-                    ->first();
+                $account = $destination !== ''
+                    ? VirtualAccount::query()
+                        ->where('provider', 'paymentpoint')
+                        ->where('account_number', $destination)
+                        ->lockForUpdate()
+                        ->first()
+                    : null;
 
                 // …or via a card-checkout pending deposit reference.
                 $deposit = $account?->user_id
@@ -146,6 +159,15 @@ class PaymentPointWebhookController extends Controller
                 $user = $account?->user ?? $deposit?->user;
 
                 abort_unless((bool) $user, 422, 'No matching virtual account or deposit reference.');
+
+                // A checkout deposit must settle for exactly what was requested.
+                if ($deposit) {
+                    $expected = Money::toKobo($deposit->expected_amount);
+                    $settled  = Money::toKobo($gross > 0 ? $gross : $amountToCredit);
+                    if ($expected > 0 && $settled !== $expected) {
+                        abort(422, 'Settled amount does not match the expected checkout amount.');
+                    }
+                }
 
                 // ── 3b. Idempotent wallet credit (double funding is
                 //        structurally impossible — unique ledger/txn

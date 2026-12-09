@@ -1,0 +1,75 @@
+Type,Network,Size,Size_MB,Price,Validity,Label,ID,Source,Reason,Explicit_Social,Action
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,2.0GB,2000,388,Weekly,2.0GB GIFTING = N388 Weekly [SOCIAL PROMO],,uploaded Social.pdf,EXPLICIT SOCIAL PROMO,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,750.0MB,750,437,3days + free 1hr (YT/IG/TT),750.0MB GIFTING = N437 3days + free 1hr (YT/IG/TT),,uploaded Social.pdf,YT/IG/TT = YouTube/Instagram/TikTok social,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,1.0GB,1000,294,3DAYS (social bundle),1.0GB GIFTING = N294 3DAYS VALIDITY(social bundle),,uploaded Social.pdf,EXPLICIT social bundle,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,750.0MB,750,441,3day +Free 1hrYT/IG/TikT,750.0MB DATA COUPONS = N441 3day +Free 1hrYT\IG/TikT,,uploaded Social.pdf,YT/IG/TikT = social,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,200.0MB,200,120,1DAY/24HRS SOCIAL ONLY,200.0MB GIFTING = N120 1DAY/24HRS SOCIAL ONLY,,uploaded Social.pdf,EXPLICIT SOCIAL ONLY - matches MTN 200MB All Social,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,1.0GB,1000,291,3DAYS FOR INSTA/TIKTOK/YOUTUBE,1.0GB GIFTING = N291 3DAYS{FOR INSTA/TIKTOK/YOUTUBE,,uploaded Social.pdf,EXPLICIT social - Insta/TikTok/YouTube,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,2.0GB,2000,390,7DAYS FOR TIKTOK ONLY,2.0GB GIFTING = N390 7DAYS FOR TIKTOK ONLY,,uploaded Social.pdf,EXPLICIT TIKTOK ONLY,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,750.0MB,750,441,3day +Free 1hr YT/IG/Tik,750.0MB GIFTING = N441 3day +Free 1hr YT/IG/Tik,,uploaded Social.pdf,YT/IG/Tik = social,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,200.0MB,200,120,1DAY/24HRS SOCIAL ONLY,200.0MB SME2 = N120 1DAY/24HRS SOCIAL ONLY,,uploaded Social.pdf,,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,1.0GB,1000,291,3DAYS FOR INSTA/TIKTOK/YOUTUBE,1.0GB SME2 = N291 3DAYS{FOR INSTA/TIKTOK/YOUTUBE,,uploaded Social.pdf,,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,2.0GB,2000,390,7DAYS FOR TIKTOK ONLY,2.0GB SME2 = N390 7DAYS FOR TIKTOK ONLY,,uploaded Social.pdf,,YES,Deactivate or rename to SOCIAL ONLY
+EXPLICIT_FROM_PDF,MTN/AIRTEL/GLO,750.0MB,750,441,3day +Free 1hr YT/IG/Tik,750.0MB SME2 = N441 3day +Free 1hr YT/IG/Tik,,uploaded Social.pdf,,YES,Deactivate or rename to SOCIAL ONLY
+HIDDEN_TINY_DAILY,9MOBILE,25.0 MB,25.0,46.0,1 days,9MOBILE GIFTING 25.0MB,269,alrahuz-pricelist.json,tiny 25.0MB + 1d + ₦46.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,9MOBILE,100.0 MB,100.0,50.0,1 days,9MOBILE CORPORATE 100.0MB,414,afrisub-pricelist.json,tiny 100.0MB + 1d + ₦50.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,150.0 MB,150.0,55.0,1 days,AIRTEL GIFTING 150.0MB,436,alrahuz-pricelist.json,tiny 150.0MB + 1d + ₦55.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,150.0 MB,150.0,55.0,1 days,AIRTEL SME 150.0MB,437,alrahuz-pricelist.json,tiny 150.0MB + 1d + ₦55.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,150.0 MB,150.0,60.0,1 days,AIRTEL DATA AWOOF 150.0MB,483,maskawa-pricelist.json,tiny 150.0MB + 1d + ₦60.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,150.0 MB,150.0,65.0,1 days,AIRTEL AWOOF GIFTING 150.0MB,335,opendatasub-pricelist.json,tiny 150.0MB + 1d + ₦65.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,100.0 MB,100.0,65.0,1 days,AIRTEL DATA AWOOF 100.0MB,305,opendatasub-pricelist.json,Airtel social size 100.0MB + ₦65.0; tiny 100.0MB + 1d + ₦65.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,75.0 MB,75.0,73.0,1 days,AIRTEL GIFTING 75.0MB,331,opendatasub-pricelist.json,tiny 75.0MB + 1d + ₦73.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,75.0 MB,75.0,74.0,1 days,AIRTEL GIFTING 75.0MB,175,bilaldasub-pricelist.json,tiny 75.0MB + 1d + ₦74.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,150.0 MB,150.0,75.0,1 days,AIRTEL SME 150.0MB,349,afrisub-pricelist.json,tiny 150.0MB + 1d + ₦75.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,75.0 MB,75.0,75.0,1 days,AIRTEL GIFTING 75.0MB,359,afrisub-pricelist.json,tiny 75.0MB + 1d + ₦75.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,100.0 MB,100.0,95.0,7 days,AIRTEL CORPORATE GIFTING 100.0MB,225,opendatasub-pricelist.json,Airtel social size 100.0MB + ₦95.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,110.0 MB,110.0,98.0,1 days,AIRTEL GIFTING 110.0MB,176,bilaldasub-pricelist.json,tiny 110.0MB + 1d + ₦98.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,100.0 MB,100.0,98.0,1 days,AIRTEL GIFTING 100.0MB,361,opendatasub-pricelist.json,Airtel social size 100.0MB + ₦98.0; tiny 100.0MB + 1d + ₦98.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,110.0 MB,110.0,99.0,1 days,AIRTEL GIFTING 110.0MB,361,afrisub-pricelist.json,tiny 110.0MB + 1d + ₦99.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,100.0 MB,100.0,100.0,1 days,AIRTEL CORPORATE GIFTING 100.0MB,526,alrahuz-pricelist.json,Airtel social size 100.0MB + ₦100.0; tiny 100.0MB + 1d + ₦100.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,100.0 MB,100.0,100.0,1 days,AIRTEL CORPORATE GIFTING 100.0MB,300,maskawa-pricelist.json,Airtel social size 100.0MB + ₦100.0; tiny 100.0MB + 1d + ₦100.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,100.0 MB,100.0,105.0,1 days,AIRTEL CORPORATE 100.0MB,341,afrisub-pricelist.json,Airtel social size 100.0MB + ₦105.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,200.0 MB,200.0,200.0,2 days,AIRTEL CORPORATE GIFTING 200.0MB,527,alrahuz-pricelist.json,Airtel social size 200.0MB + ₦200.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,600.0 MB,600.0,205.0,2 days,AIRTEL GIFTING 600.0MB,179,bilaldasub-pricelist.json,Airtel social size 600.0MB + ₦205.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,600.0 MB,600.0,210.0,2 days,AIRTEL GIFTING 600.0MB,558,alrahuz-pricelist.json,Airtel social size 600.0MB + ₦210.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,600.0 MB,600.0,210.0,2 days,AIRTEL SME 600.0MB,559,alrahuz-pricelist.json,Airtel social size 600.0MB + ₦210.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,600.0 MB,600.0,220.0,2 days,AIRTEL DATA AWOOF 600.0MB,485,maskawa-pricelist.json,Airtel social size 600.0MB + ₦220.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,600.0 MB,600.0,230.0,2 days,AIRTEL GIFTING 600.0MB,364,afrisub-pricelist.json,Airtel social size 600.0MB + ₦230.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,AIRTEL,600.0 MB,600.0,245.0,2 days,AIRTEL AWOOF GIFTING 600.0MB,306,opendatasub-pricelist.json,Airtel social size 600.0MB + ₦245.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,GLO,45.0 MB,45.0,48.0,1 days,GLO GIFTING 45.0MB,449,opendatasub-pricelist.json,tiny 45.0MB + 1d + ₦48.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,GLO,45.0 MB,45.0,49.0,1 days,GLO GIFTING 45.0MB,228,bilaldasub-pricelist.json,tiny 45.0MB + 1d + ₦49.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,GLO,135.0 MB,135.0,49.0,3 days,GLO GIFTING 135.0MB,257,bilaldasub-pricelist.json,tiny 135.0MB + 3d + ₦49.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,GLO,100.0 MB,100.0,98.0,1 days,GLO GIFTING 100.0MB,229,bilaldasub-pricelist.json,GLO small social 100.0MB ₦98.0; tiny 100.0MB + 1d + ₦98.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,GLO,125.0 MB,125.0,98.0,1 days,GLO GIFTING 125.0MB,450,opendatasub-pricelist.json,tiny 125.0MB + 1d + ₦98.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,GLO,3.5 GB,3500.0,1000.0,7 days,GLO GIFTING 3.5GB,546,alrahuz-pricelist.json,GLO My-G social 3500.0MB ₦1000.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,GLO,3.5 GB,3500.0,1000.0,7 days,GLO SME 3.5GB,547,alrahuz-pricelist.json,GLO My-G social 3500.0MB ₦1000.0,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,150.0 MB,150.0,38.1,30 days,MTN CORPORATE GIFTING 2 150.0MB,364,maskawa-pricelist.json,MTN social size 150.0MB + low cost ₦38.1 + 30d,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,75.0 MB,75.0,73.0,1 days,MTN GIFTING 75.0MB,318,opendatasub-pricelist.json,tiny 75.0MB + 1d + ₦73.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,75.0 MB,75.0,73.5,1 days,MTN GIFTING 75.0MB,194,bilaldasub-pricelist.json,tiny 75.0MB + 1d + ₦73.5 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,75.0 MB,75.0,75.0,1 days,MTN GIFTING 75.0MB,326,afrisub-pricelist.json,tiny 75.0MB + 1d + ₦75.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,75.0 MB,75.0,80.0,1 days,MTN CORPORATE 75.0MB,296,afrisub-pricelist.json,tiny 75.0MB + 1d + ₦80.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,75.0 MB,75.0,80.0,1 days,MTN DATA COUPONS 75.0MB,462,alrahuz-pricelist.json,tiny 75.0MB + 1d + ₦80.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,75.0 MB,75.0,80.0,1 days,MTN GIFTING 75.0MB,408,alrahuz-pricelist.json,tiny 75.0MB + 1d + ₦80.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,110.0 MB,110.0,96.0,1 days,MTN DATA COUPONS 110.0MB,444,alrahuz-pricelist.json,tiny 110.0MB + 1d + ₦96.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,110.0 MB,110.0,96.0,1 days,MTN GIFTING 110.0MB,443,alrahuz-pricelist.json,tiny 110.0MB + 1d + ₦96.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,110.0 MB,110.0,98.0,1 days,MTN GIFTING 110.0MB,319,opendatasub-pricelist.json,tiny 110.0MB + 1d + ₦98.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,100.0 MB,100.0,99.0,1 days,MTN GIFTING 100.0MB,328,afrisub-pricelist.json,tiny 100.0MB + 1d + ₦99.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,110.0 MB,110.0,100.0,1 days,MTN CORPORATE 110.0MB,297,afrisub-pricelist.json,tiny 110.0MB + 1d + ₦100.0 — likely social daily,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+HIDDEN_TINY_DAILY,MTN,200.0 MB,200.0,120.0,1 days,MTN GIFTING 200.0MB,610,alrahuz-pricelist.json,MTN social size 200.0MB + low cost ₦120.0 + 1d,YES by heuristic,Deactivate or add SOCIAL ONLY badge
+POTENTIAL_SOCIAL,,1.0GB,1000,300,1day,1.0GB GIFTING = N300 1day [SPACIAL PROMO],,uploaded Social.pdf matches maskawa-pricelist.json,SPACIAL PROMO - likely social,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,150.0MB,150,55,1DAY,150.0MB GIFTING = N55 1DAY VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,maskawa-pricelist.json",Matches Airtel 150MB social daily,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,150.0MB,150,55,1DAY,150.0MB GIFTING = N55 1DAY VALIDITY duplicate,,"uploaded Social.pdf matches alrahuz-pricelist.json,maskawa-pricelist.json",,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,300.0MB,300,110,2DAYS,300.0MB GIFTING = N110 2DAYS VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,maskawa-pricelist.json",Glo My-G 300MB N100 1d official,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,600.0MB,600,210,2DAYS,600.0MB GIFTING = N210 2DAYS VALIDITY,,"uploaded Social.pdf matches bilaldasub-pricelist.json,alrahuz-pricelist.json",Airtel 600MB social 2d,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,1.2GB,1200,250,7days,1.2GB GIFTING = N250 7days Validity,,uploaded Social.pdf matches alrahuz-pricelist.json,MTN 1.2GB All Social Monthly N450 official,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,75.0MB,75,80,1DAY,75.0MB DATA COUPONS = N80 1DAY VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,afrisub-pricelist.json",Matches suspected list - tiny daily,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,110.0MB,110,96,1DAY,110.0MB DATA COUPONS = N96 1DAY VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,afrisub-pricelist.json",Matches suspected list,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,1.0GB,1000,230,1DAY,1.0GB DATA COUPONS = N230 1DAY VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,afrisub-pricelist.json",,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,1.0GB,1000,250,30DAYS,1.0GB DATA COUPONS = N250 30DAYS VALIDITY,,"uploaded Social.pdf matches bilaldasub-pricelist.json,alrahuz-pricelist.json",,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,0.5GB,500,270,7DAYS,0.5GB DATA COUPONS = N270 7DAYS VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,afrisub-pricelist.json",,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,75.0MB,75,80,1DAY,75.0MB GIFTING = N80 1DAY VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,afrisub-pricelist.json",,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,110.0MB,110,96,1DAY,110.0MB GIFTING = N96 1DAY VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,afrisub-pricelist.json",,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,1.0GB,1000,220,1DAY,1.0GB GIFTING = N220 1DAY VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,afrisub-pricelist.json",,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,0.5GB,500,240,4 to 5 Days,0.5GB GIFTING = N240 4 to 5 Days validity,,uploaded Social.pdf matches alrahuz-pricelist.json,,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,1.0GB,1000,250,30DAYS,1.0GB GIFTING = N250 30DAYS VALIDITY,,"uploaded Social.pdf matches bilaldasub-pricelist.json,alrahuz-pricelist.json",,MAYBE,Review - YT/IG/TikT or low cost
+POTENTIAL_SOCIAL,,0.5GB,500,270,7DAYS,0.5GB GIFTING = N270 7DAYS VALIDITY,,"uploaded Social.pdf matches alrahuz-pricelist.json,afrisub-pricelist.json",,MAYBE,Review - YT/IG/TikT or low cost

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" class="@theme-class">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="csrf-token" content="lZAnKQsdjx51r2USxyOczxYWK8hMdYiuw1xuHHrQ">
+    <meta name="theme-color" content="#142464">
+    <title>Fund Wallet · SwiftSub</title>
+    <link rel="icon" type="image/png" href="http://127.0.0.1:8000/images/favicon-64.png">
+
+    <script>
+        // Apply persisted theme before first paint (no FOUC).
+        (function () {
+            try {
+                var t = window.localStorage.getItem('swiftsub-theme');
+                if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) { /* storage blocked (sandboxed preview) — light mode */ }
+        })();
+    </script>
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/tailwind.css">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/app.css">
+    <style>[x-cloak]{display:none!important}</style>
+
+    </head>
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
+
+<!-- ══ ALPINE (defer, before app.js) ══ -->
+<script defer src="http://127.0.0.1:8000/js/alpine.min.js"></script>
+<script defer src="http://127.0.0.1:8000/js/app.js"></script>
+
+<div class="mx-auto flex min-h-screen w-full max-w-[1400px]">
+
+    <!-- ══════════ SIDEBAR DRAWER ══════════ -->
+    <aside
+        x-data
+        class="fixed inset-y-0 left-0 z-50 w-72 transform transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen"
+        :class="$store.ui.drawer
+            ? 'translate-x-0 shadow-2xl lg:translate-x-0'
+            : '-translate-x-full lg:translate-x-0'"
+        x-effect="document.body.style.overflow = ($store.ui.drawer && window.innerWidth < 1024) ? 'hidden' : ''"
+    >
+        <div class="flex h-full flex-col bg-white dark:bg-slate-900 lg:border-r lg:border-slate-200/70 lg:dark:border-slate-800">
+
+            <!-- Brand -->
+            <div class="flex h-16 shrink-0 items-center gap-2.5 border-b border-slate-100 px-5 dark:border-slate-800">
+                <img src="http://127.0.0.1:8000/images/logo.jpeg" alt="SwiftSub logo"
+                     class="h-9 w-9 rounded-xl object-cover ring-1 ring-brand-800/10">
+                <div class="leading-tight">
+                    <p class="text-lg font-extrabold tracking-tight text-brand-800 dark:text-white">SwiftSub</p>
+                    <p class="text-[10px] font-semibold uppercase tracking-widest text-accent-500">VTU · Bills · Pins</p>
+                </div>
+                <button class="ml-auto rounded-lg p-2 text-slate-400 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
+                        @click="$store.ui.drawer = false" aria-label="Close menu">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <nav class="ss-scroll flex-1 space-y-6 overflow-y-auto px-3 py-5">
+                <!-- MAIN -->
+                <div>
+                    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Main</p>
+                    <div class="space-y-1">
+                        <a href="http://127.0.0.1:8000" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <span class="flex-1 truncate">Dashboard</span>
+    </a>
+                        <a href="http://127.0.0.1:8000/wallet/fund" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition bg-brand-800 text-white shadow-card">
+            <svg class="h-[18px] w-[18px] shrink-0 text-accent-400"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+        </svg>
+        <span class="flex-1 truncate">Fund Wallet</span>
+            <span class="rounded-full bg-white/15 text-accent-300 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide">
+            PaymentPoint
+        </span>
+    </a>
+                    </div>
+                </div>
+
+                <!-- PAY & RECHARGE -->
+                <div>
+                    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Pay &amp; Recharge</p>
+                    <div class="space-y-1">
+                        <a href="http://127.0.0.1:8000/services/data" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12a7 7 0 017-7m-7 7a7 7 0 017 7m-7-7h14m-7-7a7 7 0 017 7m-7-7a7 7 0 017 7"/>
+        </svg>
+        <span class="flex-1 truncate">Buy Data</span>
+    </a>
+                        <a href="http://127.0.0.1:8000/services/airtime" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+        </svg>
+        <span class="flex-1 truncate">Buy Airtime</span>
+    </a>
+                        <a href="http://127.0.0.1:8000/services/electricity" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+        <span class="flex-1 truncate">Electricity</span>
+    </a>
+                        <a href="http://127.0.0.1:8000/services/cable" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        <span class="flex-1 truncate">Cable TV</span>
+    </a>
+                        <a href="http://127.0.0.1:8000/services/education" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.42A12 12 0 0112 21a12 12 0 01-6.16-10.42L12 14z"/>
+        </svg>
+        <span class="flex-1 truncate">Education</span>
+    </a>
+                    </div>
+                </div>
+
+                <!-- TRANSACTIONS -->
+                <div>
+                    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Transactions</p>
+                    <div class="space-y-1">
+                        <a href="http://127.0.0.1:8000/transactions" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+        <span class="flex-1 truncate">Transaction History</span>
+    </a>
+                        <a href="http://127.0.0.1:8000/tickets" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+        </svg>
+        <span class="flex-1 truncate">Support &amp; Disputes</span>
+    </a>
+                    </div>
+                </div>
+
+                <!-- ACCOUNT -->
+                <div>
+                    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Account</p>
+                    <div class="space-y-1">
+                        <a href="http://127.0.0.1:8000/verify-tier" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+        <span class="flex-1 truncate">Verify Tier</span>
+    </a>
+                        <a href="http://127.0.0.1:8000/profile" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM5 20a7 7 0 0114 0"/>
+        </svg>
+        <span class="flex-1 truncate">Profile &amp; Settings</span>
+    </a>
+                        <a href="http://127.0.0.1:8000/pricing-api" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition text-slate-600 hover:bg-slate-100 hover:text-brand-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-accent-500"
+             fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+        </svg>
+        <span class="flex-1 truncate">Pricing &amp; API <span class="ml-1">🔒</span></span>
+            <span class="rounded-full bg-accent-50 text-accent-600 dark:bg-accent-500/10 dark:text-accent-400 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide">
+            TIER 3
+        </span>
+    </a>
+                    </div>
+                </div>
+            </nav>
+
+        </div>
+    </aside>
+
+    <!-- Drawer backdrop (mobile) -->
+    <div x-data x-show="$store.ui.drawer" x-transition.opacity
+         class="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm lg:hidden"
+         @click="$store.ui.drawer = false" x-cloak></div>
+
+    <!-- ══════════ MAIN COLUMN ══════════ -->
+    <div class="flex min-w-0 flex-1 flex-col">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/85">
+            <div class="flex h-16 items-center gap-3 px-4 sm:px-6">
+
+                <!-- Hamburger -->
+                <button class="rounded-xl p-2.5 text-slate-500 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
+                        x-data @click="$store.ui.drawer = true" aria-label="Open menu">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+
+                <!-- Greeting (from dashboard spec; shown on every page) -->
+                <div class="min-w-0">
+                                        <p class="truncate text-sm font-bold text-slate-800 dark:text-white">
+                        Good morning, <span class="text-accent-500">Simplicit</span>
+                    </p>
+                    <div class="flex items-center gap-1.5">
+                        <span class="rounded bg-brand-800 px-1.5 py-px text-[9px] font-extrabold tracking-wider text-white">TIER 1</span>
+                        <a href="http://127.0.0.1:8000/verify-tier" class="text-[10px] font-semibold text-accent-500 hover:underline">Verify your account →</a>
+                    </div>
+                </div>
+
+                <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
+
+                    <!-- Theme toggle -->
+                    <button x-data @click="$store.theme.toggle()"
+                            class="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 dark:text-amber-300 dark:hover:bg-slate-800"
+                            :title="$store.theme.dark ? 'Switch to light mode' : 'Switch to dark mode'"
+                            aria-label="Toggle dark mode">
+                        <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/></svg>
+                    </button>
+
+                    <!-- Notification drawer -->
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open"
+                                class="relative flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                                aria-label="Notifications">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.66V5a2 2 0 10-4 0v.34A6 6 0 006 11v3.2c0 .53-.2 1.04-.57 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                            <span class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-accent-400"></span>
+                        </button>
+
+                        <div x-show="open" @click.outside="open = false" x-transition
+                             class="absolute right-0 mt-2 w-80 origin-top-right rounded-2xl border border-slate-200 bg-white p-5 shadow-card dark:border-slate-700 dark:bg-slate-900" x-cloak>
+                            <p class="text-sm font-bold text-slate-800 dark:text-white">Notifications</p>
+                            <div class="mt-4 flex flex-col items-center gap-2 py-6 text-center">
+                                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent-50 dark:bg-accent-500/10">
+                                    <svg class="h-6 w-6 text-accent-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </span>
+                                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">All caught up!</p>
+                                <p class="text-xs text-slate-400">New alerts will appear here.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Avatar menu -->
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open" class="flex items-center gap-2 rounded-xl p-1 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                aria-label="Account menu">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-900 text-sm font-bold text-white">
+                                S
+                            </span>
+                            <svg class="hidden h-4 w-4 text-slate-400 sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+
+                        <div x-show="open" @click.outside="open = false" x-transition
+                             class="absolute right-0 mt-2 w-56 origin-top-right rounded-2xl border border-slate-200 bg-white p-2 shadow-card dark:border-slate-700 dark:bg-slate-900" x-cloak>
+                            <div class="px-3 py-2">
+                                <p class="truncate text-sm font-bold text-slate-800 dark:text-white">Simplicit</p>
+                                <p class="truncate text-xs text-slate-400">demo@swiftsub.ng</p>
+                            </div>
+                            <div class="my-1 h-px bg-slate-100 dark:bg-slate-800"></div>
+                            <a href="http://127.0.0.1:8000/profile" class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">👤 Profile &amp; Settings</a>
+                            <a href="http://127.0.0.1:8000/wallet/fund" class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">💰 Fund Wallet</a>
+                            <form method="POST" action="http://127.0.0.1:8000/logout">
+                                <input type="hidden" name="_token" value="lZAnKQsdjx51r2USxyOczxYWK8hMdYiuw1xuHHrQ" autocomplete="off">                                <button class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10">↩︎ Log out</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Flash toasts -->
+        <div class="pointer-events-none fixed inset-x-0 top-20 z-50 flex flex-col items-center gap-2 px-4">
+                                                                                                                                                                </div>
+
+        <!-- Page content -->
+        <main class="flex-1 px-4 py-5 sm:px-6 sm:py-7">
+            <div class="mx-auto max-w-3xl">
+    <div class="mb-5">
+        <h1 class="text-xl font-extrabold text-slate-800 dark:text-white">Fund Wallet</h1>
+        <p class="text-xs text-slate-400">Automated funding — every active gateway below credits your wallet instantly via webhook.</p>
+    </div>
+
+    
+    
+    
+                    
+        
+                    <div class="mb-2 mt-4 flex items-center gap-2 first:mt-0">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-800 text-white text-xs font-extrabold">
+                    PP
+                </span>
+                <p class="text-sm font-extrabold text-slate-800 dark:text-white">Fund via PaymentPoint</p>
+                <span class="rounded-full bg-amber-100 text-amber-600 px-2 py-px text-[9px] font-extrabold uppercase">
+                    sandbox
+                </span>
+            </div>
+        
+        
+        <div class="mb-4 overflow-hidden rounded-3xl border border-accent-500/30 bg-white shadow-card dark:bg-slate-900">
+            <div class="border-b border-slate-100 px-5 py-3.5 dark:border-slate-800">
+                <p class="text-sm font-extrabold text-slate-800 dark:text-white">🏦 Bank Transfer </p>
+                <p class="text-[11px] text-slate-400">Transfer to your dedicated account — credited automatically within seconds.</p>
+            </div>
+
+                            <div class="grid gap-4 p-5 sm:grid-cols-3">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Bank Name</p>
+                        <p class="mt-1 text-base font-extrabold text-slate-800 dark:text-white">Sterling Bank</p>
+                    </div>
+                    <div x-data="copier">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Account Number</p>
+                        <p class="ss-num mt-1 text-2xl font-extrabold tracking-wider text-brand-800 dark:text-brand-300">1000073811</p>
+                        <button type="button" @click="copy('1000073811')"
+                                class="mt-1 rounded-lg bg-brand-800 px-3 py-1 text-[11px] font-bold text-white"
+                                x-text="copied ? 'Copied ✓' : 'Tap to copy'"></button>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Account Name</p>
+                        <p class="mt-1 text-base font-extrabold text-slate-800 dark:text-white">SWIFTSUB/SIMPLICIT</p>
+                    </div>
+                </div>
+                <p class="border-t border-slate-100 px-5 py-3 text-[11px] text-slate-400 dark:border-slate-800">
+                    ⚡ Powered by PaymentPoint dedicated virtual accounts — no manual proof uploads.
+                </p>
+                    </div>
+
+        
+        <div class="mb-6 rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
+            <p class="text-sm font-extrabold text-slate-800 dark:text-white">💳 Card </p>
+            <p class="mt-0.5 text-xs text-slate-400">Secure card checkout. Min ₦100.</p>
+
+            <form method="POST" action="http://127.0.0.1:8000/wallet/fund/card/paymentpoint" class="mt-4">
+                <input type="hidden" name="_token" value="lZAnKQsdjx51r2USxyOczxYWK8hMdYiuw1xuHHrQ" autocomplete="off">                <div class="flex flex-wrap items-center gap-3">
+                    <div class="relative min-w-[180px] flex-1">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg font-extrabold text-slate-400">₦</span>
+                        <input type="number" name="amount" min="100" max="500000" required placeholder="0.00"
+                               class="ss-num w-full rounded-xl border-0 bg-slate-100 py-3.5 pl-10 pr-4 text-xl font-extrabold outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
+                    </div>
+                    <button class="rounded-xl bg-accent-500 hover:bg-accent-600 px-6 py-3.5 text-sm font-bold text-white transition active:scale-[.98]">
+                        Continue to PaymentPoint →
+                    </button>
+                </div>
+                            </form>
+        </div>
+                    
+        
+                    <div class="mb-2 mt-4 flex items-center gap-2 first:mt-0">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#2196F3] text-white text-xs font-extrabold">
+                    M
+                </span>
+                <p class="text-sm font-extrabold text-slate-800 dark:text-white">Fund via Monnify</p>
+                <span class="rounded-full bg-amber-100 text-amber-600 px-2 py-px text-[9px] font-extrabold uppercase">
+                    sandbox
+                </span>
+            </div>
+        
+        
+        <div class="mb-4 overflow-hidden rounded-3xl border border-[#2196F3]/30 bg-white shadow-card dark:bg-slate-900">
+            <div class="border-b border-slate-100 px-5 py-3.5 dark:border-slate-800">
+                <p class="text-sm font-extrabold text-slate-800 dark:text-white">🏦 Bank Transfer </p>
+                <p class="text-[11px] text-slate-400">Transfer to your dedicated account — credited automatically within seconds.</p>
+            </div>
+
+                            <div class="p-5">
+                    <p class="text-sm font-semibold text-slate-500 dark:text-slate-300">Your Monnify account is being generated… refresh shortly.</p>
+                </div>
+                    </div>
+
+        
+        <div class="mb-6 rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
+            <p class="text-sm font-extrabold text-slate-800 dark:text-white">💳 Card </p>
+            <p class="mt-0.5 text-xs text-slate-400">Secure card checkout. Min ₦100.</p>
+
+            <form method="POST" action="http://127.0.0.1:8000/wallet/fund/card/monnify" class="mt-4">
+                <input type="hidden" name="_token" value="lZAnKQsdjx51r2USxyOczxYWK8hMdYiuw1xuHHrQ" autocomplete="off">                <div class="flex flex-wrap items-center gap-3">
+                    <div class="relative min-w-[180px] flex-1">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg font-extrabold text-slate-400">₦</span>
+                        <input type="number" name="amount" min="100" max="500000" required placeholder="0.00"
+                               class="ss-num w-full rounded-xl border-0 bg-slate-100 py-3.5 pl-10 pr-4 text-xl font-extrabold outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
+                    </div>
+                    <button class="rounded-xl bg-[#2196F3] hover:bg-[#1976D2] px-6 py-3.5 text-sm font-bold text-white transition active:scale-[.98]">
+                        Continue to Monnify →
+                    </button>
+                </div>
+                            </form>
+        </div>
+    
+    
+    </div>
+        </main>
+
+        <footer class="px-6 py-6 text-center text-[11px] text-slate-400">
+            SwiftSub · Powered by <span class="font-semibold text-slate-500">PaymentPoint</span> · Lagos, Nigeria<br>
+            <a href="http://127.0.0.1:8000/terms" class="hover:underline">Terms of Service</a> ·
+            <a href="http://127.0.0.1:8000/privacy" class="hover:underline">Privacy Policy</a>
+        </footer>
+    </div>
+</div>
+
+<!-- ══════════ FLOATING WHATSAPP SUPPORT WIDGET ══════════ -->
+<div x-data="{ open: false }" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div x-show="open" x-transition.opacity.scale.origin.bottom.right class="w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-float dark:border-slate-700 dark:bg-slate-900" x-cloak>
+        <div class="flex items-center gap-3 bg-gradient-to-r from-[#1fa55a] to-[#128c7b] px-5 py-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
+                <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.15-.174.199-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </span>
+            <div class="leading-tight">
+                <p class="text-sm font-bold text-white">Need help? Chat with us</p>
+                <p class="text-[11px] text-white/85">Fast replies on WhatsApp</p>
+            </div>
+        </div>
+        <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                            <a href="https://wa.me/2347048773865?text=Hi%21%20I%20want%20to%20buy%20data%2C%20airtime%20%26%20more%20on%20SwiftSub" target="_blank" rel="noopener"
+                   class="flex items-center gap-3 px-5 py-3.5 transition hover:bg-slate-50 dark:hover:bg-slate-800">
+                    <span class="ss-num flex h-9 w-9 items-center justify-center rounded-xl bg-[#25D366]/15 text-xs font-extrabold text-[#128c7b] dark:text-[#25D366]">WA</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="ss-num truncate text-sm font-bold text-slate-800 dark:text-white">07048773865</p>
+                        <p class="text-[11px] text-slate-400">Bilal · Support line 1</p>
+                    </div>
+                    <svg class="h-4 w-4 shrink-0 text-[#25D366]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                    </div>
+    </div>
+
+    <button @click="open = !open"
+            class="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-float transition hover:scale-105 hover:bg-[#1fbe5b]"
+            :class="open ? 'rotate-90' : ''"
+            aria-label="Chat on WhatsApp">
+        <svg x-show="!open" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.15-.174.199-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <svg x-show="open" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" x-cloak><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+</div>
+
+</body>
+</html>

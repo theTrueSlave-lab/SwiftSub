@@ -1,0 +1,132 @@
+{{-- dompdf receipt: supports both successful and failed with reason --}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>SwiftSub Receipt {{ $tx->reference }}</title>
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; color: #142464; margin: 24px; }
+        .header { border-bottom: 3px solid {{ $tx->status === 'successful' ? '#1fa55a' : '#ef4444' }}; padding-bottom: 10px; margin-bottom: 16px; }
+        .brand { font-size: 22px; font-weight: bold; color: #142464; }
+        .tag   { font-size: 11px; color: #64748b; }
+        .badge-success { display: inline-block; background: #1fa55a; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .badge-failed { display: inline-block; background: #ef4444; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .badge-refunded { display: inline-block; background: #0ea5e9; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        table  { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        td     { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+        td.k   { color: #64748b; width: 40%; }
+        td.v   { font-weight: bold; text-align: right; }
+        .total { background: #f0f3ff; }
+        .total td { border-bottom: none; font-size: 15px; }
+        .fail-box { margin-top: 16px; background: #fef2f2; border: 1px solid #fecaca; padding: 12px; border-radius: 8px; }
+        .fail-title { font-size: 12px; font-weight: bold; color: #dc2626; }
+        .fail-reason { font-size: 13px; color: #991b1b; margin-top: 4px; }
+        .success-box { margin-top: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px; border-radius: 8px; font-size: 12px; color: #166534; }
+        .footer { margin-top: 22px; font-size: 10px; color: #94a3b8; text-align: center; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <table><tr>
+            <td style="border:none; width:70%;">
+                <span class="brand">SwiftSub</span><br>
+                <span class="tag">Virtual Top-Up · Data · Airtime · Bills · Pins</span>
+            </td>
+            <td style="border:none; text-align:right;">
+                @if($tx->status === 'successful')
+                    <span class="badge-success">PAID · SUCCESSFUL</span>
+                @elseif($tx->status === 'refunded')
+                    <span class="badge-refunded">FAILED · REFUNDED</span>
+                @else
+                    <span class="badge-failed">{{ strtoupper($tx->status) }}</span>
+                @endif
+                <br>
+                <span class="tag">{{ $tx->created_at->format('d M Y, H:i') }}</span>
+            </td>
+        </tr></table>
+    </div>
+
+    <table>
+        <tr><td class="k">Receipt reference</td><td class="v">{{ $tx->reference }}</td></tr>
+        <tr><td class="k">Customer</td><td class="v">{{ $user->name }} ({{ $user->email }})</td></tr>
+        <tr><td class="k">Service</td><td class="v">{{ ucfirst($tx->service_type) }}</td></tr>
+        <tr><td class="k">Status</td><td class="v">{{ strtoupper($tx->status) }}</td></tr>
+        @foreach (($tx->recipient_details ?? []) as $label => $value)
+            @if (is_scalar($value) && ! in_array($label, ['service_name'], true))
+                <tr><td class="k">{{ ucfirst(str_replace('_', ' ', $label)) }}</td><td class="v">{{ $value }}</td></tr>
+            @endif
+        @endforeach
+        <tr><td class="k">Amount</td><td class="v">&#8358;{{ number_format((float) $tx->amount, 2) }}</td></tr>
+        @if ((float) ($tx->discount ?? 0) > 0)
+            <tr><td class="k">Tier discount</td><td class="v">−&#8358;{{ number_format((float) $tx->discount, 2) }}</td></tr>
+        @endif
+        @if ((float) $tx->fee > 0)
+            <tr><td class="k">Fee</td><td class="v">&#8358;{{ number_format((float) $tx->fee, 2) }}</td></tr>
+        @endif
+        <tr class="total"><td class="k">{{ $tx->status === 'successful' ? 'Total paid' : 'Total debited (refunded)' }}</td><td class="v">&#8358;{{ number_format((float) $tx->total_debited, 2) }}</td></tr>
+    </table>
+
+    @if($tx->status !== 'successful')
+        @php
+            $payload = $tx->vendor_response_payload ?? [];
+            $reason = $payload['error'] ?? $payload['message'] ?? $payload['data']['message'] ?? $payload['reason'] ?? 'Vendor could not fulfil this purchase';
+            if (is_array($reason)) $reason = json_encode($reason);
+            if (str_contains(strtolower($reason), 'insufficient') && str_contains(strtolower($reason), 'balance')) {
+                $reason = 'Service temporarily unavailable — processing delay. Your wallet has been auto-refunded.';
+            }
+        @endphp
+        <div class="fail-box">
+            <div class="fail-title">❌ FAILURE REASON</div>
+            <div class="fail-reason">{{ $reason }}</div>
+            <div style="margin-top:8px; font-size:11px; color:#16a34a; font-weight:bold;">✅ Auto-refunded: ₦{{ number_format((float) $tx->total_debited, 2) }} returned to your wallet</div>
+        </div>
+    @else
+        @php
+            $rawPayload = $tx->vendor_response_payload ?? [];
+            if (is_string($rawPayload)) { $d=json_decode($rawPayload,true); if(is_array($d)) $rawPayload=$d; else $rawPayload=[]; }
+            $pins = data_get($rawPayload, 'pins', []);
+            if (is_string($pins)) { $dp=json_decode($pins,true); if(is_array($dp)) $pins=$dp; else $pins=[]; }
+            if (!is_array($pins)) $pins=[];
+            $cleanPins=[];
+            $add=function($v){ if(!$v||!is_string($v)&&!is_numeric($v))return; $v=trim((string)$v); if($v===''||$v==='----------'||strlen($v)<6||strlen($v)>60)return; if(str_starts_with($v,'{')||str_starts_with($v,'[')||preg_match_all('/\d/',$v)<6)return; foreach($GLOBALS['cleanPins']??[] as $ex){ if(($ex['pin']??'')===$v)return; } $GLOBALS['cleanPins'][]=['pin'=>$v]; };
+            // Use closure with reference
+            $cleanPins=[];
+            $addClean=function($val) use (&$cleanPins){ if(!$val||!is_string($val)&&!is_numeric($val))return; $val=trim((string)$val); if($val===''||$val==='----------'||strlen($val)<6||strlen($val)>60)return; if(str_starts_with($val,'{')||str_starts_with($val,'[')||preg_match_all('/\d/',$val)<6)return; foreach($cleanPins as $ex){ if(($ex['pin']??'')===$val)return; } $cleanPins[]=['pin'=>$val]; };
+            foreach($pins as $p){ $v=is_array($p)?($p['pin']??$p['code']??''):(string)$p; $addClean($v); }
+            if(empty($cleanPins)){
+                for($i=1;$i<=5;$i++){ $k=$i===1?'pin':'pin'.$i; $c=$rawPayload[$k]??$rawPayload['data'][$k]??$rawPayload['result'][$k]??$rawPayload['response'][$k]??$rawPayload['raw_response'][$k]??null; if($c){ $addClean($c); } }
+            }
+            if(empty($cleanPins)){
+                $tmp=[]; $addTmp=function($val) use (&$tmp){ if(!$val||!is_string($val)&&!is_numeric($val))return; $val=trim((string)$val); if($val===''||$val==='----------'||strlen($val)<6||strlen($val)>60)return; if(str_starts_with($val,'{')||preg_match_all('/\d/',$val)<6)return; foreach($tmp as $ex){ if(($ex['pin']??'')===$val)return; } $tmp[]=['pin'=>$val]; };
+                $search=function($data,$d=0) use (&$search,$addTmp){ if($d>5||!is_array($data))return; foreach($data as $kk=>$vv){ $lk=strtolower((string)$kk); if(str_contains($lk,'pin')||$lk==='code'||$lk==='token'){ if(is_string($vv)||is_numeric($vv)) $addTmp($vv); } if(is_array($vv)) $search($vv,$d+1); } };
+                $search($rawPayload);
+                $cleanPins=$tmp;
+                if(empty($cleanPins)){
+                    $rb=$rawPayload['raw_body']??''; if($rb&&is_string($rb)){ if(preg_match_all('/"pin\d*"\s*:\s*"([^"]+)"/i',$rb,$m)){ foreach($m[1] as $mp) $addTmp($mp); $cleanPins=$tmp; } elseif(preg_match_all('/\b\d{12,16}\b/',$rb,$nm)){ foreach($nm[0] as $np) $addTmp($np); $cleanPins=$tmp; } }
+                }
+            }
+        @endphp
+        @if(!empty($cleanPins))
+        <div class="success-box">
+            <div style="font-weight:bold; margin-bottom:6px;">🎓 Your Result-Checker PIN{{ count($cleanPins)>1 ? 's ('.count($cleanPins).')' : '' }}:</div>
+            @foreach($cleanPins as $idx=>$p)
+                <div style="margin:4px 0; padding:6px 10px; background:#ffffff; border:1px solid #bbf7d0; border-radius:6px; font-family:monospace; font-weight:bold;">PIN {{ $idx+1 }}: {{ $p['pin'] }}</div>
+            @endforeach
+        </div>
+        @else
+        <div class="success-box">
+            ✅ Transaction successful — Receipt sent to {{ $user->email }}. PIN: Check dashboard (Ref: {{ $tx->reference }})
+        </div>
+        @endif
+    @endif
+
+    <div class="footer">
+        @if($tx->status === 'successful')
+            This receipt confirms a successful SwiftSub payment.<br>
+        @else
+            This receipt confirms a failed transaction that was auto-refunded. Money returned to your wallet.<br>
+        @endif
+        Keep the reference {{ $tx->reference }} for any support enquiry — swiftsub.ng
+    </div>
+</body>
+</html>

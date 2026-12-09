@@ -1,0 +1,1406 @@
+[
+ {
+  "id": 334,
+  "network": "9MOBILE",
+  "type": "CORPORATE GIFTING",
+  "cost": 16.0,
+  "size": 1.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 337,
+  "network": "9MOBILE",
+  "type": "CORPORATE GIFTING",
+  "cost": 1020.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 338,
+  "network": "9MOBILE",
+  "type": "CORPORATE GIFTING",
+  "cost": 1700.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 340,
+  "network": "9MOBILE",
+  "type": "CORPORATE GIFTING",
+  "cost": 5100.0,
+  "size": 15.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 341,
+  "network": "9MOBILE",
+  "type": "CORPORATE GIFTING",
+  "cost": 6800.0,
+  "size": 20.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 344,
+  "network": "9MOBILE",
+  "type": "CORPORATE GIFTING",
+  "cost": 50.0,
+  "size": 100.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 343,
+  "network": "9MOBILE",
+  "type": "CORPORATE GIFTING",
+  "cost": 110.0,
+  "size": 300.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 293,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 420.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 227,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 810.0,
+  "size": 1.5,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 294,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 1000.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 278,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 1250.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 279,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 1630.0,
+  "size": 4.5,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 295,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 2475.0,
+  "size": 7.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 280,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 3150.0,
+  "size": 11.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 282,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 7850.0,
+  "size": 40.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 283,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 11650.0,
+  "size": 75.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 296,
+  "network": "9MOBILE",
+  "type": "GIFTING",
+  "cost": 165.0,
+  "size": 250.0,
+  "unit": "MB",
+  "days": 7
+ },
+ {
+  "id": 304,
+  "network": "AIRTEL",
+  "type": "CORPORATE GIFTING",
+  "cost": 195000.0,
+  "size": 1.0,
+  "unit": "TB",
+  "days": 30
+ },
+ {
+  "id": 214,
+  "network": "AIRTEL",
+  "type": "CORPORATE GIFTING",
+  "cost": 1480.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 437,
+  "network": "AIRTEL",
+  "type": "CORPORATE GIFTING",
+  "cost": 1950.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 215,
+  "network": "AIRTEL",
+  "type": "CORPORATE GIFTING",
+  "cost": 2460.0,
+  "size": 4.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 438,
+  "network": "AIRTEL",
+  "type": "CORPORATE GIFTING",
+  "cost": 2450.0,
+  "size": 6.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 299,
+  "network": "AIRTEL",
+  "type": "CORPORATE GIFTING",
+  "cost": 7825.0,
+  "size": 25.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 300,
+  "network": "AIRTEL",
+  "type": "CORPORATE GIFTING",
+  "cost": 100.0,
+  "size": 100.0,
+  "unit": "MB",
+  "days": 1
+ },
+ {
+  "id": 245,
+  "network": "AIRTEL",
+  "type": "CORPORATE GIFTING",
+  "cost": 299.0,
+  "size": 300.0,
+  "unit": "MB",
+  "days": 2
+ },
+ {
+  "id": 246,
+  "network": "AIRTEL",
+  "type": "CORPORATE GIFTING",
+  "cost": 490.0,
+  "size": 500.0,
+  "unit": "MB",
+  "days": 7
+ },
+ {
+  "id": 442,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 350.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 3
+ },
+ {
+  "id": 460,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 520.0,
+  "size": 1.5,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 443,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 600.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 2
+ },
+ {
+  "id": 458,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 760.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 2
+ },
+ {
+  "id": 491,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 520.0,
+  "size": 3.2,
+  "unit": "GB",
+  "days": 3
+ },
+ {
+  "id": 459,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 1000.0,
+  "size": 4.0,
+  "unit": "GB",
+  "days": 2
+ },
+ {
+  "id": 457,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 1550.0,
+  "size": 4.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 489,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 2000.0,
+  "size": 6.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 498,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 2500.0,
+  "size": 8.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 446,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 3050.0,
+  "size": 10.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 447,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 5000.0,
+  "size": 13.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 483,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 60.0,
+  "size": 150.0,
+  "unit": "MB",
+  "days": 1
+ },
+ {
+  "id": 488,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 80.0,
+  "size": 250.0,
+  "unit": "MB",
+  "days": 1
+ },
+ {
+  "id": 486,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 370.0,
+  "size": 500.0,
+  "unit": "MB",
+  "days": 1
+ },
+ {
+  "id": 485,
+  "network": "AIRTEL",
+  "type": "DATA AWOOF",
+  "cost": 220.0,
+  "size": 600.0,
+  "unit": "MB",
+  "days": 2
+ },
+ {
+  "id": 405,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 590.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 419,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 600.0,
+  "size": 1.5,
+  "unit": "GB",
+  "days": 2
+ },
+ {
+  "id": 406,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 1450.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 404,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 975.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 2
+ },
+ {
+  "id": 415,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 1970.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 440,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 2450.0,
+  "size": 4.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 441,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 1460.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 2
+ },
+ {
+  "id": 416,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 2450.0,
+  "size": 6.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 418,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 2950.0,
+  "size": 8.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 414,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 2950.0,
+  "size": 10.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 417,
+  "network": "AIRTEL",
+  "type": "GIFTING",
+  "cost": 490.0,
+  "size": 500.0,
+  "unit": "MB",
+  "days": 7
+ },
+ {
+  "id": 477,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 340.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 3
+ },
+ {
+  "id": 480,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 360.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 306,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 405.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 307,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 810.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 478,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 1020.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 3
+ },
+ {
+  "id": 481,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 1080.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 479,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 1700.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 3
+ },
+ {
+  "id": 482,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 1800.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 309,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 2025.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 310,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 4050.0,
+  "size": 10.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 312,
+  "network": "GLO",
+  "type": "CORPORATE GIFTING",
+  "cost": 96.0,
+  "size": 200.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 233,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 470.0,
+  "size": 1.5,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 284,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 960.0,
+  "size": 3.5,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 287,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 1450.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 503,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 1950.0,
+  "size": 6.15,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 508,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 2400.0,
+  "size": 7.25,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 502,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 2900.0,
+  "size": 10.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 507,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 4750.0,
+  "size": 16.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 506,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 5600.0,
+  "size": 20.5,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 505,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 74500.0,
+  "size": 28.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 504,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 9500.0,
+  "size": 38.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 241,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 15300.0,
+  "size": 64.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 288,
+  "network": "GLO",
+  "type": "GIFTING",
+  "cost": 18900.0,
+  "size": 107.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 248,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 285.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 250,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 570.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 266,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 855.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 265,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 1425.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 211,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 2850.0,
+  "size": 10.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 370,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 3420.0,
+  "size": 12.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 301,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 4275.0,
+  "size": 15.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 290,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 5700.0,
+  "size": 20.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 367,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 8550.0,
+  "size": 30.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 263,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 11400.0,
+  "size": 40.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 369,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 14250.0,
+  "size": 50.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 372,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 17100.0,
+  "size": 60.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 375,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 19950.0,
+  "size": 70.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 376,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 22800.0,
+  "size": 80.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 373,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 25650.0,
+  "size": 90.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 291,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 72.0,
+  "size": 250.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 264,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING",
+  "cost": 143.0,
+  "size": 500.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 319,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 254.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 331,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 381.0,
+  "size": 1.5,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 320,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 508.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 321,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 762.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 322,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 1016.0,
+  "size": 4.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 353,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 1143.0,
+  "size": 4.5,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 323,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 1270.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 324,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 1524.0,
+  "size": 6.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 325,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 1778.0,
+  "size": 7.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 326,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 2032.0,
+  "size": 8.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 328,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 2286.0,
+  "size": 9.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 329,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 2540.0,
+  "size": 10.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 330,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 3810.0,
+  "size": 15.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 354,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 5080.0,
+  "size": 20.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 355,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 6350.0,
+  "size": 25.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 356,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 7620.0,
+  "size": 30.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 362,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 10160.0,
+  "size": 40.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 357,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 12.7,
+  "size": 50.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 333,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 25.4,
+  "size": 100.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 364,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 38.1,
+  "size": 150.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 359,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 63.5,
+  "size": 250.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 332,
+  "network": "MTN",
+  "type": "CORPORATE GIFTING 2",
+  "cost": 76.2,
+  "size": 300.0,
+  "unit": "MB",
+  "days": 30
+ },
+ {
+  "id": 345,
+  "network": "MTN",
+  "type": "DATA COUPONS",
+  "cost": 360.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 1
+ },
+ {
+  "id": 453,
+  "network": "MTN",
+  "type": "DATA SHARE",
+  "cost": 600.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 496,
+  "network": "MTN",
+  "type": "DATA SHARE",
+  "cost": 550.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 454,
+  "network": "MTN",
+  "type": "DATA SHARE",
+  "cost": 850.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 456,
+  "network": "MTN",
+  "type": "DATA SHARE",
+  "cost": 1650.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 494,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 300.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 1
+ },
+ {
+  "id": 397,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 730.0,
+  "size": 1.2,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 408,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 585.0,
+  "size": 1.5,
+  "unit": "GB",
+  "days": 2
+ },
+ {
+  "id": 398,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 965.0,
+  "size": 1.5,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 435,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 1450.0,
+  "size": 1.8,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 493,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 390.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 381,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 1460.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 434,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 875.0,
+  "size": 2.5,
+  "unit": "GB",
+  "days": 2
+ },
+ {
+  "id": 383,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 965.0,
+  "size": 3.2,
+  "unit": "GB",
+  "days": 2
+ },
+ {
+  "id": 432,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 1455.0,
+  "size": 3.5,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 384,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 2450.0,
+  "size": 6.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 431,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 3400.0,
+  "size": 7.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 390,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 4370.0,
+  "size": 10.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 400,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 5350.0,
+  "size": 12.5,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 401,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 4850.0,
+  "size": 14.5,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 391,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 6260.0,
+  "size": 16.5,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 403,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 8700.0,
+  "size": 25.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 429,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 6790.0,
+  "size": 35.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 428,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 10670.0,
+  "size": 36.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 395,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 17460.0,
+  "size": 75.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 393,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 29000.0,
+  "size": 150.0,
+  "unit": "GB",
+  "days": 60
+ },
+ {
+  "id": 427,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 36100.0,
+  "size": 200.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 426,
+  "network": "MTN",
+  "type": "GIFTING",
+  "cost": 440.0,
+  "size": 750.0,
+  "unit": "MB",
+  "days": 3
+ },
+ {
+  "id": 207,
+  "network": "MTN",
+  "type": "SME",
+  "cost": 775.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 302,
+  "network": "MTN",
+  "type": "SME",
+  "cost": 750000.0,
+  "size": 1.0,
+  "unit": "TB",
+  "days": 30
+ },
+ {
+  "id": 424,
+  "network": "MTN",
+  "type": "SME",
+  "cost": 1450.0,
+  "size": 1.8,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 208,
+  "network": "MTN",
+  "type": "SME",
+  "cost": 1450.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 209,
+  "network": "MTN",
+  "type": "SME",
+  "cost": 2410.0,
+  "size": 3.5,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 210,
+  "network": "MTN",
+  "type": "SME",
+  "cost": 3400.0,
+  "size": 7.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 247,
+  "network": "MTN",
+  "type": "SME",
+  "cost": 4400.0,
+  "size": 10.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 212,
+  "network": "MTN",
+  "type": "SME",
+  "cost": 280.0,
+  "size": 500.0,
+  "unit": "MB",
+  "days": 7
+ },
+ {
+  "id": 313,
+  "network": "MTN",
+  "type": "SME2",
+  "cost": 400.0,
+  "size": 1.0,
+  "unit": "GB",
+  "days": 7
+ },
+ {
+  "id": 314,
+  "network": "MTN",
+  "type": "SME2",
+  "cost": 840.0,
+  "size": 2.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 315,
+  "network": "MTN",
+  "type": "SME2",
+  "cost": 1260.0,
+  "size": 3.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 316,
+  "network": "MTN",
+  "type": "SME2",
+  "cost": 2100.0,
+  "size": 5.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 317,
+  "network": "MTN",
+  "type": "SME2",
+  "cost": 4430.0,
+  "size": 10.0,
+  "unit": "GB",
+  "days": 30
+ },
+ {
+  "id": 318,
+  "network": "MTN",
+  "type": "SME2",
+  "cost": 350.0,
+  "size": 500.0,
+  "unit": "MB",
+  "days": 30
+ }
+]

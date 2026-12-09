@@ -1,0 +1,221 @@
+<?php
+
+namespace App\Http\Controllers\Services;
+
+use App\Http\Controllers\Controller;
+use App\Models\Service;
+use App\Models\Transaction;
+use App\Services\VendorRouterService;
+use App\Services\WalletService;
+use App\Services\WhatsApp\NotificationBotService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Throwable;
+
+/**
+ * Template for the five VTU flows. Implements the canonical two-phase
+ * purchase pipeline shared by Data / Airtime / Electricity / Cable /
+ * Education controllers:
+ *
+ *   validate → resolve Service → PHASE 1 debit (WalletService)
+ *            → PHASE 2 vendor call (VendorRouterService, outside DB tx)
+ *            → settle (success | auto-reverse) → notifications + webhooks
+ */
+abstract class AbstractServiceController extends Controller
+{
+    public function __construct(
+        protected readonly WalletService $wallets,
+        protected readonly VendorRouterService $router,
+        protected readonly NotificationBotService $notifier,
+    ) {
+    }
+
+    abstract protected function view(): string;
+
+    abstract protected function viewData(): array;
+
+    abstract protected function resolveService(Request $request): Service;
+
+    /** @return array<string, mixed> */
+    abstract protected function recipientDetails(Request $request, Service $service): array;
+
+    /** @return array<string, mixed> */
+    protected function vendorPayload(Request $request, Service $service): array
+    {
+        return [
+            'service'    => $service->category,
+            'provider'   => $service->network_or_provider,
+            'plan'       => $service->name,
+            'recipient'  => $this->recipientDetails($request, $service),
+        ];
+    }
+
+    protected function amount(Request $request, Service $service): float
+    {
+        return (float) $service->selling_price;
+    }
+
+    /**
+     * Tier/volume discount (₦) deducted from what the user actually pays
+     * (amount + fee − discount = total debited). Now applies to ALL services
+     * per owner request 2026-09-28 - Tier 2 gets 10% of profit, Tier 3 gets 50%.
+     */
+    protected function discount(Request $request, Service $service): float
+    {
+        try {
+            return app(\App\Services\TierPricing::class)->discountFor($request->user(), $service);
+        } catch (\Throwable $e) {
+            return 0.0;
+        }
+    }
+
+    public function index(Request $request)
+    {
+        return view($this->view(), array_merge(
+            $this->viewData(),
+            ['wallet' => $request->user()->wallet],
+        ));
+    }
+
+    /**
+     * POST purchase endpoint (protected by ProtectPinAttempts middleware).
+     */
+    public function purchase(Request $request)
+    {
+        $request->validate($this->rules($request));
+
+        $service = $this->resolveService($request);
+        $amount  = $this->amount($request, $service);
+
+        // "Save this number" (optional) — persisted after the money path so a
+        // beneficiary can never block or fail a purchase. Deduped + capped.
+        $numberSaved = false;
+        if ($request->boolean('save_beneficiary') && in_array($service->category, \App\Models\Beneficiary::CATEGORIES, true)) {
+            $number = (string) ($request->input('phone') ?? $request->input('meter_number') ?? $request->input('iuc_number') ?? '');
+            if ($number !== '') {
+                $numberSaved = \App\Http\Controllers\BeneficiaryController::saveFromPurchase(
+                    $request->user(), $service->category, $number,
+                    (string) $request->input('beneficiary_label', ''),
+                    $service->network_or_provider,
+                ) !== null;
+            }
+        }
+
+        try {
+            // ── PHASE 1: atomic pre-debit ────────────────────────────
+            $transaction = $this->wallets->debitForPurchase(
+                user:              $request->user(),
+                serviceType:       $service->category,
+                amount:            $amount,
+                discount:          $this->discount($request, $service),
+                recipientDetails:  array_merge(
+                    $this->recipientDetails($request, $service),
+                    ['service_name' => $service->name],
+                ),
+                ipAddress:         $request->ip(),
+            );
+
+            // ── PHASE 2: vendor fulfilment (no locks held) ───────────
+            try {
+                $result = $this->router->execute($transaction, $service, $this->vendorPayload($request, $service));
+            } catch (Throwable $e) {
+                Log::error('Vendor call threw: '.$e->getMessage(), ['ref' => $transaction->reference]);
+                $result = ['successful' => false, 'payload' => ['error' => $e->getMessage()]];
+            }
+
+            if ($result['successful']) {
+                $transaction = $this->wallets->markSuccessful($transaction, $result['payload']);
+
+                // ── NOTIFICATIONS + WEBHOOKS (never breaks flow) ───────
+                try {
+                    $this->notifier->handle($transaction->fresh(), $result['payload'], $service);
+                } catch (Throwable $e) {
+                    Log::error('Notifier failed after success: '.$e->getMessage(), ['ref' => $transaction->reference]);
+                }
+
+                return $this->respond($request, $transaction, true,
+                    ucfirst($service->category).' purchase successful. A receipt has been saved to your transactions.'
+                    .($numberSaved ? ' Number saved for next time.' : ''));
+            }
+
+            $transaction = $this->wallets->reverseFailure($transaction, $result['payload']);
+
+            // ── NOTIFICATIONS + WEBHOOKS for failure path ───────────
+            try {
+                $this->notifier->handle($transaction->fresh(), $result['payload'], $service);
+            } catch (Throwable $e) {
+                Log::error('Notifier failed after failure: '.$e->getMessage(), ['ref' => $transaction->reference]);
+            }
+
+            return $this->respond($request, $transaction, false,
+                'Vendor could not fulfil this purchase. Your wallet has been auto-refunded.');
+        } catch (\App\Exceptions\InsufficientFundsException $e) {
+            return $this->respond($request, null, false, $e->getMessage());
+        }
+    }
+
+    /** @return array<string, string> */
+    protected function rules(Request $request): array
+    {
+        return [];
+    }
+
+    /**
+     * Network↔phone-prefix agreement rules for DATA & AIRTIME — blocks the
+     * classic wrong-network purchase (MTN plan + GLO number) BEFORE any
+     * wallet debit:
+     *   ① phone must carry a known MTN/GLO/Airtel/9mobile prefix
+     *   ② the selected network must match the number's prefix-detected
+     *      network — unless the user explicitly acknowledged a PORTED number
+     *      (ported_ack=1; ported lines keep their original prefix forever).
+     * The JS wizard (SwiftSub.detectNetwork) mirrors this gate client-side;
+     * these server rules are the authoritative ones (API clients included).
+     *
+     * @return array<string, array<int, mixed>>
+     */
+    protected function networkAgreementRules(Request $request): array
+    {
+        return [
+            'phone' => [
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    $phone = preg_replace('/\D/', '', (string) $value) ?? '';
+                    if (strlen($phone) === 11 && \App\Support\NetworkPrefixes::detect($phone) === null) {
+                        $fail('This number does not match any MTN, GLO, Airtel or 9mobile prefix. Please double-check the recipient number.');
+                    }
+                },
+            ],
+            'network' => [
+                function (string $attribute, mixed $value, \Closure $fail) use ($request): void {
+                    $detected = \App\Support\NetworkPrefixes::detect((string) $request->input('phone'));
+                    if ($detected !== null
+                        && strtoupper((string) $value) !== $detected
+                        && ! $request->boolean('ported_ack')) {
+                        $fail("This number ({$request->input('phone')}) is a {$detected} line, but ".strtoupper((string) $value).' was selected. Choose '.$detected.", or tick 'My number is ported' if it was ported to ".strtoupper((string) $value).'.');
+                    }
+                },
+            ],
+        ];
+    }
+
+    protected function respond(Request $request, ?Transaction $transaction, bool $success, string $message)
+    {
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status'      => $success ? 'success' : 'error',
+                'message'     => $message,
+                'transaction' => $transaction?->only(['reference', 'service_type', 'amount', 'total_debited', 'status']),
+            ], $success ? 200 : 422);
+        }
+
+        return redirect()
+            ->route($this->successRoute())
+            ->with($success ? 'purchase.success' : 'purchase.error', $message)
+            ->with('tx.reference', $transaction?->reference);
+    }
+
+    protected function successRoute(): string
+    {
+        return 'transactions.index';
+    }
+}

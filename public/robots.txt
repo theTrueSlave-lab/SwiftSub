@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /wallet/
+Disallow: /transactions/
+Disallow: /beneficiaries/
+Disallow: /profile/
+Disallow: /verify-tier/
+Sitemap: https://yourdomain.com/sitemap.xml

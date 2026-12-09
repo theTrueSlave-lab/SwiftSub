@@ -1,0 +1,2079 @@
+{
+  "uploaded_total": 70,
+  "uploaded_explicit_social": 12,
+  "uploaded_explicit_list": [
+    {
+      "size": "2.0GB",
+      "size_mb": 2000,
+      "cost": 388,
+      "validity": "Weekly",
+      "label": "2.0GB GIFTING = N388 Weekly [SOCIAL PROMO]",
+      "explicit_social": true,
+      "note": "EXPLICIT SOCIAL PROMO"
+    },
+    {
+      "size": "750.0MB",
+      "size_mb": 750,
+      "cost": 437,
+      "validity": "3days + free 1hr (YT/IG/TT)",
+      "label": "750.0MB GIFTING = N437 3days + free 1hr (YT/IG/TT)",
+      "explicit_social": true,
+      "note": "YT/IG/TT = YouTube/Instagram/TikTok social"
+    },
+    {
+      "size": "1.0GB",
+      "size_mb": 1000,
+      "cost": 294,
+      "validity": "3DAYS (social bundle)",
+      "label": "1.0GB GIFTING = N294 3DAYS VALIDITY(social bundle)",
+      "explicit_social": true,
+      "note": "EXPLICIT social bundle"
+    },
+    {
+      "size": "750.0MB",
+      "size_mb": 750,
+      "cost": 441,
+      "validity": "3day +Free 1hrYT/IG/TikT",
+      "label": "750.0MB DATA COUPONS = N441 3day +Free 1hrYT\\IG/TikT",
+      "explicit_social": true,
+      "note": "YT/IG/TikT = social"
+    },
+    {
+      "size": "200.0MB",
+      "size_mb": 200,
+      "cost": 120,
+      "validity": "1DAY/24HRS SOCIAL ONLY",
+      "label": "200.0MB GIFTING = N120 1DAY/24HRS SOCIAL ONLY",
+      "explicit_social": true,
+      "note": "EXPLICIT SOCIAL ONLY - matches MTN 200MB All Social"
+    },
+    {
+      "size": "1.0GB",
+      "size_mb": 1000,
+      "cost": 291,
+      "validity": "3DAYS FOR INSTA/TIKTOK/YOUTUBE",
+      "label": "1.0GB GIFTING = N291 3DAYS{FOR INSTA/TIKTOK/YOUTUBE",
+      "explicit_social": true,
+      "note": "EXPLICIT social - Insta/TikTok/YouTube"
+    },
+    {
+      "size": "2.0GB",
+      "size_mb": 2000,
+      "cost": 390,
+      "validity": "7DAYS FOR TIKTOK ONLY",
+      "label": "2.0GB GIFTING = N390 7DAYS FOR TIKTOK ONLY",
+      "explicit_social": true,
+      "note": "EXPLICIT TIKTOK ONLY"
+    },
+    {
+      "size": "750.0MB",
+      "size_mb": 750,
+      "cost": 441,
+      "validity": "3day +Free 1hr YT/IG/Tik",
+      "label": "750.0MB GIFTING = N441 3day +Free 1hr YT/IG/Tik",
+      "explicit_social": true,
+      "note": "YT/IG/Tik = social"
+    },
+    {
+      "size": "200.0MB",
+      "size_mb": 200,
+      "cost": 120,
+      "validity": "1DAY/24HRS SOCIAL ONLY",
+      "label": "200.0MB SME2 = N120 1DAY/24HRS SOCIAL ONLY",
+      "explicit_social": true
+    },
+    {
+      "size": "1.0GB",
+      "size_mb": 1000,
+      "cost": 291,
+      "validity": "3DAYS FOR INSTA/TIKTOK/YOUTUBE",
+      "label": "1.0GB SME2 = N291 3DAYS{FOR INSTA/TIKTOK/YOUTUBE",
+      "explicit_social": true
+    },
+    {
+      "size": "2.0GB",
+      "size_mb": 2000,
+      "cost": 390,
+      "validity": "7DAYS FOR TIKTOK ONLY",
+      "label": "2.0GB SME2 = N390 7DAYS FOR TIKTOK ONLY",
+      "explicit_social": true
+    },
+    {
+      "size": "750.0MB",
+      "size_mb": 750,
+      "cost": 441,
+      "validity": "3day +Free 1hr YT/IG/Tik",
+      "label": "750.0MB SME2 = N441 3day +Free 1hr YT/IG/Tik",
+      "explicit_social": true
+    }
+  ],
+  "pricelist_total": 827,
+  "matches_uploaded_to_pricelist": 55,
+  "matches_detail": [
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 300,
+        "validity": "1day",
+        "label": "1.0GB GIFTING = N300 1day [SPACIAL PROMO]",
+        "explicit_social": false,
+        "note": "SPACIAL PROMO - likely social"
+      },
+      "pricelist_matches": [
+        {
+          "id": 494,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 300.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "uploaded": {
+        "size": "2.0GB",
+        "size_mb": 2000,
+        "cost": 388,
+        "validity": "Weekly",
+        "label": "2.0GB GIFTING = N388 Weekly [SOCIAL PROMO]",
+        "explicit_social": true,
+        "note": "EXPLICIT SOCIAL PROMO"
+      },
+      "pricelist_matches": [
+        {
+          "id": 608,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 390.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 493,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 390.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "750.0MB",
+        "size_mb": 750,
+        "cost": 437,
+        "validity": "3days + free 1hr (YT/IG/TT)",
+        "label": "750.0MB GIFTING = N437 3days + free 1hr (YT/IG/TT)",
+        "explicit_social": true,
+        "note": "YT/IG/TT = YouTube/Instagram/TikTok social"
+      },
+      "pricelist_matches": [
+        {
+          "id": 624,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 441.0,
+          "size": 750.0,
+          "unit": "MB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 622,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 441.0,
+          "size": 750.0,
+          "unit": "MB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 426,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 440.0,
+          "size": 750.0,
+          "unit": "MB",
+          "days": 3,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 482,
+        "validity": "1 DAYS +1.5minutes",
+        "label": "1.0GB GIFTING = N482 [1 DAYS] +1.5minutes",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 404,
+          "network": "9MOBILE",
+          "type": "GIFTING",
+          "size": 1.0,
+          "unit": "GB",
+          "subscriber_cost": 485.0,
+          "vendor_cost": 483.0,
+          "days": 30,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 296,
+          "network": "9MOBILE",
+          "type": "CORPORATE GIFTING",
+          "cost": 480.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "500.0MB",
+        "size_mb": 500,
+        "cost": 482,
+        "validity": "7days",
+        "label": "500.0MB GIFTING = N482 7days [GIFTING]",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 219,
+          "network": "MTN",
+          "type": "SME",
+          "cost": 485.0,
+          "size": 500.0,
+          "unit": "MB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 217,
+          "network": "AIRTEL",
+          "type": "CORPORATE GIFTING",
+          "cost": 478.0,
+          "size": 500.0,
+          "unit": "MB",
+          "days": 30,
+          "_source": "opendatasub-pricelist.json"
+        },
+        {
+          "id": 340,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 487.0,
+          "size": 500.0,
+          "unit": "MB",
+          "days": 7,
+          "_source": "opendatasub-pricelist.json"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "uploaded": {
+        "size": "1.5GB",
+        "size_mb": 1500,
+        "cost": 583,
+        "validity": "2 Days",
+        "label": "1.5GB GIFTING = N583 2 Days",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 199,
+          "network": "MTN",
+          "type": "GIFTING",
+          "size": 1.5,
+          "unit": "GB",
+          "cost": 588.0,
+          "days": 2,
+          "_source": "bilaldasub-pricelist.json"
+        },
+        {
+          "id": 293,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 588.0,
+          "size": 1.5,
+          "unit": "GB",
+          "days": 2,
+          "_source": "opendatasub-pricelist.json"
+        },
+        {
+          "id": 408,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 585.0,
+          "size": 1.5,
+          "unit": "GB",
+          "days": 2,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "uploaded": {
+        "size": "2.0GB",
+        "size_mb": 2000,
+        "cost": 720,
+        "validity": "2 DAYS",
+        "label": "2.0GB GIFTING = N720 [2 DAYS]",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 250,
+          "network": "9MOBILE",
+          "type": "SME",
+          "cost": 720.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 774,
+        "validity": "7days",
+        "label": "1.0GB GIFTING = N774 7days[GIFTING]",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 165,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "size": 1.0,
+          "unit": "GB",
+          "cost": 779.0,
+          "days": 7,
+          "_source": "bilaldasub-pricelist.json"
+        },
+        {
+          "id": 207,
+          "network": "MTN",
+          "type": "SME",
+          "cost": 775.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "2.5GB",
+        "size_mb": 2500,
+        "cost": 870,
+        "validity": "2-days",
+        "label": "2.5GB GIFTING = N870 [2-days]",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 338,
+          "network": "MTN",
+          "type": "GIFTING",
+          "size": 2.5,
+          "unit": "GB",
+          "subscriber_cost": 875.0,
+          "vendor_cost": 869.0,
+          "days": 2,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 434,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 875.0,
+          "size": 2.5,
+          "unit": "GB",
+          "days": 2,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "1.5GB",
+        "size_mb": 1500,
+        "cost": 960,
+        "validity": "7days+5minutes",
+        "label": "1.5GB GIFTING = N960 7days[GIFTING]+5minutes",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 467,
+          "network": "MTN",
+          "type": "SME",
+          "cost": 965.0,
+          "size": 1.5,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 398,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 965.0,
+          "size": 1.5,
+          "unit": "GB",
+          "days": 7,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "1.8GB",
+        "size_mb": 1800,
+        "cost": 1445,
+        "validity": "7days",
+        "label": "1.8GB GIFTING = N1445 Thryve data +35M [7days]",
+        "explicit_social": false,
+        "note": "Thryve - maybe social?"
+      },
+      "pricelist_matches": [
+        {
+          "id": 435,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 1450.0,
+          "size": 1.8,
+          "unit": "GB",
+          "days": 7,
+          "_source": "maskawa-pricelist.json"
+        },
+        {
+          "id": 424,
+          "network": "MTN",
+          "type": "SME",
+          "cost": 1450.0,
+          "size": 1.8,
+          "unit": "GB",
+          "days": 30,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "10.0GB",
+        "size_mb": 10000,
+        "cost": 4350,
+        "validity": "30days +10 minutes",
+        "label": "10.0GB GIFTING = N4350 [30days] +10 minutes",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 265,
+          "network": "GLO",
+          "type": "CORPORATE GIFTING",
+          "cost": 4350.0,
+          "size": 10.0,
+          "unit": "GB",
+          "days": 30,
+          "_source": "opendatasub-pricelist.json"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "uploaded": {
+        "size": "150.0MB",
+        "size_mb": 150,
+        "cost": 55,
+        "validity": "1DAY",
+        "label": "150.0MB GIFTING = N55 1DAY VALIDITY",
+        "explicit_social": false,
+        "note": "Matches Airtel 150MB social daily"
+      },
+      "pricelist_matches": [
+        {
+          "id": 436,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 55.0,
+          "size": 150.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 437,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 55.0,
+          "size": 150.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 483,
+          "network": "AIRTEL",
+          "type": "DATA AWOOF",
+          "cost": 60.0,
+          "size": 150.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "uploaded": {
+        "size": "150.0MB",
+        "size_mb": 150,
+        "cost": 55,
+        "validity": "1DAY",
+        "label": "150.0MB GIFTING = N55 1DAY VALIDITY duplicate",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 436,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 55.0,
+          "size": 150.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 437,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 55.0,
+          "size": 150.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 483,
+          "network": "AIRTEL",
+          "type": "DATA AWOOF",
+          "cost": 60.0,
+          "size": 150.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "uploaded": {
+        "size": "300.0MB",
+        "size_mb": 300,
+        "cost": 110,
+        "validity": "2DAYS",
+        "label": "300.0MB GIFTING = N110 2DAYS VALIDITY",
+        "explicit_social": false,
+        "note": "Glo My-G 300MB N100 1d official"
+      },
+      "pricelist_matches": [
+        {
+          "id": 560,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 110.0,
+          "size": 300.0,
+          "unit": "MB",
+          "days": 2,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 561,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 110.0,
+          "size": 300.0,
+          "unit": "MB",
+          "days": 2,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 343,
+          "network": "9MOBILE",
+          "type": "CORPORATE GIFTING",
+          "cost": 110.0,
+          "size": 300.0,
+          "unit": "MB",
+          "days": 30,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "uploaded": {
+        "size": "600.0MB",
+        "size_mb": 600,
+        "cost": 210,
+        "validity": "2DAYS",
+        "label": "600.0MB GIFTING = N210 2DAYS VALIDITY",
+        "explicit_social": false,
+        "note": "Airtel 600MB social 2d"
+      },
+      "pricelist_matches": [
+        {
+          "id": 558,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 210.0,
+          "size": 600.0,
+          "unit": "MB",
+          "days": 2,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 559,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 210.0,
+          "size": 600.0,
+          "unit": "MB",
+          "days": 2,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 179,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "size": 600.0,
+          "unit": "MB",
+          "cost": 205.0,
+          "days": 2,
+          "_source": "bilaldasub-pricelist.json"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "uploaded": {
+        "size": "1.2GB",
+        "size_mb": 1200,
+        "cost": 250,
+        "validity": "7days",
+        "label": "1.2GB GIFTING = N250 7days Validity",
+        "explicit_social": false,
+        "note": "MTN 1.2GB All Social Monthly N450 official"
+      },
+      "pricelist_matches": [
+        {
+          "id": 672,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 250.0,
+          "size": 1.2,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 673,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 250.0,
+          "size": 1.2,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 294,
+        "validity": "3DAYS (social bundle)",
+        "label": "1.0GB GIFTING = N294 3DAYS VALIDITY(social bundle)",
+        "explicit_social": true,
+        "note": "EXPLICIT social bundle"
+      },
+      "pricelist_matches": [
+        {
+          "id": 483,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 294.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 484,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 294.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 606,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 291.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "uploaded": {
+        "size": "2.0GB",
+        "size_mb": 2000,
+        "cost": 350,
+        "validity": "7DAYS",
+        "label": "2.0GB GIFTING = N350 7DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 674,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 350.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 675,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 350.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "1.5GB",
+        "size_mb": 1500,
+        "cost": 410,
+        "validity": "1DAY",
+        "label": "1.5GB GIFTING = N410 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 592,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 410.0,
+          "size": 1.5,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 593,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 410.0,
+          "size": 1.5,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 174,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "size": 1.5,
+          "unit": "GB",
+          "cost": 405.0,
+          "days": 1,
+          "_source": "bilaldasub-pricelist.json"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "uploaded": {
+        "size": "2.0GB",
+        "size_mb": 2000,
+        "cost": 570,
+        "validity": "2DAYS",
+        "label": "2.0GB GIFTING = N570 2DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 596,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 570.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 2,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 597,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 570.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 2,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 178,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "size": 2.0,
+          "unit": "GB",
+          "cost": 570.0,
+          "days": 7,
+          "_source": "bilaldasub-pricelist.json"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "uploaded": {
+        "size": "3.2GB",
+        "size_mb": 3200,
+        "cost": 600,
+        "validity": "30 DAYS",
+        "label": "3.2GB GIFTING = N600 30 DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 676,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 600.0,
+          "size": 3.2,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 678,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 600.0,
+          "size": 3.2,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 677,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 600.0,
+          "size": 3.2,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "uploaded": {
+        "size": "3.2GB",
+        "size_mb": 3200,
+        "cost": 600,
+        "validity": "7DAYS",
+        "label": "3.2GB GIFTING = N600 7DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 676,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 600.0,
+          "size": 3.2,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 678,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 600.0,
+          "size": 3.2,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 677,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 600.0,
+          "size": 3.2,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "uploaded": {
+        "size": "3.0GB",
+        "size_mb": 3000,
+        "cost": 735,
+        "validity": "1DAYS",
+        "label": "3.0GB GIFTING = N735 1DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 552,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 735.0,
+          "size": 3.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 553,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 735.0,
+          "size": 3.0,
+          "unit": "GB",
+          "days": 2,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "6.5GB",
+        "size_mb": 6500,
+        "cost": 1200,
+        "validity": "14DAYS",
+        "label": "6.5GB GIFTING = N1200 14DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 680,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 1200.0,
+          "size": 6.5,
+          "unit": "GB",
+          "days": 14,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 681,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 1200.0,
+          "size": 6.5,
+          "unit": "GB",
+          "days": 14,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "75.0MB",
+        "size_mb": 75,
+        "cost": 80,
+        "validity": "1DAY",
+        "label": "75.0MB DATA COUPONS = N80 1DAY VALIDITY",
+        "explicit_social": false,
+        "note": "Matches suspected list - tiny daily"
+      },
+      "pricelist_matches": [
+        {
+          "id": 296,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 75.0,
+          "unit": "MB",
+          "subscriber_cost": 80.0,
+          "vendor_cost": 79.0,
+          "days": 1,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 462,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 80.0,
+          "size": 75.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 408,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 80.0,
+          "size": 75.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "uploaded": {
+        "size": "110.0MB",
+        "size_mb": 110,
+        "cost": 96,
+        "validity": "1DAY",
+        "label": "110.0MB DATA COUPONS = N96 1DAY VALIDITY",
+        "explicit_social": false,
+        "note": "Matches suspected list"
+      },
+      "pricelist_matches": [
+        {
+          "id": 297,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 110.0,
+          "unit": "MB",
+          "subscriber_cost": 100.0,
+          "vendor_cost": 98.0,
+          "days": 1,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 361,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "size": 110.0,
+          "unit": "MB",
+          "subscriber_cost": 99.0,
+          "vendor_cost": 98.0,
+          "days": 1,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 444,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 96.0,
+          "size": 110.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 6
+    },
+    {
+      "uploaded": {
+        "size": "230.0MB",
+        "size_mb": 230,
+        "cost": 195,
+        "validity": "1DAY",
+        "label": "230.0MB DATA COUPONS = N195 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 299,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 230.0,
+          "unit": "MB",
+          "subscriber_cost": 200.0,
+          "vendor_cost": 197.0,
+          "days": 1,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 350,
+          "network": "AIRTEL",
+          "type": "SME",
+          "size": 230.0,
+          "unit": "MB",
+          "subscriber_cost": 193.0,
+          "vendor_cost": 192.0,
+          "days": 2,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 446,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 195.0,
+          "size": 230.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 7
+    },
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 230,
+        "validity": "1DAY",
+        "label": "1.0GB DATA COUPONS = N230 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 394,
+          "network": "9MOBILE",
+          "type": "SME",
+          "size": 1.0,
+          "unit": "GB",
+          "subscriber_cost": 225.0,
+          "vendor_cost": 223.0,
+          "days": 30,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 639,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 230.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 250,
+        "validity": "30DAYS",
+        "label": "1.0GB DATA COUPONS = N250 30DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 670,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 250.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 668,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 250.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 20,
+          "network": "MTN",
+          "type": "GIFTING",
+          "size": 1.0,
+          "unit": "GB",
+          "cost": 250.0,
+          "days": 30,
+          "_source": "bilaldasub-pricelist.json"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "uploaded": {
+        "size": "0.5GB",
+        "size_mb": 500,
+        "cost": 270,
+        "validity": "7DAYS",
+        "label": "0.5GB DATA COUPONS = N270 7DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 300,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 500.0,
+          "unit": "MB",
+          "subscriber_cost": 275.0,
+          "vendor_cost": 269.0,
+          "days": 7,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 591,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 270.0,
+          "size": 0.5,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 589,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 270.0,
+          "size": 0.5,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "uploaded": {
+        "size": "1000.0MB",
+        "size_mb": 1000,
+        "cost": 395,
+        "validity": "7DAYS",
+        "label": "1000.0MB DATA COUPONS = N395 =(1GB)7DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 285,
+          "network": "MTN",
+          "type": "SME",
+          "size": 1.0,
+          "unit": "GB",
+          "subscriber_cost": 395.0,
+          "vendor_cost": 394.0,
+          "days": 7,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 588,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 395.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 585,
+          "network": "MTN",
+          "type": "DATA SHARE",
+          "cost": 395.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 11
+    },
+    {
+      "uploaded": {
+        "size": "2.0GB",
+        "size_mb": 2000,
+        "cost": 430,
+        "validity": "1DAY",
+        "label": "2.0GB DATA COUPONS = N430 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 406,
+          "network": "9MOBILE",
+          "type": "GIFTING",
+          "size": 2.0,
+          "unit": "GB",
+          "subscriber_cost": 430.0,
+          "vendor_cost": 428.0,
+          "days": 3,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 663,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 430.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 660,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 430.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "uploaded": {
+        "size": "750.0MB",
+        "size_mb": 750,
+        "cost": 441,
+        "validity": "3day +Free 1hrYT/IG/TikT",
+        "label": "750.0MB DATA COUPONS = N441 3day +Free 1hrYT\\IG/TikT",
+        "explicit_social": true,
+        "note": "YT/IG/TikT = social"
+      },
+      "pricelist_matches": [
+        {
+          "id": 624,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 441.0,
+          "size": 750.0,
+          "unit": "MB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 622,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 441.0,
+          "size": 750.0,
+          "unit": "MB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 426,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 440.0,
+          "size": 750.0,
+          "unit": "MB",
+          "days": 3,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 485,
+        "validity": "1DAY+5min",
+        "label": "1.0GB DATA COUPONS = N485 1DAY VALIDITY+5min",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 404,
+          "network": "9MOBILE",
+          "type": "GIFTING",
+          "size": 1.0,
+          "unit": "GB",
+          "subscriber_cost": 485.0,
+          "vendor_cost": 483.0,
+          "days": 30,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 296,
+          "network": "9MOBILE",
+          "type": "CORPORATE GIFTING",
+          "cost": 480.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 198,
+          "network": "MTN",
+          "type": "GIFTING",
+          "size": 1.0,
+          "unit": "GB",
+          "cost": 490.0,
+          "days": 1,
+          "_source": "bilaldasub-pricelist.json"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "uploaded": {
+        "size": "1000.0MB",
+        "size_mb": 1000,
+        "cost": 500,
+        "validity": "21to 30 days",
+        "label": "1000.0MB DATA COUPONS = N500 (1GB)21to 30 days VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 308,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 1.0,
+          "unit": "GB",
+          "subscriber_cost": 495.0,
+          "vendor_cost": 495.0,
+          "days": 30,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 302,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 495.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "opendatasub-pricelist.json"
+        },
+        {
+          "id": 498,
+          "network": "MTN",
+          "type": "CORPORATE GIFTING",
+          "cost": 500.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 21,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 7
+    },
+    {
+      "uploaded": {
+        "size": "1.5GB",
+        "size_mb": 1500,
+        "cost": 590,
+        "validity": "2DAY",
+        "label": "1.5GB DATA COUPONS = N590 2DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 310,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 1.5,
+          "unit": "GB",
+          "subscriber_cost": 595.0,
+          "vendor_cost": 595.0,
+          "days": 2,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 430,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 590.0,
+          "size": 1.5,
+          "unit": "GB",
+          "days": 2,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 412,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 590.0,
+          "size": 1.5,
+          "unit": "GB",
+          "days": 2,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 7
+    },
+    {
+      "uploaded": {
+        "size": "3.0GB",
+        "size_mb": 3000,
+        "cost": 645,
+        "validity": "1DAY",
+        "label": "3.0GB DATA COUPONS = N645 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 666,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 645.0,
+          "size": 3.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 664,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 645.0,
+          "size": 3.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "75.0MB",
+        "size_mb": 75,
+        "cost": 80,
+        "validity": "1DAY",
+        "label": "75.0MB GIFTING = N80 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 296,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 75.0,
+          "unit": "MB",
+          "subscriber_cost": 80.0,
+          "vendor_cost": 79.0,
+          "days": 1,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 462,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 80.0,
+          "size": 75.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 408,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 80.0,
+          "size": 75.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "uploaded": {
+        "size": "110.0MB",
+        "size_mb": 110,
+        "cost": 96,
+        "validity": "1DAY",
+        "label": "110.0MB GIFTING = N96 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 297,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 110.0,
+          "unit": "MB",
+          "subscriber_cost": 100.0,
+          "vendor_cost": 98.0,
+          "days": 1,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 361,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "size": 110.0,
+          "unit": "MB",
+          "subscriber_cost": 99.0,
+          "vendor_cost": 98.0,
+          "days": 1,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 444,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 96.0,
+          "size": 110.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 6
+    },
+    {
+      "uploaded": {
+        "size": "200.0MB",
+        "size_mb": 200,
+        "cost": 120,
+        "validity": "1DAY/24HRS SOCIAL ONLY",
+        "label": "200.0MB GIFTING = N120 1DAY/24HRS SOCIAL ONLY",
+        "explicit_social": true,
+        "note": "EXPLICIT SOCIAL ONLY - matches MTN 200MB All Social"
+      },
+      "pricelist_matches": [
+        {
+          "id": 610,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 120.0,
+          "size": 200.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "uploaded": {
+        "size": "230.0MB",
+        "size_mb": 230,
+        "cost": 195,
+        "validity": "1DAY",
+        "label": "230.0MB GIFTING = N195 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 299,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 230.0,
+          "unit": "MB",
+          "subscriber_cost": 200.0,
+          "vendor_cost": 197.0,
+          "days": 1,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 350,
+          "network": "AIRTEL",
+          "type": "SME",
+          "size": 230.0,
+          "unit": "MB",
+          "subscriber_cost": 193.0,
+          "vendor_cost": 192.0,
+          "days": 2,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 446,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 195.0,
+          "size": 230.0,
+          "unit": "MB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 7
+    },
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 220,
+        "validity": "1DAY",
+        "label": "1.0GB GIFTING = N220 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 394,
+          "network": "9MOBILE",
+          "type": "SME",
+          "size": 1.0,
+          "unit": "GB",
+          "subscriber_cost": 225.0,
+          "vendor_cost": 223.0,
+          "days": 30,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 248,
+          "network": "9MOBILE",
+          "type": "SME",
+          "cost": 220.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 638,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 220.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "uploaded": {
+        "size": "0.5GB",
+        "size_mb": 500,
+        "cost": 240,
+        "validity": "4 to 5 Days",
+        "label": "0.5GB GIFTING = N240 4 to 5 Days validity",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 302,
+          "network": "9MOBILE",
+          "type": "CORPORATE GIFTING",
+          "cost": 240.0,
+          "size": 500.0,
+          "unit": "MB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 250,
+        "validity": "30DAYS",
+        "label": "1.0GB GIFTING = N250 30DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 670,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 250.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 668,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 250.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 30,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 20,
+          "network": "MTN",
+          "type": "GIFTING",
+          "size": 1.0,
+          "unit": "GB",
+          "cost": 250.0,
+          "days": 30,
+          "_source": "bilaldasub-pricelist.json"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "uploaded": {
+        "size": "0.5GB",
+        "size_mb": 500,
+        "cost": 270,
+        "validity": "7DAYS",
+        "label": "0.5GB GIFTING = N270 7DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 300,
+          "network": "MTN",
+          "type": "CORPORATE",
+          "size": 500.0,
+          "unit": "MB",
+          "subscriber_cost": 275.0,
+          "vendor_cost": 269.0,
+          "days": 7,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 591,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 270.0,
+          "size": 0.5,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 589,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 270.0,
+          "size": 0.5,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "uploaded": {
+        "size": "1.0GB",
+        "size_mb": 1000,
+        "cost": 291,
+        "validity": "3DAYS FOR INSTA/TIKTOK/YOUTUBE",
+        "label": "1.0GB GIFTING = N291 3DAYS{FOR INSTA/TIKTOK/YOUTUBE",
+        "explicit_social": true,
+        "note": "EXPLICIT social - Insta/TikTok/YouTube"
+      },
+      "pricelist_matches": [
+        {
+          "id": 483,
+          "network": "AIRTEL",
+          "type": "GIFTING",
+          "cost": 294.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 484,
+          "network": "AIRTEL",
+          "type": "SME",
+          "cost": 294.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 606,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 291.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 3,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "uploaded": {
+        "size": "2.0GB",
+        "size_mb": 2000,
+        "cost": 390,
+        "validity": "7DAYS FOR TIKTOK ONLY",
+        "label": "2.0GB GIFTING = N390 7DAYS FOR TIKTOK ONLY",
+        "explicit_social": true,
+        "note": "EXPLICIT TIKTOK ONLY"
+      },
+      "pricelist_matches": [
+        {
+          "id": 608,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 390.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 493,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 390.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "maskawa-pricelist.json"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "uploaded": {
+        "size": "1000.0MB",
+        "size_mb": 1000,
+        "cost": 395,
+        "validity": "7DAYS",
+        "label": "1000.0MB GIFTING = N395 =(1GB) 7DAYS VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 285,
+          "network": "MTN",
+          "type": "SME",
+          "size": 1.0,
+          "unit": "GB",
+          "subscriber_cost": 395.0,
+          "vendor_cost": 394.0,
+          "days": 7,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 588,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 395.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 585,
+          "network": "MTN",
+          "type": "DATA SHARE",
+          "cost": 395.0,
+          "size": 1.0,
+          "unit": "GB",
+          "days": 7,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 11
+    },
+    {
+      "uploaded": {
+        "size": "2.0GB",
+        "size_mb": 2000,
+        "cost": 430,
+        "validity": "1DAY",
+        "label": "2.0GB GIFTING = N430 1DAY VALIDITY",
+        "explicit_social": false
+      },
+      "pricelist_matches": [
+        {
+          "id": 406,
+          "network": "9MOBILE",
+          "type": "GIFTING",
+          "size": 2.0,
+          "unit": "GB",
+          "subscriber_cost": 430.0,
+          "vendor_cost": 428.0,
+          "days": 3,
+          "_source": "afrisub-pricelist.json"
+        },
+        {
+          "id": 663,
+          "network": "MTN",
+          "type": "DATA COUPONS",
+          "cost": 430.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        },
+        {
+          "id": 660,
+          "network": "MTN",
+          "type": "GIFTING",
+          "cost": 430.0,
+          "size": 2.0,
+          "unit": "GB",
+          "days": 1,
+          "_source": "alrahuz-pricelist.json"
+        }
+      ],
+      "count": 4
+    }
+  ],
+  "suspected_total": 45,
+  "overlap_explicit_suspected": [
+    [
+      200,
+      120
+    ]
+  ]
+}

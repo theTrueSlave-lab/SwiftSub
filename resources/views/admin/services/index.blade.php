@@ -20,16 +20,16 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-lg font-extrabold text-slate-800 dark:text-white">Services &amp; Pricing</h1>
-            <p class="text-xs text-slate-400">Filter by provider, edit tariffs & descriptions - bulk save changes instantly.</p>
+            <p class="text-xs text-body">Filter by provider, edit tariffs & descriptions - bulk save changes instantly.</p>
             @if(isset($socialCount))
-                <p class="mt-1 text-[11px] text-slate-400">
+                <p class="mt-1 text-[11px] text-body">
                     Total Data: {{ $totalData }} | 
                     Valid >=500MB: <span class="font-bold text-green-600">{{ $filteredData ?? 0 }}</span> | 
                     Social: <span class="font-bold text-purple-600">{{ $socialCount }}</span> | 
                     Small <500MB: <span class="font-bold text-rose-600">{{ $smallCount ?? 0 }}</span> | 
                     Not mapped: <span class="font-bold text-rose-600">{{ $unmappedCount ?? 0 }}</span> | 
                     Showing: {{ $services->total() }}
-                    @if(!request('show_hidden'))<span class="ml-2 rounded-full bg-green-100 px-2 py-0.5 text-[9px] font-bold text-green-700">Hiding <500MB + Social</span>@endif
+                    @if(!request('show_hidden'))<span class="ml-2 rounded-full bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700">Hiding <500MB + Social</span>@endif
                 </p>
             @endif
         </div>
@@ -70,7 +70,7 @@
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <!-- Cost -->
                 <div class="rounded-xl p-2" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);">
-                    <label class="text-[10px] font-bold uppercase" style="color:rgba(255,255,255,0.7);">Cost Price (vendor)</label>
+                    <label class="text-xs font-bold uppercase" style="color:rgba(255,255,255,0.7);">Cost Price (vendor)</label>
                     <div class="mt-1 flex gap-1">
                         <select name="bulk_cost_action" class="rounded-lg px-2 py-1.5 text-xs font-bold" style="background:white; color:#142464;">
                             <option value="keep">Keep</option>
@@ -85,7 +85,7 @@
                 </div>
                 <!-- Sell -->
                 <div class="rounded-xl p-2" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);">
-                    <label class="text-[10px] font-bold uppercase" style="color:rgba(255,255,255,0.7);">Sell Price (your price)</label>
+                    <label class="text-xs font-bold uppercase" style="color:rgba(255,255,255,0.7);">Sell Price (your price)</label>
                     <div class="mt-1 flex gap-1">
                         <select name="bulk_sell_action" class="rounded-lg px-2 py-1.5 text-xs font-bold" style="background:white; color:#142464;">
                             <option value="keep">Keep</option>
@@ -100,12 +100,12 @@
                 </div>
                 <!-- Description -->
                 <div class="rounded-xl p-2" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);">
-                    <label class="text-[10px] font-bold uppercase" style="color:rgba(255,255,255,0.7);">Same Description</label>
+                    <label class="text-xs font-bold uppercase" style="color:rgba(255,255,255,0.7);">Same Description</label>
                     <input type="text" name="bulk_description" placeholder="e.g. not for all sims" class="mt-1 w-full rounded-lg px-2 py-1.5 text-xs" style="background:white; color:#1e293b; border:1px solid #e2e8f0;" maxlength="255">
                 </div>
                 <!-- Social -->
                 <div class="rounded-xl p-2" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);">
-                    <label class="text-[10px] font-bold uppercase" style="color:rgba(255,255,255,0.7);">Social</label>
+                    <label class="text-xs font-bold uppercase" style="color:rgba(255,255,255,0.7);">Social</label>
                     <div class="mt-1 grid grid-cols-2 gap-1">
                         <select name="bulk_social_action" class="rounded-lg px-2 py-1.5 text-xs font-bold col-span-2" style="background:white; color:#142464;">
                             <option value="keep">Keep social</option>
@@ -118,7 +118,7 @@
                 </div>
                 <!-- Status + Provider -->
                 <div class="rounded-xl p-2" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);">
-                    <label class="text-[10px] font-bold uppercase" style="color:rgba(255,255,255,0.7);">Status</label>
+                    <label class="text-xs font-bold uppercase" style="color:rgba(255,255,255,0.7);">Status</label>
                     <select name="bulk_status_action" class="mt-1 w-full rounded-lg px-2 py-1.5 text-xs font-bold" style="background:white; color:#142464;">
                         <option value="keep">Keep status</option>
                         <option value="active">Set Active</option>
@@ -126,13 +126,13 @@
                     </select>
                 </div>
                 <div class="rounded-xl p-2" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);">
-                    <label class="text-[10px] font-bold uppercase" style="color:rgba(255,255,255,0.7);">Provider Mapping @if(request('provider_id')) ({{ \App\Models\ApiProvider::find(request('provider_id'))->name ?? 'selected' }}) @endif</label>
+                    <label class="text-xs font-bold uppercase" style="color:rgba(255,255,255,0.7);">Provider Mapping @if(request('provider_id')) ({{ \App\Models\ApiProvider::find(request('provider_id'))->name ?? 'selected' }}) @endif</label>
                     <select name="bulk_provider_action" class="mt-1 w-full rounded-lg px-2 py-1.5 text-xs font-bold" style="background:white; color:#142464;">
                         <option value="keep">Keep mapping</option>
                         <option value="activate">Activate for provider</option>
                         <option value="deactivate">Deactivate for provider</option>
                     </select>
-                    @if(!request('provider_id'))<p class="mt-1 text-[9px]" style="color:rgba(255,255,255,0.6);">Filter by provider to use this</p>@endif
+                    @if(!request('provider_id'))<p class="mt-1 text-xs" style="color:rgba(255,255,255,0.6);">Filter by provider to use this</p>@endif
                 </div>
                 <div class="lg:col-span-2 flex items-end">
                     <button type="submit" class="w-full rounded-xl px-6 py-3 text-sm font-extrabold" style="background:#ffffff; color:#142464;">Apply bulk to <span x-text="bulkIds.length"></span> services</button>
@@ -182,11 +182,11 @@
                     @foreach(($providers ?? []) as $p)
                         <label class="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-[11px] font-bold shadow-sm dark:bg-slate-900">
                             <input type="checkbox" name="provider_ids[]" value="{{ $p->id }}" class="rounded">
-                            <span>{{ $p->name }} <span class="text-[9px] {{ $p->is_sandbox ? 'text-amber-600' : 'text-green-600' }}">({{ $p->is_sandbox ? 'SANDBOX' : 'LIVE' }})</span></span>
+                            <span>{{ $p->name }} <span class="text-xs {{ $p->is_sandbox ? 'text-amber-600' : 'text-green-600' }}">({{ $p->is_sandbox ? 'SANDBOX' : 'LIVE' }})</span></span>
                         </label>
                     @endforeach
                 </div>
-                <p class="mt-1 text-[10px] text-slate-400">If none selected, go to Providers -> Plans to set Data ID manually.</p>
+                <p class="mt-1 text-xs text-body">If none selected, go to Providers -> Plans to set Data ID manually.</p>
             </div>
             <div class="sm:col-span-3"><button class="rounded-xl bg-brand-800 px-6 py-2.5 text-xs font-bold text-white">Create Service</button></div>
         </form>
@@ -202,7 +202,7 @@
                     <h3 class="text-sm font-extrabold text-green-800">💰 Provider Pricing — Set % for all {{ $prov->name }} services</h3>
                     <p class="text-[11px] text-green-600">All {{ $services->total() }} services filtered under {{ $prov->name }} — set % increase, applies to selling price.</p>
                     @if($prov->markupPercent() !== null)
-                        <p class="text-[10px] font-bold text-green-700 mt-1">Saved markup: {{ $prov->markupPercent() }}% on {{ $prov->markupBase() }}</p>
+                        <p class="text-xs font-bold text-green-700 mt-1">Saved markup: {{ $prov->markupPercent() }}% on {{ $prov->markupBase() }}</p>
                     @endif
                 </div>
                 <a href="{{ route('admin.providers.mappings', $prov) }}" class="text-[11px] font-bold text-green-700 underline">Go to {{ $prov->name }} Plans →</a>
@@ -265,14 +265,14 @@
         <button class="rounded-xl bg-brand-800 px-4 py-2.5 text-xs font-bold text-white">Filter</button>
         @if(request('q') || request('filter') || request('category') || request('type') || request('provider_id'))<a href="{{ route('admin.services.index') }}" class="rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-500">Clear</a>@endif
         @if(request('provider_id'))
-            <span class="rounded-full bg-blue-600 px-3 py-1 text-[10px] font-bold text-white">Filtered by {{ \App\Models\ApiProvider::find(request('provider_id'))->name ?? 'Provider' }} - {{ $services->total() }} plans</span>
+            <span class="rounded-full bg-blue-600 px-3 py-1 text-xs font-bold text-white">Filtered by {{ \App\Models\ApiProvider::find(request('provider_id'))->name ?? 'Provider' }} - {{ $services->total() }} plans</span>
         @endif
     </form>
 
     <div class="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900">
         <div class="ss-scroll overflow-x-auto">
             <table class="w-full min-w-[1200px] text-left text-sm">
-                <thead class="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:bg-slate-800/80">
+                <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-body dark:bg-slate-800/80">
                     <tr>
                         <th class="px-2 py-3"><input type="checkbox" @change="selectAll($el.checked)"></th>
                         <th class="px-2 py-3">ID</th>
@@ -293,7 +293,7 @@
                         <tr class="hover:bg-slate-50/60 {{ $s->is_social ? 'bg-purple-50/30' : '' }}" x-bind:class="isSelected({{ $s->id }}) ? 'ring-2 ring-purple-500 bg-purple-50/40' : ''">
                             <td class="px-2 py-2.5"><input type="checkbox" class="row-check" value="{{ $s->id }}" :checked="isSelected({{ $s->id }})" @change="toggle({{ $s->id }})"></td>
                             <td class="px-2 py-2.5">
-                                <span class="rounded bg-slate-900 px-2 py-1 text-[10px] font-extrabold text-white dark:bg-white dark:text-slate-900">#{{ $s->id }}</span>
+                                <span class="rounded bg-slate-900 px-2 py-1 text-xs font-extrabold text-white dark:bg-white dark:text-slate-900">#{{ $s->id }}</span>
                                 <template x-if="isSelected({{ $s->id }})"><span class="ml-1 rounded-full bg-purple-600 px-1.5 py-0.5 text-[8px] font-bold text-white">SELECTED</span></template>
                             </td>
                             <td class="px-3 py-2.5">
@@ -306,10 +306,10 @@
                                     @if($s->is_social)<span class="ml-1 rounded-full bg-purple-600 px-2 py-0.5 text-[8px] font-bold text-white">{{ $s->social_badge }}</span>
                                     @elseif($auto && $auto['is_social'])<span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-[8px] font-bold text-amber-700">AUTO: {{ $auto['badge'] }}</span>@endif
                                 </p>
-                                <p class="text-[10px] text-slate-400">{{ $s->network_or_provider }}</p>
+                                <p class="text-xs text-body">{{ $s->network_or_provider }}</p>
                             </td>
                             <td class="px-2 py-2.5">
-                                <span class="rounded-full px-2 py-1 text-[9px] font-bold
+                                <span class="rounded-full px-2 py-1 text-xs font-bold
                                     {{ ($s->validity_group ?? 'Monthly') === 'Daily' ? 'bg-amber-100 text-amber-700' : '' }}
                                     {{ ($s->validity_group ?? '') === 'Weekly' ? 'bg-blue-100 text-blue-700' : '' }}
                                     {{ ($s->validity_group ?? '') === 'Monthly' ? 'bg-green-100 text-green-700' : '' }}
@@ -317,7 +317,7 @@
                                     bg-slate-100 dark:bg-slate-800">
                                     {{ $s->validity_group ?? '-' }} ({{ $s->validity_days ?? '?' }}d)
                                 </span>
-                                <div class="text-[8px] text-slate-400 mt-0.5">{{ $s->type_or_subcategory ?? '' }}</div>
+                                <div class="text-[8px] text-body mt-0.5">{{ $s->type_or_subcategory ?? '' }}</div>
                             </td>
                             <form method="POST" action="{{ route('admin.services.update', $s) }}" class="contents">
                                 @csrf
@@ -334,23 +334,23 @@
                                             @endforeach
                                         </div>
                                     @else
-                                        <span class="text-[10px] text-rose-500 font-bold">Not mapped</span>
+                                        <span class="text-xs text-rose-500 font-bold">Not mapped</span>
                                     @endif
                                 </td>
                                 <td class="px-1 py-2.5">
-                                    <input type="text" name="description" value="{{ $s->description }}" placeholder="Desc" class="w-28 rounded-lg bg-slate-100 px-2 py-1.5 text-[10px] dark:bg-slate-800">
+                                    <input type="text" name="description" value="{{ $s->description }}" placeholder="Desc" class="w-28 rounded-lg bg-slate-100 px-2 py-1.5 text-xs dark:bg-slate-800">
                                 </td>
                                 <td class="px-1 py-2.5">
-                                    <label class="flex items-center gap-1"><input type="checkbox" name="is_social" value="1" {{ $s->is_social ? 'checked' : '' }} class="rounded"><span class="text-[9px] font-bold {{ $s->is_social ? 'text-purple-600' : 'text-slate-400' }}">{{ $s->is_social ? 'SOC' : 'REG' }}</span></label>
+                                    <label class="flex items-center gap-1"><input type="checkbox" name="is_social" value="1" {{ $s->is_social ? 'checked' : '' }} class="rounded"><span class="text-xs font-bold {{ $s->is_social ? 'text-purple-600' : 'text-body' }}">{{ $s->is_social ? 'SOC' : 'REG' }}</span></label>
                                 </td>
                                 <td class="px-1 py-2.5"><input type="hidden" name="status" value="{{ $s->status }}"><span class="rounded-full px-1.5 py-px text-[8px] font-bold uppercase {{ $s->status === 'active' ? 'bg-accent-50 text-accent-600' : 'bg-slate-200 text-slate-500' }}">{{ $s->status }}</span></td>
-                                <td class="px-1 py-2.5 text-right"><button class="rounded-lg bg-brand-800 px-2 py-1.5 text-[10px] font-bold text-white">Save</button></td>
+                                <td class="px-1 py-2.5 text-right"><button class="rounded-lg bg-brand-800 px-2 py-1.5 text-xs font-bold text-white">Save</button></td>
                             </form>
                             <td class="px-2 py-2.5 text-right">
                                 <div class="flex justify-end gap-1">
-                                    <form method="POST" action="{{ route('admin.services.toggle-social', $s) }}">@csrf<button class="rounded-lg px-1.5 py-1 text-[9px] font-bold {{ $s->is_social ? 'bg-purple-100 text-purple-600' : 'bg-amber-100 text-amber-600' }}">{{ $s->is_social ? 'Un' : 'Soc' }}</button></form>
-                                    <form method="POST" action="{{ route('admin.services.toggle', $s) }}">@csrf<button class="rounded-lg bg-slate-100 px-1.5 py-1 text-[9px] font-bold text-slate-500">{{ $s->status === 'active' ? 'Pa' : 'Re' }}</button></form>
-                                    <form method="POST" action="{{ route('admin.services.delete', $s) }}" onsubmit="return confirm('Delete #{{ $s->id }}?')">@csrf<button class="rounded-lg bg-rose-50 px-1.5 py-1 text-[9px] font-bold text-rose-500">Del</button></form>
+                                    <form method="POST" action="{{ route('admin.services.toggle-social', $s) }}">@csrf<button class="rounded-lg px-1.5 py-1 text-xs font-bold {{ $s->is_social ? 'bg-purple-100 text-purple-600' : 'bg-amber-100 text-amber-600' }}">{{ $s->is_social ? 'Un' : 'Soc' }}</button></form>
+                                    <form method="POST" action="{{ route('admin.services.toggle', $s) }}">@csrf<button class="rounded-lg bg-slate-100 px-1.5 py-1 text-xs font-bold text-slate-500">{{ $s->status === 'active' ? 'Pa' : 'Re' }}</button></form>
+                                    <form method="POST" action="{{ route('admin.services.delete', $s) }}" onsubmit="return confirm('Delete #{{ $s->id }}?')">@csrf<button class="rounded-lg bg-rose-50 px-1.5 py-1 text-xs font-bold text-rose-500">Del</button></form>
                                 </div>
                             </td>
                         </tr>

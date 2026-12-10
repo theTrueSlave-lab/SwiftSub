@@ -8,7 +8,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-lg font-extrabold text-slate-800 dark:text-white">Payment Gateways</h1>
-            <p class="text-xs text-slate-400">PaymentPoint is the primary funding rail. Add live keys → users get real dedicated virtual accounts.</p>
+            <p class="text-xs text-body">PaymentPoint is the primary funding rail. Add live keys → users get real dedicated virtual accounts.</p>
         </div>
         <div class="flex gap-2">
             <form method="POST" action="{{ route('admin.gateways.provision') }}">@csrf
@@ -50,26 +50,26 @@
                 <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-800 text-lg">🏦</span>
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-extrabold text-slate-800 dark:text-white">
-                        {{ $g->name }} <span class="ss-num text-[10px] font-normal text-slate-400">({{ $g->slug }})</span>
+                        {{ $g->name }} <span class="ss-num text-xs font-normal text-body">({{ $g->slug }})</span>
                     </p>
                     <div class="mt-1 flex flex-wrap items-center gap-2">
-                        <span class="rounded-full px-2 py-px text-[9px] font-extrabold uppercase {{ (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive()) ? 'bg-accent-50 text-accent-600' : 'bg-amber-100 text-amber-600' }}">
+                        <span class="rounded-full px-2 py-px text-xs font-extrabold uppercase {{ (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive()) ? 'bg-accent-50 text-accent-600' : 'bg-amber-100 text-amber-600' }}">
                             {{ (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive()) ? 'LIVE' : 'SANDBOX' }}
                         </span>
-                        <span class="rounded-full px-2 py-px text-[9px] font-extrabold uppercase {{ $g->is_active ? 'bg-sky-100 text-sky-600' : 'bg-slate-200 text-slate-500' }}">{{ $g->is_active ? 'enabled' : 'disabled' }}</span>
-                        @if (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive())<span class="text-[10px] font-semibold text-accent-500">Real DVAs &amp; webhooks active</span>@endif
+                        <span class="rounded-full px-2 py-px text-xs font-extrabold uppercase {{ $g->is_active ? 'bg-sky-100 text-sky-600' : 'bg-slate-200 text-slate-500' }}">{{ $g->is_active ? 'enabled' : 'disabled' }}</span>
+                        @if (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive())<span class="text-xs font-semibold text-accent-500">Real DVAs &amp; webhooks active</span>@endif
                     </div>
                 </div>
                 <div class="flex gap-1.5">
                     <form method="POST" action="{{ route('admin.gateways.test', $g) }}">@csrf
-                        <button class="rounded-lg bg-slate-100 px-3 py-1.5 text-[10px] font-bold text-slate-500 hover:bg-slate-200 dark:bg-slate-800">Test</button>
+                        <button class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-500 hover:bg-slate-200 dark:bg-slate-800">Test</button>
                     </form>
                     <form method="POST" action="{{ route('admin.gateways.toggle', $g) }}">@csrf
-                        <button class="rounded-lg bg-slate-100 px-3 py-1.5 text-[10px] font-bold text-slate-500 hover:bg-slate-200 dark:bg-slate-800">{{ $g->is_active ? 'Disable' : 'Enable' }}</button>
+                        <button class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-500 hover:bg-slate-200 dark:bg-slate-800">{{ $g->is_active ? 'Disable' : 'Enable' }}</button>
                     </form>
                     @if ($g->slug !== 'paymentpoint')
                         <form method="POST" action="{{ route('admin.gateways.delete', $g) }}" onsubmit="return confirm('Remove {{ $g->name }}?')">@csrf
-                            <button class="rounded-lg bg-rose-50 px-3 py-1.5 text-[10px] font-bold text-rose-500 hover:bg-rose-100">Delete</button>
+                            <button class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-500 hover:bg-rose-100">Delete</button>
                         </form>
                     @endif
                 </div>
@@ -80,32 +80,32 @@
                 @csrf
                 <input type="hidden" name="name" value="{{ $g->name }}">
                 <div>
-                    <label class="text-[10px] font-bold uppercase text-slate-400">Base URL</label>
+                    <label class="text-xs font-bold uppercase text-body">Base URL</label>
                     <input name="base_url" type="url" required value="{{ $g->base_url }}"
                            class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
                 </div>
                 <div>
-                    <label class="text-[10px] font-bold uppercase text-slate-400">API key {{ $g->api_key ? '(set ✓)' : '' }}</label>
+                    <label class="text-xs font-bold uppercase text-body">API key {{ $g->api_key ? '(set ✓)' : '' }}</label>
                     <input name="api_key" placeholder="{{ $g->api_key ? 'unchanged' : 'paste live API key' }}"
                            class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
                 </div>
                 <div>
-                    <label class="text-[10px] font-bold uppercase text-slate-400">Secret key {{ $g->secret_key ? '(set ✓)' : '' }}</label>
+                    <label class="text-xs font-bold uppercase text-body">Secret key {{ $g->secret_key ? '(set ✓)' : '' }}</label>
                     <input name="secret_key" placeholder="{{ $g->secret_key ? 'unchanged' : 'paste live secret key' }}"
                            class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
                 </div>
                 <div>
-                    <label class="text-[10px] font-bold uppercase text-slate-400">Webhook secret {{ $g->webhook_secret ? '(set ✓)' : '' }}</label>
+                    <label class="text-xs font-bold uppercase text-body">Webhook secret {{ $g->webhook_secret ? '(set ✓)' : '' }}</label>
                     <input name="webhook_secret" placeholder="{{ $g->webhook_secret ? 'unchanged' : 'HMAC signing secret' }}"
                            class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
                 </div>
                 <div>
-                    <label class="text-[10px] font-bold uppercase text-slate-400">Business ID</label>
+                    <label class="text-xs font-bold uppercase text-body">Business ID</label>
                     <input name="business_id" value="{{ $g->business_id }}"
                            class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
                 </div>
                 <div>
-                    <label class="text-[10px] font-bold uppercase text-slate-400">Preferred bank codes</label>
+                    <label class="text-xs font-bold uppercase text-body">Preferred bank codes</label>
                     <input name="bank_codes" value="{{ $g->bank_codes }}" placeholder="20946,20897"
                            class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
                 </div>
@@ -120,7 +120,7 @@
             </form>
 
             @if ($isPrimary)
-                <p class="mt-3 rounded-xl bg-slate-50 px-4 py-2.5 text-[11px] leading-relaxed text-slate-400 dark:bg-slate-800/60">
+                <p class="mt-3 rounded-xl bg-slate-50 px-4 py-2.5 text-[11px] leading-relaxed text-body dark:bg-slate-800/60">
                     Webhook endpoint: <span class="ss-num font-bold text-slate-600 dark:text-slate-300">{{ route('webhook.paymentpoint') }}</span> — register this URL in your PaymentPoint dashboard.
                     New users get their dedicated virtual account automatically on signup; use “Provision missing DVAs” for existing users.
                 </p>

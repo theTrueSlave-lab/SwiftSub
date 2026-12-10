@@ -72,7 +72,7 @@
                     <div class="mt-2 flex gap-2">
                         <input id="electricity-meter" type="tel" inputmode="numeric" maxlength="13" x-model="meterNumber" @input="customerName = ''"
                                placeholder="e.g. 45321098765"
-                               class="ss-num min-w-0 flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 text-base font-bold tracking-widest text-[var(--color-ink)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
+                               class="ss-num min-w-0 flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 text-base font-bold tracking-widest text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
                         <button type="button" @click="verify()" :disabled="verifying || meterNumber.length < 10"
                                 class="tap-target shrink-0 rounded-xl bg-brand-800 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-brand-900 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
                             <span x-show="!verifying">Verify</span>
@@ -108,7 +108,7 @@
                     <div class="relative">
                         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg font-extrabold text-[var(--color-body)]">₦</span>
                         <input id="electricity-amount" type="number" inputmode="numeric" x-model.number="amount" :min="min" placeholder="0.00"
-                               class="ss-num w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] py-4 pl-10 pr-4 text-2xl font-extrabold text-[var(--color-ink)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
+                               class="ss-num w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] py-4 pl-10 pr-4 text-2xl font-extrabold text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
                     </div>
                     <p class="mt-2 text-xs text-[var(--color-body)]">Minimum ₦{{ number_format($min) }} per transaction.</p>
                     <p x-show="!amountValid" x-cloak class="mt-1 text-xs font-semibold text-[var(--color-danger)]">Enter at least ₦{{ number_format($min) }}.</p>

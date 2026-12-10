@@ -80,7 +80,7 @@
                         <div class="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-200">
                             <img src="{{ asset('images/logo.jpeg') }}" alt="" width="28" height="28" class="h-7 w-7 rounded-full object-cover">
                             Hi, there
-                            <svg class="ml-auto h-5 w-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            <svg class="ml-auto h-5 w-5 text-body" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                         </div>
 
                         <div class="mt-4 rounded-2xl bg-gradient-to-br from-brand-800 to-brand-950 p-4 text-white shadow-card">

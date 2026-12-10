@@ -31,8 +31,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: $trustedProxies);
 
         $middleware->validateCsrfTokens(except: [
+            // Only the HMAC-verified PaymentPoint webhook is CSRF-exempt.
             'webhook/paymentpoint',
-            'webhook/monnify',
         ]);
 
         $middleware->alias([

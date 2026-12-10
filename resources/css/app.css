@@ -4,6 +4,9 @@
    reliable for gitignored / compiled paths). */
 @source '../views';
 @source '../js';
+/* Never scan compiled Vite output: public/build is committed for shared
+   hosting, and feeding the bundle back into Tailwind makes builds drift. */
+@source not '../../public/build';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 /* Class-based dark mode (html.dark), matching the theme toggle in app.js. */

@@ -58,7 +58,7 @@ class PlatformGapsTest extends TestCase
         $this->post('/login', ['email' => $user->email, 'password' => 'password'])
             ->assertSessionHasErrors('email');
         $this->post('/login', ['email' => $user->email, 'password' => 'NewPassword99'])
-            ->assertRedirect('/');
+            ->assertRedirect('/dashboard');
         $this->assertAuthenticatedAs($user);
     }
 
@@ -302,7 +302,7 @@ class PlatformGapsTest extends TestCase
     public function test_referral_ui_is_gone(): void
     {
         $user = $this->seedAndDemo();
-        $this->actingAs($user)->get('/')->assertOk()->assertDontSee('Invite friends');
+        $this->actingAs($user)->get('/dashboard')->assertOk()->assertDontSee('Invite friends');
         $this->assertFalse(method_exists(User::class, 'referralCode'));
     }
 }

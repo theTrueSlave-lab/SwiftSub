@@ -37,6 +37,10 @@ class BackupDatabaseTest extends TestCase
     {
         $this->assertSame('sqlite', DB::getDriverName());
 
+        if (DB::connection()->getDatabaseName() === ':memory:') {
+            $this->markTestSkipped('backup:database needs a file-backed sqlite database; the test suite runs in-memory.');
+        }
+
         $code = Artisan::call('backup:database');
 
         $this->assertSame(0, $code, Artisan::output());
@@ -47,6 +51,10 @@ class BackupDatabaseTest extends TestCase
 
     public function test_backup_prunes_beyond_keep(): void
     {
+        if (DB::connection()->getDatabaseName() === ':memory:') {
+            $this->markTestSkipped('backup:database needs a file-backed sqlite database; the test suite runs in-memory.');
+        }
+
         mkdir($this->dir, 0o750, true);
         foreach (['20250101-010101', '20250102-010101', '20250103-010101'] as $stamp) {
             file_put_contents($this->dir."/swiftsub-{$stamp}.sql", '-- old');

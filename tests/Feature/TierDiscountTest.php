@@ -80,10 +80,12 @@ class TierDiscountTest extends TestCase
         ]);
         $this->assertSame(0.0, $tp->discountFor($this->userAtTier(3), $thin));
 
-        // Non-data (airtime) → never discounted, any tier (row seeded by CatalogSeeder)
+        // Non-data (airtime) IS discounted too since the 2026-09-28 owner
+        // decision to apply tier pricing to ALL services (profit-based, so
+        // the price can never drop below cost). Seeded: sell 100, cost 97.50.
         $airtime = Service::where('name', 'MTN Airtime (VTU)')->firstOrFail();
-        $this->assertSame(0.0, $tp->discountFor($this->userAtTier(3), $airtime));
-        $this->assertSame(100.0, $tp->priceFor($this->userAtTier(3), $airtime));
+        $this->assertSame(1.25, $tp->discountFor($this->userAtTier(3), $airtime));
+        $this->assertSame(98.75, $tp->priceFor($this->userAtTier(3), $airtime));
     }
 
     public function test_tier_2_data_purchase_debits_discounted_total(): void
@@ -152,9 +154,15 @@ class TierDiscountTest extends TestCase
 
     public function test_data_page_shows_tier_price(): void
     {
+        // Cheap custom plans can be auto-classified as social and hidden, so
+        // assert on an actually-listed seeded plan and its computed tier price.
+        $plan = Service::where('category', 'data')->where('network_or_provider', 'MTN')
+            ->where('name', '1GB - 24 Hours')->firstOrFail();
+        $expected = app(\App\Services\TierPricing::class)->priceFor($this->userAtTier(3), $plan);
+
         $this->actingAs($this->userAtTier(3))
             ->get('/services/data')
             ->assertOk()
-            ->assertSee('290');  // tier-3 price embedded in the plans payload
+            ->assertSee((string) $expected); // tier-3 price embedded in the plans payload
     }
 }

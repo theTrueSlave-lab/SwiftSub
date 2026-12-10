@@ -38,6 +38,14 @@ class CheapestRoutingPoolTest extends TestCase
 
         config(['vendor.sandbox' => true]);
 
+        // Balance capture must not fire extra probe requests in routing tests.
+        $this->mock(\App\Services\ProviderLiveBalanceService::class, function ($mock): void {
+            $mock->shouldIgnoreMissing();
+            $mock->shouldReceive('extractBalance')->andReturn(100000.0);
+            $mock->shouldReceive('storeBalance')->andReturn(100000.0);
+            $mock->shouldReceive('extractActualCost')->andReturn(null);
+        });
+
         $this->admin = User::create([
             'name' => 'Admin', 'email' => 'admin@pool.ng', 'phone' => '08030000002',
             'password' => 'password123', 'transaction_pin' => '1234',
@@ -154,7 +162,9 @@ class CheapestRoutingPoolTest extends TestCase
         $this->assertSame(VendorRouterService::OUTCOME_UNKNOWN, $result['outcome']);
         $this->assertSame('maskawa', $result['payload']['routing']['provider']);
         $this->assertStringStartsWith('POOL-', (string) $result['payload']['request_id']);
-        Http::assertSentCount(1); // no second vendor attempt
+        // The throwing request is not recorded by Http::fake, so assert that
+        // the second vendor was never called instead of counting requests.
+        Http::assertNotSent(fn ($request) => str_contains((string) $request->url(), 'alrahuzdata.com.ng'));
     }
 
     public function test_whole_pool_failing_returns_unsuccessful_with_attempts(): void
@@ -257,15 +267,21 @@ class CheapestRoutingPoolTest extends TestCase
         $this->assertSame(775.0, (float) $svc->providerCodes()->where('api_provider_id', $provider->id)->first()->vendor_cost);
     }
 
-    public function test_opendatasub_import_reuses_epin_token_and_pools(): void
+    public function test_opendatasub_import_keeps_its_own_token_and_pools(): void
     {
-        $this->alrahuz->update(['meta' => ['network_ids' => ['MTN' => '1'], 'epin_keys' => ['opendatasub' => 'tok-epin-123']]]);
+        // Credentials belong ONLY on the OpenDataSub provider row (never
+        // copied from Alrahuz metadata).
+        ApiProvider::create([
+            'name' => 'OpenDataSub', 'slug' => 'opendatasub', 'driver' => ApiProvider::DRIVER_OPENDATASUB,
+            'base_url' => 'https://opendatasub.com/api', 'api_key' => 'tok-epin-123', 'secret_key' => '',
+            'priority' => 40, 'is_active' => true, 'is_sandbox' => true,
+        ]);
 
         $this->artisan('opendatasub:import-pricelist')->assertSuccessful();
 
         $provider = ApiProvider::where('slug', 'opendatasub')->firstOrFail();
         $this->assertSame('opendatasub', $provider->driver);
-        $this->assertFalse($provider->is_sandbox, 'epin token reused → LIVE');
+        $this->assertFalse($provider->is_sandbox, 'token present → LIVE');
         $this->assertSame('tok-epin-123', $provider->api_key);
 
         $this->assertSame(166, ProviderServiceCode::where('api_provider_id', $provider->id)

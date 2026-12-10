@@ -45,7 +45,7 @@ class LoginSessionExpiryTest extends TestCase
 
         // Demo credentials → user dashboard.
         $this->post('/login', ['email' => $demo->email, 'password' => 'password'])
-            ->assertRedirect('/');
+            ->assertRedirect('/dashboard');
         $this->assertAuthenticatedAs($demo);
         $this->post('/logout')->assertRedirect('/login');
         $this->assertGuest();

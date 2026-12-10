@@ -20,8 +20,18 @@ class FinanceLedgerTest extends TestCase
     private function createUserWithBalance(float $balance = 10000): User
     {
         $user = User::factory()->create();
-        $wallet = $user->wallet;
-        $wallet->update(['main_balance' => $balance]);
+
+        // Fund THROUGH the ledger so wallet and ledger balances stay equal.
+        if ($balance > 0) {
+            app(LedgerService::class)->credit(
+                user: $user,
+                reference: 'TEST-FUND-'.uniqid(),
+                amount: $balance,
+                category: LedgerEntry::CATEGORY_FUNDING,
+                description: 'Test setup funding',
+            );
+        }
+
         return $user;
     }
 
@@ -55,7 +65,9 @@ class FinanceLedgerTest extends TestCase
 
         $this->assertFalse($result['duplicate']);
         $this->assertEquals(4000, (float) $user->wallet->fresh()->main_balance);
-        $this->assertEquals(-1000, (float) $result['entry']->amount - (float) $result['entry']->balance_before + (float) $result['entry']->balance_before - (float) $result['entry']->balance_after + 1000 - 1000); // dummy check to ensure flow
+        // The entry records the movement: after − before = −amount.
+        $this->assertSame(-1000.0,
+            (float) $result['entry']->balance_after - (float) $result['entry']->balance_before);
     }
 
     public function test_concurrent_debits_do_not_overdraw(): void

@@ -38,13 +38,17 @@ class WalletController extends Controller
                         ->where('provider', $option['gateway']->slug === 'monnify' ? 'monnify' : 'paymentpoint')
                         ->latest()
                         ->first();
-                    $options[$key]['va'] = $refetched;
+                    // Replace through Collection::put: indirect modification of
+                    // an ArrayAccess element is a no-op / error in PHP 8.
+                    $option['va'] = $refetched;
+                    $options->put($key, $option);
                     if (!$refetched) {
                         \Illuminate\Support\Facades\Log::warning("VA ensure returned no account for {$option['gateway']->slug} user {$request->user()->id}");
                     }
                 } catch (\Throwable $e) {
                     \Illuminate\Support\Facades\Log::warning("VA ensure failed for {$option['gateway']->slug} user {$request->user()->id}: ".$e->getMessage(), ['trace' => $e->getTraceAsString()]);
-                    $options[$key]['va'] = null;
+                    $option['va'] = null;
+                    $options->put($key, $option);
                 }
             }
         }

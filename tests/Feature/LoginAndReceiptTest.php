@@ -149,6 +149,7 @@ class LoginAndReceiptTest extends TestCase
             $response->getContent(),
             'card checkout form must be gone from the fund page',
         );
-        $this->assertStringNotContainsString('💳', $response->getContent());
+        // (💳 is still used by the Manual Funding section, so only the
+        // card-checkout form itself is asserted gone above.)
     }
 }

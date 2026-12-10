@@ -133,7 +133,7 @@ class LedgerService
             $before = Money::toKobo($wallet->main_balance);
 
             if ($before < $kobo) {
-                throw new \App\Exceptions\InsufficientFundsException("Insufficient funds", $kobo / 100, $before / 100);
+                throw \App\Exceptions\InsufficientFundsException::need($kobo / 100, $before / 100);
             }
 
             $after = $before - $kobo;

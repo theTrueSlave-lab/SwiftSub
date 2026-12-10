@@ -38,7 +38,7 @@ class TransactionCsvExportTest extends TestCase
         $response->assertOk();
         $csv = $response->streamedContent();
 
-        $this->assertStringContainsString('Reference,Date,Service,Provider,Amount,Total Debited,Status', $csv);
+        $this->assertStringContainsString('Reference,Date,Service,Provider,Amount,"Total Debited",Status', $csv);
         $this->assertStringContainsString($tx->reference, $csv);
         $this->assertStringNotContainsString('Profit', $csv);
         $this->assertStringNotContainsString('199.01', $csv);

@@ -19,6 +19,10 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <!-- Fixed TEST-ONLY key: encryption (gateway credentials, sessions)
+             needs a valid APP_KEY even when no .env exists. Never use this in
+             production. -->
+        <env name="APP_KEY" value="base64:pgPgO6KuT/ktRQnxZF70vWGzbJd7DEcpi1FqfA7FLuA="/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>

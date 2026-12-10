@@ -76,8 +76,9 @@ class PwaTest extends TestCase
             $this->assertFileExists(public_path($file), "missing pre-cached asset: $file");
         }
 
-        // '/' redirects guests to /login (fetch follows it when pre-caching)
-        $this->get('/')->assertStatus(302);
+        // '/' is the public landing page (guests are not redirected;
+        // authenticated users are sent to /dashboard).
+        $this->get('/')->assertStatus(200);
 
         foreach (['/login', '/register', '/forgot-password', '/offline', '/terms', '/privacy'] as $route) {
             $this->get($route)->assertStatus(200);

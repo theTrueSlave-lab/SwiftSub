@@ -59,7 +59,7 @@ class UserWalletInvariantTest extends TestCase
         $admin = User::where('email', 'admin@swiftsub.ng')->firstOrFail();
 
         $this->actingAs($admin)
-            ->get('/')
+            ->get('/dashboard')
             ->assertOk()
             ->assertSee('Main Wallet Balance');
     }

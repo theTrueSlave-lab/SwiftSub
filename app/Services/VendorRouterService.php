@@ -109,16 +109,10 @@ class VendorRouterService
         }
 
         $live = $mappings->filter(fn ($m) => ! $m->apiProvider->is_sandbox);
-        $sandbox = $mappings->filter(fn ($m) => $m->apiProvider->is_sandbox);
-        
-        // Primary pool: live providers, cheapest first, up to 10
+
+        // Primary pool: live providers, cheapest first, up to 10. Sandbox
+        // providers only serve when NO live provider is mapped at all.
         $pool = ($live->isNotEmpty() ? $live : $mappings)->take(10);
-        
-        // If live pool exists but has less than 2 providers, also include sandbox as fallback
-        $hasSandboxFallback = false;
-        if ($live->isNotEmpty() && $live->count() < 3 && $sandbox->isNotEmpty()) {
-            $hasSandboxFallback = true;
-        }
 
         $attempts = [];
         $triedProviders = 0;
@@ -212,38 +206,9 @@ class VendorRouterService
             $triedProviders++;
         }
 
-        // Fallback: if live pool failed and we have sandbox providers, try them too
-        if ($hasSandboxFallback && $triedProviders === $pool->count()) {
-            Log::info("Routing: live pool failed ({$pool->count()} providers), trying sandbox fallback");
-            foreach ($sandbox->take(3) as $mapping) {
-                $provider = $mapping->apiProvider;
-                try {
-                    $result = $this->simulate($mapping, $transaction, $payload);
-                } catch (Throwable $e) {
-                    $attempts[] = ['provider' => $provider->slug, 'ok' => false, 'error' => mb_substr($e->getMessage(), 0, 200)];
-                    continue;
-                }
-
-                if (($result['successful'] ?? false) === true) {
-                    $this->captureLiveBalance($provider, $result['payload']);
-                    $this->autoUpdateVendorCostFromResponse($provider, $mapping, $result['payload']);
-                    $result['payload']['routing'] = [
-                        'provider'    => $provider->slug,
-                        'vendor_cost' => $mapping->vendor_cost !== null ? (float) $mapping->vendor_cost : null,
-                        'pool_size'   => $pool->count() + $sandbox->count(),
-                        'fallback'    => 'sandbox',
-                    ];
-                    if ($attempts !== []) {
-                        $result['payload']['routing']['failed_over_from'] = $attempts;
-                    }
-                    Log::info("Routing: sandbox fallback succeeded via {$provider->slug} for {$transaction->reference}");
-                    $result['outcome'] = self::OUTCOME_SUCCESS;
-                    return $result;
-                }
-
-                $attempts[] = ['provider' => $provider->slug, 'ok' => false, 'error' => 'declined_sandbox', 'response' => $result['payload']];
-            }
-        }
+        // NOTE: there is deliberately NO sandbox fallback once a live pool
+        // failed. A sandbox "success" would charge the customer for an order
+        // that was never delivered.
 
         Log::warning("Routing: ALL providers failed for service #{$service->id} ref {$transaction->reference}", ['attempts' => $attempts]);
 
@@ -1028,22 +993,33 @@ class VendorRouterService
             throw new VendorGatewayException("Alrahuz epin: unknown exam board '{$exam}' (expected WAEC/NECO/NABTEB). Check the mapping's plan code.");
         }
 
-        $host = $provider->driver === \App\Models\ApiProvider::DRIVER_OPENDATASUB 
-            ? self::OPENDATASUB_EPIN_HOST 
+        // NECO/NABTEB are served by OpenDataSub with its OWN token (stored in
+        // meta.epin_keys.opendatasub); WAEC uses the Alrahuz host + main token.
+        $isOpenDataBoard = in_array($exam, ['NECO', 'NABTEB'], true);
+
+        $host = $isOpenDataBoard
+            ? self::OPENDATASUB_EPIN_HOST
             : (self::ALRAHUZ_EPIN_HOSTS[$exam] ?? 'https://alrahuzdata.com.ng');
-        
-        // Use provider's own base_url if set, otherwise use const host
-        if (!empty($provider->base_url) && str_contains($provider->base_url, 'http')) {
+
+        // The provider's own base_url only applies to its own host.
+        if (! $isOpenDataBoard && !empty($provider->base_url) && str_contains($provider->base_url, 'http')) {
             $host = rtrim($provider->base_url, '/');
         }
 
-        // FIX: handle base_url with or without /api
-        // Final URL must always be https://host/api/epin/
-        // If host already contains /api, use /epin/, else use /api/epin/
+        // Final URL must always be https://host/api/epin/ (or /epin/ when the
+        // host already contains /api).
         $baseHasApi = str_contains(strtolower($host), '/api');
         $endpoint = $baseHasApi ? '/epin/' : '/api/epin/';
 
-        $key = trim((string) $provider->api_key);
+        $key = $isOpenDataBoard
+            ? trim((string) ($provider->meta['epin_keys']['opendatasub'] ?? ''))
+            : trim((string) $provider->api_key);
+
+        if ($key === '') {
+            throw new VendorGatewayException($isOpenDataBoard
+                ? 'OpenDataSub API token is missing. Enter it under Admin → API Providers → OpenDataSub → Edit.'
+                : 'Alrahuz API token is missing.');
+        }
 
         $quantity = max(1, min(5, (int) ($payload['quantity'] ?? $payload['recipient']['quantity'] ?? 1)));
 
@@ -1148,7 +1124,9 @@ class VendorRouterService
         // Check pins array containers
         $candidates = [
             $raw['pins'] ?? null,
+            $raw['epins'] ?? null,
             $raw['data']['pins'] ?? null,
+            $raw['data']['epins'] ?? null,
             $raw['result']['pins'] ?? null,
             $raw['cards'] ?? null,
         ];
@@ -1158,7 +1136,7 @@ class VendorRouterService
                 if (is_string($entry) || is_numeric($entry)) $addPin($entry);
                 elseif (is_array($entry)) {
                     $p = $entry['pin'] ?? $entry['code'] ?? null;
-                    if ($p) $addPin($p, $entry['serial'] ?? null);
+                    if ($p) $addPin($p, $entry['serial'] ?? $entry['serial_number'] ?? null);
                 }
             }
             if (!empty($allPins)) return array_merge($raw, ['pins' => $allPins]);

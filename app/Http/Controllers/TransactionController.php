@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class TransactionController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|StreamedResponse|Response
     {
         $filters = $request->validate([
             'type'   => ['nullable', 'in:deposit,data,airtime,cable,electricity,education,adjustment'],

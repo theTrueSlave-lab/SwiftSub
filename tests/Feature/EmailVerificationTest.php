@@ -49,7 +49,7 @@ class EmailVerificationTest extends TestCase
         $this->actingAs($user);
 
         // Browsing is allowed (strategy b).
-        $this->get('/')->assertOk()->assertSee('Verify your email to unlock');
+        $this->get('/dashboard')->assertOk()->assertSee('Verify your email to unlock');
         $this->get('/services/data')->assertOk();
         $this->get('/services/airtime')->assertOk();
         $this->get('/pricing-api')->assertOk();

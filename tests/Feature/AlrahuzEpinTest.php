@@ -103,8 +103,9 @@ class AlrahuzEpinTest extends TestCase
         // provider mapped, the purchase fails cleanly for auto-refund.
         $r = $this->runPurchase('NECO', 1);
         $this->assertFalse($r['successful']);
-        $this->assertStringContainsString('opendatasub', (string) $r['payload']['attempts'][0]['error']);
-        $this->assertStringContainsString('own API token', (string) $r['payload']['attempts'][0]['error']);
+        $attemptError = strtolower((string) $r['payload']['attempts'][0]['error']);
+        $this->assertStringContainsString('opendatasub', $attemptError);
+        $this->assertStringContainsString('api token', $attemptError);
 
         Http::assertNothingSent();   // never mis-sent with the wrong credential
     }
@@ -115,25 +116,26 @@ class AlrahuzEpinTest extends TestCase
 
         $this->runPurchase('WAEC', 9);   // API abuse attempt / bad client
 
-        Http::assertSent(fn ($req) => $req->data()['quantity'] === 5);
+        // Only POSTs carry the purchase body (balance probes are GETs).
+        Http::assertSent(fn ($req) => $req->method() === 'POST' && ($req->data()['quantity'] ?? null) === 5);
     }
 
     public function test_pin_shape_array_of_strings_is_normalized(): void
     {
-        Http::fake(['alrahuzdata.com.ng/*' => Http::response(['status' => 'success', 'epins' => ['999888777', '111222333']], 200)]);
+        Http::fake(['alrahuzdata.com.ng/*' => Http::response(['status' => 'success', 'epins' => ['999888777012', '111222333045']], 200)]);
 
         $r = $this->runPurchase('WAEC', 2);
 
-        $this->assertSame([['pin' => '999888777', 'serial' => null], ['pin' => '111222333', 'serial' => null]], $r['payload']['pins']);
+        $this->assertSame([['pin' => '999888777012', 'serial' => null], ['pin' => '111222333045', 'serial' => null]], $r['payload']['pins']);
     }
 
     public function test_pin_shape_nested_data_pins_is_normalized(): void
     {
-        Http::fake(['alrahuzdata.com.ng/*' => Http::response(['status' => 'success', 'data' => ['pins' => [['pin' => 'ABC1', 'serial_number' => 'S9']]]], 200)]);
+        Http::fake(['alrahuzdata.com.ng/*' => Http::response(['status' => 'success', 'data' => ['pins' => [['pin' => '123456789012', 'serial_number' => 'S9']]]], 200)]);
 
         $r = $this->runPurchase('WAEC', 1);
 
-        $this->assertSame([['pin' => 'ABC1', 'serial' => 'S9']], $r['payload']['pins']);
+        $this->assertSame([['pin' => '123456789012', 'serial' => 'S9']], $r['payload']['pins']);
     }
 
     public function test_setup_command_margin_guard_flags_waec_activates_neco_nabteb(): void
@@ -144,6 +146,12 @@ class AlrahuzEpinTest extends TestCase
             'base_url' => 'https://alrahuzdata.com.ng/api', 'api_key' => 'k', 'secret_key' => '',
             'priority' => 50, 'is_active' => true, 'is_sandbox' => false,
         ]);
+        // The setup command needs the OpenDataSub provider for NECO/NABTEB.
+        ApiProvider::updateOrCreate(['slug' => 'opendatasub'], [
+            'name' => 'OpenDataSub', 'driver' => ApiProvider::DRIVER_OPENDATASUB,
+            'base_url' => 'https://opendatasub.com/api', 'api_key' => 'ods_key', 'secret_key' => '',
+            'priority' => 40, 'is_active' => true, 'is_sandbox' => false,
+        ]);
 
         // Production pricing: WAEC 5200 (< 5300 cost → flagged), NECO 2220 (> 2100), NABTEB 910 (> 870).
         foreach (['WAEC' => 5200, 'NECO' => 2220, 'NABTEB' => 910] as $board => $sell) {
@@ -153,12 +161,16 @@ class AlrahuzEpinTest extends TestCase
 
         $this->artisan('alrahuz:setup-epin')->assertSuccessful();
 
-        $targetId = ApiProvider::where('slug', 'alrahuz')->value('id');
-        $check = fn (string $board) => ProviderServiceCode::join('services', 'services.id', '=', 'provider_service_codes.service_id')
-            ->where('services.network_or_provider', $board)
-            ->where('services.category', 'education')
-            ->where('provider_service_codes.api_provider_id', $targetId)
-            ->value('provider_service_codes.is_active');
+        // The command maps WAEC → Alrahuz and NECO/NABTEB → OpenDataSub.
+        $check = function (string $board) {
+            $targetId = ApiProvider::where('slug', $board === 'WAEC' ? 'alrahuz' : 'opendatasub')->value('id');
+
+            return ProviderServiceCode::join('services', 'services.id', '=', 'provider_service_codes.service_id')
+                ->where('services.network_or_provider', $board)
+                ->where('services.category', 'education')
+                ->where('provider_service_codes.api_provider_id', $targetId)
+                ->value('provider_service_codes.is_active');
+        };
 
         // Corrected pricing (2026-09-01): WAEC costs ₦5,150 from Alrahuz (not
         // opendatasub's ₦5,300) → ALL THREE boards now carry positive margin.

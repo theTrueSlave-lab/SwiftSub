@@ -18,7 +18,8 @@ return new class extends Migration
             $table->decimal('fee', 12, 2)->default(0);
             $table->decimal('discount', 12, 2)->default(0);
             $table->decimal('total_debited', 12, 2);
-            $table->enum('status', ['pending', 'successful', 'failed', 'refunded'])->default('pending')->index();
+            // `processing` = indeterminate vendor outcome (see 2026_09_24_000003)
+            $table->enum('status', ['pending', 'processing', 'successful', 'failed', 'refunded'])->default('pending')->index();
             $table->json('recipient_details')->nullable();
             $table->json('vendor_response_payload')->nullable();
             $table->string('ip_address', 45)->nullable();

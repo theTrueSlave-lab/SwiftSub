@@ -79,14 +79,16 @@ class AdminPanelTest extends TestCase
         $this->actingAs($this->member)
             ->get('/pricing-api')
             ->assertOk()
-            ->assertSee('Build on the SwiftSub API'); // full page for everyone now
+            ->assertSee('Pricing &amp; API', escape: false)
+            ->assertSee('Reseller API v2');
 
         // Upgraded tiers still fine.
         $this->member->forceFill(['tier_level' => 3])->save();
         $this->actingAs($this->member)
             ->get('/pricing-api')
             ->assertOk()
-            ->assertSee('Build on the SwiftSub API');
+            ->assertSee('Pricing &amp; API', escape: false)
+            ->assertSee('Tier 3 pricing active');
     }
 
     /* ── Admin wallet adjustment ────────────────────────────────── */
@@ -223,6 +225,7 @@ class AdminPanelTest extends TestCase
                 'whatsapp_numbers' => "07048773865\r\n08123456789",
                 'whatsapp_agent'   => 'Sadiq',
                 'whatsapp_banner'  => true,
+                'whatsapp_floating' => true,   // floating widget renders the numbers
             ])->assertRedirect();
 
         $this->assertEquals(['07048773865', '08123456789'], $settings->whatsappNumbers());
@@ -232,7 +235,7 @@ class AdminPanelTest extends TestCase
         );
 
         // Floating widget renders the numbers on the user dashboard.
-        $this->actingAs($this->member)->get('/')
+        $this->actingAs($this->member)->get('/dashboard')
             ->assertOk()
             ->assertSee('wa.me/2347048773865')
             ->assertSee('wa.me/2348123456789')

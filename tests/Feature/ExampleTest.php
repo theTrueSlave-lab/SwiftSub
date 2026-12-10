@@ -2,13 +2,17 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    public function test_root_redirects_guests_to_login(): void
+    use RefreshDatabase;
+
+    public function test_root_shows_the_public_landing_page_to_guests(): void
     {
-        $this->get('/')->assertRedirect('/login');
+        // '/' is the public landing page now (dashboard lives at /dashboard).
+        $this->get('/')->assertOk()->assertSee('SwiftSub');
     }
 
     public function test_login_page_renders(): void

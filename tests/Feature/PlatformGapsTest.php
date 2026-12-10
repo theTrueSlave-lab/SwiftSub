@@ -246,7 +246,7 @@ class PlatformGapsTest extends TestCase
         // And the user's transaction list shows the distinct badge.
         $this->actingAs($user)->get('/transactions?status=refunded')
             ->assertOk()
-            ->assertSee('refunded ✓ money back');
+            ->assertSee('Money returned');
     }
 
     /* ── 8 · Support tickets ────────────────────────────────────── */

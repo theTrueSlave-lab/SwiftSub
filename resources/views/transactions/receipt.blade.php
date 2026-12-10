@@ -12,6 +12,8 @@
         .badge-success { display: inline-block; background: #1fa55a; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
         .badge-failed { display: inline-block; background: #ef4444; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
         .badge-refunded { display: inline-block; background: #0ea5e9; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .badge-processing { display: inline-block; background: #d97706; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .badge-pending { display: inline-block; background: #f59e0b; color: #1f2937; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
         table  { width: 100%; border-collapse: collapse; margin-top: 8px; }
         td     { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
         td.k   { color: #64748b; width: 40%; }
@@ -36,9 +38,13 @@
                 @if($tx->status === 'successful')
                     <span class="badge-success">PAID · SUCCESSFUL</span>
                 @elseif($tx->status === 'refunded')
-                    <span class="badge-refunded">FAILED · REFUNDED</span>
+                    <span class="badge-refunded">REFUNDED</span>
+                @elseif($tx->status === 'processing')
+                    <span class="badge-processing">PROCESSING</span>
+                @elseif($tx->status === 'pending')
+                    <span class="badge-pending">PENDING</span>
                 @else
-                    <span class="badge-failed">{{ strtoupper($tx->status) }}</span>
+                    <span class="badge-failed">FAILED</span>
                 @endif
                 <br>
                 <span class="tag">{{ $tx->created_at->format('d M Y, H:i') }}</span>
@@ -50,35 +56,41 @@
         <tr><td class="k">Receipt reference</td><td class="v">{{ $tx->reference }}</td></tr>
         <tr><td class="k">Customer</td><td class="v">{{ $user->name }} ({{ $user->email }})</td></tr>
         <tr><td class="k">Service</td><td class="v">{{ ucfirst($tx->service_type) }}</td></tr>
-        <tr><td class="k">Status</td><td class="v">{{ strtoupper($tx->status) }}</td></tr>
+        @php
+            $statusLabel = ['pending' => 'Pending', 'processing' => 'Processing', 'successful' => 'Successful', 'failed' => 'Failed', 'refunded' => 'Refunded'][$tx->status] ?? ucfirst((string) $tx->status);
+        @endphp
+        <tr><td class="k">Status</td><td class="v">{{ strtoupper($statusLabel) }}</td></tr>
         @foreach (($tx->recipient_details ?? []) as $label => $value)
             @if (is_scalar($value) && ! in_array($label, ['service_name'], true))
                 <tr><td class="k">{{ ucfirst(str_replace('_', ' ', $label)) }}</td><td class="v">{{ $value }}</td></tr>
             @endif
         @endforeach
-        <tr><td class="k">Amount</td><td class="v">&#8358;{{ number_format((float) $tx->amount, 2) }}</td></tr>
+        <tr><td class="k">Amount</td><td class="v"><x-ui.money :amount="$tx->amount" /></td></tr>
         @if ((float) ($tx->discount ?? 0) > 0)
-            <tr><td class="k">Tier discount</td><td class="v">−&#8358;{{ number_format((float) $tx->discount, 2) }}</td></tr>
+            <tr><td class="k">Tier discount</td><td class="v">−<x-ui.money :amount="$tx->discount" /></td></tr>
         @endif
         @if ((float) $tx->fee > 0)
-            <tr><td class="k">Fee</td><td class="v">&#8358;{{ number_format((float) $tx->fee, 2) }}</td></tr>
+            <tr><td class="k">Fee</td><td class="v"><x-ui.money :amount="$tx->fee" /></td></tr>
         @endif
-        <tr class="total"><td class="k">{{ $tx->status === 'successful' ? 'Total paid' : 'Total debited (refunded)' }}</td><td class="v">&#8358;{{ number_format((float) $tx->total_debited, 2) }}</td></tr>
+        <tr class="total"><td class="k">{{ $tx->status === 'successful' ? 'Total paid' : 'Total debited' }}</td><td class="v"><x-ui.money :amount="$tx->total_debited" /></td></tr>
     </table>
 
     @if($tx->status !== 'successful')
+        {{-- Customer-friendly copy only: never echo raw upstream error dumps. --}}
         @php
-            $payload = $tx->vendor_response_payload ?? [];
-            $reason = $payload['error'] ?? $payload['message'] ?? $payload['data']['message'] ?? $payload['reason'] ?? 'Vendor could not fulfil this purchase';
-            if (is_array($reason)) $reason = json_encode($reason);
-            if (str_contains(strtolower($reason), 'insufficient') && str_contains(strtolower($reason), 'balance')) {
-                $reason = 'Service temporarily unavailable — processing delay. Your wallet has been auto-refunded.';
-            }
+            $reason = match ($tx->status) {
+                'processing' => 'We are confirming this purchase with the network/provider. Your funds are safely held, not lost.',
+                'pending'    => 'This purchase is still pending confirmation.',
+                'refunded'   => 'This purchase could not be completed. Your payment was returned to your wallet.',
+                default      => 'This purchase could not be completed. Any debit has been reversed to your wallet.',
+            };
         @endphp
         <div class="fail-box">
-            <div class="fail-title">❌ FAILURE REASON</div>
+            <div class="fail-title">TRANSACTION {{ strtoupper($statusLabel) }}</div>
             <div class="fail-reason">{{ $reason }}</div>
-            <div style="margin-top:8px; font-size:11px; color:#16a34a; font-weight:bold;">✅ Auto-refunded: ₦{{ number_format((float) $tx->total_debited, 2) }} returned to your wallet</div>
+            @if(in_array($tx->status, ['refunded', 'failed'], true))
+                <div style="margin-top:8px; font-size:11px; color:#16a34a; font-weight:bold;">✅ Refunded: <x-ui.money :amount="$tx->total_debited" /> returned to your wallet</div>
+            @endif
         </div>
     @else
         @php
@@ -123,8 +135,10 @@
     <div class="footer">
         @if($tx->status === 'successful')
             This receipt confirms a successful SwiftSub payment.<br>
+        @elseif($tx->status === 'processing')
+            This receipt confirms a purchase that is still being confirmed. Funds are held, not lost.<br>
         @else
-            This receipt confirms a failed transaction that was auto-refunded. Money returned to your wallet.<br>
+            This receipt confirms a transaction that was not completed. Any debit was returned to your wallet.<br>
         @endif
         Keep the reference {{ $tx->reference }} for any support enquiry — swiftsub.ng
     </div>

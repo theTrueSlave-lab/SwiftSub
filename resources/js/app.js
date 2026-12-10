@@ -6,9 +6,13 @@
  * registered before Alpine.start().
  */
 import Alpine from 'alpinejs';
+import * as WebAuthn from './webauthn';
 
 // Inline page scripts may reference window.Alpine.
 window.Alpine = Alpine;
+
+// Shared WebAuthn ceremonies (login + passkey management pages).
+window.SwiftSubWebAuthn = WebAuthn;
 
 const safeStore = {
   get(key) { try { return window.localStorage.getItem(key); } catch { return null; } },
@@ -107,6 +111,40 @@ window.SwiftSub = (() => {
         acc[k] = (acc[k] || 0) + 1;
         return acc;
       }, {});
+    },
+
+    /** Copy text with a legacy fallback. Resolves to true on success. */
+    async copy(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch { ok = false; }
+        el.remove();
+        return ok;
+      }
+    },
+
+    /** Native share sheet with clipboard fallback ('shared'|'copied'|'cancelled'|'failed'). */
+    async share({ title = 'SwiftSub receipt', text = '', url = '' } = {}) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return 'shared';
+        } catch {
+          return 'cancelled';
+        }
+      }
+
+      return (await this.copy([text, url].filter(Boolean).join('\n'))) ? 'copied' : 'failed';
     },
 
     /** RFC4122 v4 UUID (crypto when available). */
@@ -369,6 +407,32 @@ const __registerSwiftSub = () => {
     },
   }));
 
+  /* ── PWA install prompt (dashboard card) ─────────────────────── */
+  Alpine.data('pwaInstall', () => ({
+    canInstall: false,
+    installed: false,
+    promptEvent: null,
+    init() {
+      this.installed = !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        this.promptEvent = event;
+        this.canInstall = true;
+      });
+      window.addEventListener('appinstalled', () => {
+        this.installed = true;
+        this.canInstall = false;
+      });
+    },
+    async install() {
+      if (!this.promptEvent) return;
+      this.promptEvent.prompt();
+      try { await this.promptEvent.userChoice; } catch { /* dismissed */ }
+      this.promptEvent = null;
+      this.canInstall = false;
+    },
+  }));
+
   /* ── Accessible modal (role=dialog + focus trap) ─────────────── */
   Alpine.data('uiModal', () => ({
     open: false,
@@ -405,3 +469,22 @@ const __registerSwiftSub = () => {
 // Register everything BEFORE start(): no event-order races.
 __registerSwiftSub();
 Alpine.start();
+
+// ── Logout privacy hook: purge service-worker + CacheStorage pages ──
+// Any logout form marked [data-clear-caches] clears cached HTML before the
+// navigation, so a shared device keeps nothing from the previous session.
+document.addEventListener('submit', (event) => {
+  const form = event.target;
+  if (!form || !form.matches || !form.matches('form[data-clear-caches]')) return;
+
+  try {
+    if (navigator.serviceWorker?.controller) {
+      navigator.serviceWorker.controller.postMessage('clear-caches');
+    }
+    if (window.caches?.keys) {
+      caches.keys()
+        .then((keys) => keys.filter((k) => k.startsWith('swiftsub-')).forEach((k) => caches.delete(k)))
+        .catch(() => {});
+    }
+  } catch { /* never block logout */ }
+}, true);

@@ -97,12 +97,13 @@
                                 <path d="M72.43 82.64A38 40 0 0 1 35.00 89.59"/>
                             </svg>
                         </span>
-                        <span>Login with Fingerprint</span>
-                        <span class="text-[10px] font-normal text-slate-400">No email needed - just tap</span>
+                        <span id="webauthn-login-label">Login with Fingerprint</span>
+                        <span class="text-[11px] font-normal text-slate-500 dark:text-slate-400">No email needed - just tap</span>
                     </button>
                     
-                    <p id="webauthn-login-status" class="mt-3 text-center text-[11px] font-bold min-h-[18px]"></p>
-                    <p id="webauthn-hint" class="text-center text-[10px] text-slate-400"></p>
+                    <p id="webauthn-login-status" role="status" aria-live="polite"
+                       class="mt-3 min-h-[18px] text-center text-xs font-bold text-slate-600 dark:text-slate-300"></p>
+                    <p id="webauthn-hint" class="text-center text-[11px] text-slate-500 dark:text-slate-400"></p>
                 </div>
 
                 <p class="mt-4 text-center text-xs text-slate-400">
@@ -115,143 +116,51 @@
     </div>
 
 <script>
-function base64UrlEncode(buffer) {
-    const bytes = new Uint8Array(buffer);
-    let str = '';
-    for (const byte of bytes) str += String.fromCharCode(byte);
-    return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-}
-function base64UrlDecode(str) {
-    str = str.replace(/-/g, '+').replace(/_/g, '/');
-    const pad = str.length % 4;
-    if (pad) str += '='.repeat(4 - pad);
-    const binary = atob(str);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    return bytes.buffer;
-}
-function isWebAuthnSupported() {
-    return window.PublicKeyCredential && typeof window.PublicKeyCredential === 'function';
-}
-async function loginWithFingerprint() {
+document.addEventListener('DOMContentLoaded', function () {
     const btn = document.getElementById('webauthn-login-btn');
     const status = document.getElementById('webauthn-login-status');
+    const label = document.getElementById('webauthn-login-label');
     const emailInput = document.getElementById('email-input');
-    const email = emailInput ? emailInput.value.trim() : '';
-    
-    if (!isWebAuthnSupported()) {
-        alert('Fingerprint not supported. Use Chrome on Android or Safari on iPhone with biometrics enabled.');
-        return;
-    }
-    if (!window.isSecureContext) {
-        alert('Requires HTTPS');
-        return;
-    }
-    try {
-        if (btn) { btn.disabled = true; btn.innerHTML = '<span class="flex h-14 w-14 items-center justify-center rounded-full bg-brand-800 text-white text-xl animate-pulse">●</span><span>Waiting...</span><span class="text-[10px]">Touch sensor now</span>'; }
-        if (status) { status.textContent = email ? 'Getting options for ' + email + '...' : 'Getting fingerprint options...'; status.style.color='blue'; }
-        const csrf = document.querySelector('meta[name="csrf-token"]');
-        const optionsRes = await fetch('/webauthn/login/options', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf ? csrf.content : '', 'Accept': 'application/json' },
-            body: JSON.stringify({ email: email }),
-        });
-        const optionsText = await optionsRes.text();
-        console.log('Options', optionsText);
-        if (!optionsRes.ok) throw new Error('Server error: ' + optionsText.substring(0,300));
-        const options = JSON.parse(optionsText);
-        
-        // If no credentials and no email, browser will show resident credentials (passwordless)
-        // If email provided, it will filter to that user
-        options.challenge = base64UrlDecode(options.challenge);
-        if (options.allowCredentials && options.allowCredentials.length > 0) {
-            options.allowCredentials = options.allowCredentials.map(c => ({...c, id: base64UrlDecode(c.id)}));
-        }
-        
-        if (status) { status.textContent = 'Touch your fingerprint sensor now...'; status.style.color='green'; }
-        const credential = await navigator.credentials.get({ publicKey: options });
-        const data = {
-            id: credential.id,
-            rawId: base64UrlEncode(credential.rawId),
-            type: credential.type,
-            response: {
-                authenticatorData: base64UrlEncode(credential.response.authenticatorData),
-                clientDataJSON: base64UrlEncode(credential.response.clientDataJSON),
-                signature: base64UrlEncode(credential.response.signature),
-                userHandle: credential.response.userHandle ? base64UrlEncode(credential.response.userHandle) : null,
-            },
-            email: email,
-            remember: true,
-        };
-        if (status) { status.textContent = 'Verifying...'; status.style.color='blue'; }
-        const verifyRes = await fetch('/webauthn/login/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf ? csrf.content : '', 'Accept': 'application/json' },
-            body: JSON.stringify(data),
-        });
-        const verifyText = await verifyRes.text();
-        console.log('Verify', verifyText);
-        const result = JSON.parse(verifyText);
-        if (result.success) {
-            if (status) { status.textContent = 'Verified! Redirecting...'; status.style.color='green'; }
-            window.location.href = result.redirect || '/dashboard';
-        } else throw new Error(result.message);
-    } catch (e) {
-        console.error(e);
-        let msg = e.message || 'Failed';
-        if (e.name === 'NotAllowedError') msg = 'Cancelled or timed out';
-        if (status) { status.textContent = 'Failed: ' + msg; status.style.color='red'; }
-        alert('Fingerprint login failed: ' + msg);
-    } finally {
-        if (btn) { 
-            btn.disabled = false; 
-            btn.innerHTML = `<span class="flex h-14 w-14 items-center justify-center rounded-full bg-brand-800 text-white shadow-float">
-                <svg viewBox="0 0 100 100" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mx-auto" aria-hidden="true">
-                    <path d="M56.00 55.50A3.5 4.5 0 1 1 54.25 56.10"/>
-                    <path d="M51.58 69.34A10 11 0 1 1 63.66 53.50"/>
-                    <path d="M44.25 73.56A17 19 0 1 1 70.74 61.30"/>
-                    <path d="M41.86 79.56A24 26 0 0 1 29.45 47.11"/>
-                    <path d="M33.09 39.99A24 26 0 0 1 67.43 36.08"/>
-                    <path d="M72.78 43.00A24 26 0 0 1 64.00 78.52"/>
-                    <path d="M54.09 81.90A24 26 0 0 1 29.45 64.89"/>
-                    <path d="M34.50 82.58A31 33 0 0 1 19.12 56.88"/>
-                    <path d="M19.68 47.14A31 33 0 0 1 44.62 21.50"/>
-                    <path d="M54.31 21.32A31 33 0 0 1 79.94 45.46"/>
-                    <path d="M80.88 56.88A31 33 0 0 1 58.02 85.88"/>
-                    <path d="M47.30 86.87A31 33 0 0 1 23.15 70.50"/>
-                    <path d="M23.57 82.64A38 40 0 0 1 10.58 58.95"/>
-                    <path d="M10.14 48.51A38 40 0 0 1 27.86 18.08"/>
-                    <path d="M38.16 13.36A38 40 0 0 1 74.87 23.72"/>
-                    <path d="M81.55 33.22A38 40 0 0 1 80.91 72.00"/>
-                    <path d="M72.43 82.64A38 40 0 0 1 35.00 89.59"/>
-                </svg>
-            </span><span>Login with Fingerprint</span><span class="text-[10px] font-normal text-slate-400">No email needed - just tap</span>`; 
-        }
-    }
-}
-document.addEventListener('DOMContentLoaded', function() {
-    const btn = document.getElementById('webauthn-login-btn');
-    if (btn) {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            loginWithFingerprint();
-        });
-    }
-    const emailInput = document.getElementById('email-input');
+
+    const setStatus = (message, tone) => {
+        if (!status) return;
+        status.textContent = message;
+        status.className = 'mt-3 min-h-[18px] text-center text-xs font-bold ' +
+            (tone === 'error' ? 'text-rose-600' : tone === 'ok' ? 'text-emerald-600' : 'text-slate-600 dark:text-slate-300');
+    };
+
     if (emailInput) {
         const savedEmail = localStorage.getItem('swiftsub_last_email');
         if (savedEmail && !emailInput.value) emailInput.value = savedEmail;
-        emailInput.addEventListener('change', function() {
+        emailInput.addEventListener('change', function () {
             localStorage.setItem('swiftsub_last_email', this.value);
         });
     }
-    if (isWebAuthnSupported() && document.getElementById('webauthn-hint')) {
-        if (PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) {
-            PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(available => {
-                const hint = document.getElementById('webauthn-hint');
-                if (hint) hint.textContent = available ? 'Fingerprint available ✅ - tap to login without password' : 'Not available - use Android Chrome / iPhone Safari';
-            });
-        }
+
+    if (btn) {
+        btn.addEventListener('click', async function () {
+            const email = emailInput ? emailInput.value.trim() : '';
+            btn.disabled = true;
+            if (label) label.textContent = 'Waiting for fingerprint…';
+            try {
+                const result = await window.SwiftSubWebAuthn.loginWithPasskey({ email, onStatus: setStatus });
+                setStatus('Verified! Redirecting…', 'ok');
+                window.location.href = result.redirect || '/dashboard';
+            } catch (e) {
+                setStatus(window.SwiftSubWebAuthn.friendlyError(e), 'error');
+                btn.disabled = false;
+                if (label) label.textContent = 'Login with Fingerprint';
+            }
+        });
+    }
+
+    if (window.SwiftSubWebAuthn) {
+        window.SwiftSubWebAuthn.isPlatformAuthenticatorAvailable().then((available) => {
+            const hint = document.getElementById('webauthn-hint');
+            if (hint) hint.textContent = available
+                ? 'Fingerprint available on this device'
+                : 'Use Android Chrome or iPhone Safari for fingerprint login';
+        });
     }
 });
 </script>

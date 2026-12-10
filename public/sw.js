@@ -13,20 +13,21 @@
    Bump VERSION when changing the pre-cached shell to invalidate.
    ═══════════════════════════════════════════════════════════════════ */
 
-const VERSION = 'swiftsub-v2';
+const VERSION = 'swiftsub-v3';
 const ASSETS_CACHE = VERSION + '-assets';
 const PAGES_CACHE = VERSION + '-pages';
 
+// PUBLIC pages only may ever be stored in PAGES_CACHE. Authenticated
+// pages (dashboard, wallet, transactions, admin…) are network-only so a
+// shared device can never serve a logged-out user's private pages.
+const PUBLIC_PAGES = ['/', '/login', '/register', '/forgot-password', '/terms', '/privacy', '/offline'];
+
 const APP_SHELL = [
-    // NOTE: cache.addAll is all-or-nothing — every URL here must exist,
-    // or the whole service worker fails to install.
-    '/',              // public landing page (guests are not redirected)
-    '/login',
-    '/register',
-    '/forgot-password',
+    // NOTE: cache.addAll is all-or-nothing — every URL here must exist, or
+    // the whole service worker fails to install.
+    // No HTML app pages beyond the offline shell; Vite hashed assets are
+    // runtime-cached from /build/ (their names change every deploy).
     '/offline',
-    '/terms',
-    '/privacy',
     '/manifest.webmanifest',
     '/images/logo.jpeg',
     '/images/favicon-64.png',
@@ -66,20 +67,26 @@ self.addEventListener('fetch', (event) => {
 
     const url = new URL(request.url);
 
-    // ── Page navigations: network-first, cached copy, then /offline ──
+    // ── Page navigations: network-first. ONLY public pages are cached;
+    //    authenticated pages always come from the network (or /offline). ──
     if (request.mode === 'navigate') {
+        const isPublicPage = PUBLIC_PAGES.includes(url.pathname);
+
         event.respondWith(
             fetch(request)
                 .then((response) => {
-                    const copy = response.clone();
-                    caches.open(PAGES_CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+                    if (isPublicPage && response.ok) {
+                        const copy = response.clone();
+                        caches.open(PAGES_CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+                    }
                     return response;
                 })
                 .catch(() =>
-                    caches.match(request).then((cached) =>
-                        cached ||
-                        caches.match('/offline').then((off) => off || Response.error())
-                    )
+                    (isPublicPage ? caches.match(request) : Promise.resolve(undefined))
+                        .then((cached) =>
+                            cached ||
+                            caches.match('/offline').then((off) => off || Response.error())
+                        )
                 )
         );
         return;
@@ -115,4 +122,18 @@ self.addEventListener('fetch', (event) => {
     }
 
     // Everything else (API, webhooks, dynamic HTML): network only.
+});
+
+// ── Logout privacy hook: purge every SwiftSub cache ─────────────────
+// Posted by resources/js/app.js when a form with [data-clear-caches] is
+// submitted, so a shared device keeps no pages after logout.
+self.addEventListener('message', (event) => {
+    if (event.data !== 'clear-caches') return;
+
+    event.waitUntil(
+        caches.keys()
+            .then((keys) => Promise.all(
+                keys.filter((key) => key.startsWith('swiftsub-')).map((key) => caches.delete(key))
+            ))
+    );
 });

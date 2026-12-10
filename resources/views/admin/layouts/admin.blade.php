@@ -80,7 +80,7 @@
                         <span class="block font-bold text-slate-700 dark:text-slate-200">{{ auth()->user()->name }}</span>
                         <span class="block text-slate-400">{{ auth()->user()->email }}</span>
                     </span>
-                    <form method="POST" action="{{ route('logout') }}">
+                    <form method="POST" action="{{ route('logout') }}" data-clear-caches>
                         @csrf
                         <button class="rounded-xl px-3 py-2 text-xs font-bold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10">Log out</button>
                     </form>

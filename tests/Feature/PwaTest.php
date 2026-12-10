@@ -34,9 +34,36 @@ class PwaTest extends TestCase
         $this->assertFileExists($path);
 
         $sw = (string) file_get_contents($path);
-        $this->assertStringContainsString('swiftsub-v2', $sw);
+
+        $this->assertMatchesRegularExpression("/swiftsub-v\d+/", $sw);
+
         // GET-only: the worker must never intercept POSTs (purchases, funding, webhooks)
         $this->assertStringContainsString("request.method !== 'GET'", $sw);
+
+        // Privacy: only PUBLIC pages may be stored; authenticated pages are
+        // network-only (a shared device must never serve a logged-out user's
+        // dashboard/wallet offline).
+        $this->assertStringContainsString('PUBLIC_PAGES', $sw);
+        $this->assertStringContainsString('isPublicPage', $sw);
+        $this->assertStringNotContainsString("'/dashboard'", $sw);
+        $this->assertStringNotContainsString("'/wallet", $sw);
+        $this->assertStringNotContainsString("'/transactions", $sw);
+
+        // Vite hashed assets are runtime-cached.
+        $this->assertStringContainsString("'/build/'", $sw);
+
+        // Logout clears the caches.
+        $this->assertStringContainsString('clear-caches', $sw);
+    }
+
+    public function test_logout_form_purges_cached_pages(): void
+    {
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+        $user = \App\Models\User::where('email', 'demo@swiftsub.ng')->firstOrFail();
+
+        $this->actingAs($user)->get('/dashboard')
+            ->assertOk()
+            ->assertSee('data-clear-caches', escape: false);
     }
 
     public function test_offline_fallback_page_renders_for_guests(): void

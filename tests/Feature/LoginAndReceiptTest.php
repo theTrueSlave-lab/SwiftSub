@@ -125,7 +125,7 @@ class LoginAndReceiptTest extends TestCase
 
         $html = view('transactions.receipt', ['tx' => $tx, 'user' => $user])->render();
         $this->assertStringContainsString('Tier discount', $html);
-        $this->assertStringContainsString('−&#8358;5.00', $html);
+        $this->assertStringContainsString('₦5.00', $html); // <x-ui.money> renders UTF-8 Naira
     }
 
     /* ── Fund wallet page: transfer only ─────────────────────── */

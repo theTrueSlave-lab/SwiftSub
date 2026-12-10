@@ -46,9 +46,9 @@
                      class="h-9 w-9 rounded-xl object-cover ring-1 ring-brand-800/10">
                 <div class="leading-tight">
                     <p class="text-lg font-extrabold tracking-tight text-brand-800 dark:text-white">SwiftSub</p>
-                    <p class="text-[10px] font-semibold uppercase tracking-widest text-accent-500">VTU · Bills · Pins</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-widest text-accent-500">VTU · Bills · Pins</p>
                 </div>
-                <button class="ml-auto rounded-lg p-2 text-slate-400 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
+                <button class="ml-auto flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-[var(--color-body)] hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
                         @click="$store.ui.drawer = false" aria-label="Close menu">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
@@ -57,7 +57,7 @@
             <nav class="ss-scroll flex-1 space-y-6 overflow-y-auto px-3 py-5">
                 <!-- MAIN -->
                 <div>
-                    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Main</p>
+                    <p class="px-3 pb-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--color-body)]">Main</p>
                     <div class="space-y-1">
                         <x-nav-item href="{{ route('dashboard') }}" pattern="dashboard" icon="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
                             Dashboard
@@ -73,7 +73,7 @@
 
                 <!-- PAY & RECHARGE -->
                 <div>
-                    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Pay &amp; Recharge</p>
+                    <p class="px-3 pb-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--color-body)]">Pay &amp; Recharge</p>
                     <div class="space-y-1">
                         <x-nav-item href="{{ route('services.data.index') }}" pattern="services.data.*" icon="M5 12a7 7 0 017-7m-7 7a7 7 0 017 7m-7-7h14m-7-7a7 7 0 017 7m-7-7a7 7 0 017 7">Buy Data</x-nav-item>
                         <x-nav-item href="{{ route('services.airtime.index') }}" pattern="services.airtime.*" icon="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z">Buy Airtime</x-nav-item>
@@ -85,7 +85,7 @@
 
                 <!-- TRANSACTIONS -->
                 <div>
-                    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Transactions</p>
+                    <p class="px-3 pb-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--color-body)]">Transactions</p>
                     <div class="space-y-1">
                         <x-nav-item href="{{ route('transactions.index') }}" pattern="transactions.*" icon="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4">
                             Transaction History
@@ -98,7 +98,7 @@
 
                 <!-- ACCOUNT -->
                 <div>
-                    <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Account</p>
+                    <p class="px-3 pb-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--color-body)]">Account</p>
                     <div class="space-y-1">
                         <x-nav-item href="{{ route('verify-tier') }}" pattern="verify-tier" icon="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">Verify Tier</x-nav-item>
                         <x-nav-item href="{{ route('profile') }}" pattern="profile" icon="M16 7a4 4 0 11-8 0 4 4 0 018 0zM5 20a7 7 0 0114 0">Profile &amp; Settings</x-nav-item>
@@ -126,7 +126,7 @@
             <div class="flex h-16 items-center gap-3 px-4 sm:px-6">
 
                 <!-- Hamburger -->
-                <button class="rounded-xl p-2.5 text-slate-500 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
+                <button class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl p-2.5 text-slate-500 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
                         x-data @click="$store.ui.drawer = true" aria-label="Open menu">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
@@ -138,8 +138,8 @@
                         {{ $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good evening') }}, <span class="text-accent-500">{{ auth()->user()->name }}</span>
                     </p>
                     <div class="flex items-center gap-1.5">
-                        <span class="rounded bg-brand-800 px-1.5 py-px text-[9px] font-extrabold tracking-wider text-white">{{ auth()->user()->tierLabel() }}</span>
-                        <a href="{{ route('verify-tier') }}" class="text-[10px] font-semibold text-accent-500 hover:underline">Verify your account →</a>
+                        <span class="rounded bg-brand-800 px-1.5 py-px text-[11px] font-extrabold tracking-wider text-white">{{ auth()->user()->tierLabel() }}</span>
+                        <a href="{{ route('verify-tier') }}" class="text-[11px] font-semibold text-accent-500 hover:underline">Verify your account →</a>
                     </div>
                 </div>
 
@@ -147,7 +147,7 @@
 
                     <!-- Theme toggle -->
                     <button x-data @click="$store.theme.toggle()"
-                            class="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 dark:text-amber-300 dark:hover:bg-slate-800"
+                            class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 dark:text-amber-300 dark:hover:bg-slate-800"
                             :title="$store.theme.dark ? 'Switch to light mode' : 'Switch to dark mode'"
                             aria-label="Toggle dark mode">
                         <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -157,19 +157,20 @@
                     <!-- Notification drawer (live in-app notifications) -->
                     @php($bellUser = auth()->user())
                     @php($bellUnread = $bellUser ? app(\App\Services\NotificationService::class)->unreadFor($bellUser, 8) : collect())
-                    <div class="relative" x-data="{ open: false }">
+                    <div class="relative" x-data="{ open: false }" @keydown.escape.window="open = false">
                         <button @click="open = !open"
-                                class="relative flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                                class="relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                                aria-haspopup="true" :aria-expanded="open.toString()"
                                 aria-label="Notifications">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.66V5a2 2 0 10-4 0v.34A6 6 0 006 11v3.2c0 .53-.2 1.04-.57 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                             @if ($bellUnread->count() > 0)
-                                <span class="absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-extrabold text-white">{{ $bellUnread->count() }}</span>
+                                <span class="absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] font-extrabold text-white">{{ $bellUnread->count() }}</span>
                             @else
                                 <span class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-accent-400"></span>
                             @endif
                         </button>
 
-                        <div x-show="open" @click.outside="open = false" x-transition
+                        <div x-show="open" @click.outside="open = false" x-transition role="menu"
                              class="absolute right-0 mt-2 w-80 origin-top-right rounded-2xl border border-slate-200 bg-white p-5 shadow-card dark:border-slate-700 dark:bg-slate-900" x-cloak>
                             <div class="flex items-center justify-between">
                                 <p class="text-sm font-bold text-slate-800 dark:text-white">Notifications</p>
@@ -181,8 +182,8 @@
                                         <span class="h-2 w-2 shrink-0 rounded-full {{ $bn->type === 'urgent' ? 'bg-rose-500' : ($bn->type === 'warning' ? 'bg-amber-400' : 'bg-accent-400') }}"></span>
                                         <p class="truncate text-xs font-extrabold text-slate-800 dark:text-white">{{ $bn->title }}</p>
                                     </div>
-                                    <p class="mt-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">{{ \Illuminate\Support\Str::limit($bn->body, 90) }}</p>
-                                    <p class="mt-1 text-[10px] text-slate-400">{{ $bn->created_at->diffForHumans() }}</p>
+                                    <p class="mt-1 text-[11px] leading-snug text-slate-500 dark:text-[var(--color-body)]">{{ \Illuminate\Support\Str::limit($bn->body, 90) }}</p>
+                                    <p class="mt-1 text-[11px] text-[var(--color-body)]">{{ $bn->created_at->diffForHumans() }}</p>
                                 </div>
                             @empty
                                 <div class="mt-4 flex flex-col items-center gap-2 py-6 text-center">
@@ -190,7 +191,7 @@
                                         <svg class="h-6 w-6 text-accent-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                     </span>
                                     <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">All caught up!</p>
-                                    <p class="text-xs text-slate-400">New alerts will appear here.</p>
+                                    <p class="text-xs text-[var(--color-body)]">New alerts will appear here.</p>
                                 </div>
                             @endforelse
                             @if ($bellUnread->count() > 0)
@@ -203,25 +204,26 @@
                     </div>
 
                     <!-- Avatar menu -->
-                    <div class="relative" x-data="{ open: false }">
-                        <button @click="open = !open" class="flex items-center gap-2 rounded-xl p-1 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    <div class="relative" x-data="{ open: false }" @keydown.escape.window="open = false">
+                        <button @click="open = !open" class="flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-xl p-1 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                aria-haspopup="true" :aria-expanded="open.toString()"
                                 aria-label="Account menu">
                             <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-900 text-sm font-bold text-white">
                                 {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                             </span>
-                            <svg class="hidden h-4 w-4 text-slate-400 sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
+                            <svg class="hidden h-4 w-4 text-[var(--color-body)] sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
                         </button>
 
-                        <div x-show="open" @click.outside="open = false" x-transition
+                        <div x-show="open" @click.outside="open = false" x-transition role="menu"
                              class="absolute right-0 mt-2 w-56 origin-top-right rounded-2xl border border-slate-200 bg-white p-2 shadow-card dark:border-slate-700 dark:bg-slate-900" x-cloak>
                             <div class="px-3 py-2">
                                 <p class="truncate text-sm font-bold text-slate-800 dark:text-white">{{ auth()->user()->name }}</p>
-                                <p class="truncate text-xs text-slate-400">{{ auth()->user()->email }}</p>
+                                <p class="truncate text-xs text-[var(--color-body)]">{{ auth()->user()->email }}</p>
                             </div>
                             <div class="my-1 h-px bg-slate-100 dark:bg-slate-800"></div>
-                            <a href="{{ route('profile') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">👤 Profile &amp; Settings</a>
-                            <a href="{{ route('wallet.fund') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">💰 Fund Wallet</a>
-                            <form method="POST" action="{{ route('logout') }}">
+                            <a href="{{ route('profile') }}" role="menuitem" class="flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">👤 Profile &amp; Settings</a>
+                            <a href="{{ route('wallet.fund') }}" role="menuitem" class="flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">💰 Fund Wallet</a>
+                            <form method="POST" action="{{ route('logout') }}" data-clear-caches>
                                 @csrf
                                 <button class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10">↩︎ Log out</button>
                             </form>
@@ -260,7 +262,7 @@
             @yield('content')
         </main>
 
-        <footer class="px-6 py-6 text-center text-[11px] text-slate-400">
+        <footer class="px-6 py-6 text-center text-[11px] text-[var(--color-body)]">
             SwiftSub · Powered by <span class="font-semibold text-slate-500">PaymentPoint</span> · Lagos, Nigeria<br>
             <a href="{{ route('terms') }}" class="hover:underline">Terms of Service</a> ·
             <a href="{{ route('privacy') }}" class="hover:underline">Privacy Policy</a>
@@ -293,7 +295,7 @@
                     <span class="ss-num flex h-9 w-9 items-center justify-center rounded-xl bg-[#25D366]/15 text-xs font-extrabold text-[#128c7b] dark:text-[#25D366]">WA</span>
                     <div class="min-w-0 flex-1">
                         <p class="ss-num truncate text-sm font-bold text-slate-800 dark:text-white">{{ $number }}</p>
-                        <p class="text-[11px] text-slate-400">{{ $i === 0 ? $waAgent.' · ' : '' }}Support line {{ $i + 1 }}</p>
+                        <p class="text-[11px] text-[var(--color-body)]">{{ $i === 0 ? $waAgent.' · ' : '' }}Support line {{ $i + 1 }}</p>
                     </div>
                     <svg class="h-4 w-4 shrink-0 text-[#25D366]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>

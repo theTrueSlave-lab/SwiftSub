@@ -35,6 +35,7 @@ class DashboardController extends Controller
 
         return view('dashboard', [
             'wallet'       => $wallet,
+            'recentTransactions' => $user->transactions()->latest()->limit(5)->get(),
             'virtualAccount' => $user->primaryVirtualAccount()->first(),
             'dataTodayGb'  => round($bytesToday, 2),
             'dataFrom'     => (float) Service::active()

@@ -62,7 +62,7 @@
 
                     <div class="mt-4 flex items-center justify-between">
                         <a href="{{ route('dashboard') }}" class="text-xs font-bold text-slate-400 hover:text-brand-700 dark:hover:text-white">← Back to dashboard</a>
-                        <form method="POST" action="{{ route('logout') }}">
+                        <form method="POST" action="{{ route('logout') }}" data-clear-caches>
                             @csrf
                             <button class="text-xs font-bold text-rose-400 hover:text-rose-500">Log out</button>
                         </form>

@@ -4,75 +4,95 @@
 
 @section('content')
 <div class="mx-auto max-w-2xl space-y-5">
-    <a href="{{ route('transactions.index') }}" class="text-xs font-bold text-slate-400 hover:text-brand-700 dark:hover:text-white">← All transactions</a>
+    <a href="{{ route('transactions.index') }}" class="text-xs font-bold text-[var(--color-body)] hover:text-brand-700 dark:hover:text-white">← All transactions</a>
 
     @if (session('purchase.success'))
         <div class="rounded-2xl bg-accent-50 px-4 py-3 text-xs font-bold text-accent-600 dark:bg-accent-500/10">{{ session('purchase.success') }}</div>
     @endif
 
-    <div class="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <div class="flex items-center justify-between bg-gradient-to-r from-brand-800 to-brand-950 px-5 py-4">
-            <div>
-                <p class="text-[10px] font-bold uppercase tracking-wider text-brand-200">SwiftSub receipt</p>
-                <p class="ss-num text-sm font-extrabold text-white">{{ $transaction->reference }}</p>
+    <x-ui.card padding="p-0" class="overflow-hidden">
+        {{-- Header: reference + 5-state pill --}}
+        <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-brand-800 to-brand-950 px-5 py-4">
+            <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-brand-200">SwiftSub receipt</p>
+                <p class="ss-num truncate text-sm font-extrabold text-white">{{ $transaction->reference }}</p>
             </div>
-            <span class="rounded-full px-3 py-1 text-[10px] font-extrabold uppercase
-                {{ $transaction->status === 'successful' ? 'bg-accent-500 text-white' : ($transaction->status === 'refunded' ? 'bg-sky-500 text-white' : ($transaction->status === 'pending' ? 'bg-amber-400 text-slate-900' : 'bg-rose-500 text-white')) }}">
-                {{ $transaction->status }}
-            </span>
+            <x-ui.status-pill :status="$transaction->status" />
         </div>
 
+        {{-- Details (user-relevant fields only — no routing/vendor internals) --}}
         <dl class="divide-y divide-slate-100 dark:divide-slate-800">
-            <div class="flex justify-between px-5 py-3 text-sm">
-                <dt class="text-slate-400">Service</dt>
+            <div class="flex justify-between gap-3 px-5 py-3 text-sm">
+                <dt class="text-[var(--color-body)]">Service</dt>
                 <dd class="font-bold capitalize text-slate-700 dark:text-slate-200">{{ $transaction->service_type }}</dd>
             </div>
-            @if ($transaction->recipient_details)
-                @foreach ($transaction->recipient_details as $label => $value)
-                    @if (is_scalar($value))
-                        <div class="flex justify-between px-5 py-3 text-sm">
-                            <dt class="text-slate-400">{{ ucfirst(str_replace('_', ' ', $label)) }}</dt>
-                            <dd class="ss-num font-bold text-slate-700 dark:text-slate-200">{{ $value }}</dd>
-                        </div>
-                    @endif
-                @endforeach
-            @endif
-            <div class="flex justify-between px-5 py-3 text-sm">
-                <dt class="text-slate-400">Amount</dt>
-                <dd class="ss-num font-bold text-slate-700 dark:text-slate-200">₦{{ number_format((float) $transaction->amount, 2) }}</dd>
+
+            @php
+                $displayKeys = ['network', 'provider', 'disco', 'bundle', 'plan', 'exam', 'quantity', 'phone', 'meter_number', 'iuc', 'customer_name', 'meter_type'];
+                $details = collect($transaction->recipient_details ?? [])
+                    ->only($displayKeys)
+                    ->filter(fn ($v) => is_scalar($v) && $v !== '');
+            @endphp
+            @foreach ($details as $label => $value)
+                <div class="flex justify-between gap-3 px-5 py-3 text-sm">
+                    <dt class="text-[var(--color-body)]">{{ ucfirst(str_replace('_', ' ', $label)) }}</dt>
+                    <dd class="ss-num text-right font-bold text-slate-700 dark:text-slate-200">{{ $value }}</dd>
+                </div>
+            @endforeach
+
+            <div class="flex justify-between gap-3 px-5 py-3 text-sm">
+                <dt class="text-[var(--color-body)]">Amount</dt>
+                <dd class="font-bold text-slate-700 dark:text-slate-200"><x-ui.money :amount="$transaction->amount" /></dd>
             </div>
-            <div class="flex justify-between px-5 py-3 text-sm">
-                <dt class="text-slate-400">Total debited</dt>
-                <dd class="ss-num font-extrabold text-accent-500">₦{{ number_format((float) $transaction->total_debited, 2) }}</dd>
+            <div class="flex justify-between gap-3 px-5 py-3 text-sm">
+                <dt class="text-[var(--color-body)]">Total debited</dt>
+                <dd class="font-extrabold text-[var(--color-primary)]"><x-ui.money :amount="$transaction->total_debited" /></dd>
             </div>
-            <div class="flex justify-between px-5 py-3 text-sm">
-                <dt class="text-slate-400">Date</dt>
+            <div class="flex justify-between gap-3 px-5 py-3 text-sm">
+                <dt class="text-[var(--color-body)]">Date</dt>
                 <dd class="ss-num font-bold text-slate-700 dark:text-slate-200">{{ $transaction->created_at->format('d M Y, H:i:s') }}</dd>
             </div>
         </dl>
 
+        {{-- Indeterminate outcome explainer --}}
+        @if ($transaction->status === 'processing')
+            <div class="border-t border-amber-200 bg-amber-50 px-5 py-4 dark:border-amber-500/30 dark:bg-amber-500/10" role="status">
+                <div class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white" aria-hidden="true">
+                        <svg class="h-4 w-4 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                    </span>
+                    <div>
+                        <p class="text-sm font-extrabold text-amber-700 dark:text-amber-300">Confirming with network/provider</p>
+                        <p class="mt-1 text-xs leading-relaxed text-amber-700/90 dark:text-amber-300/90">
+                            Your funds are safely held, not lost. Do not re-purchase while confirmation is in progress; if delivery fails, your wallet is refunded automatically.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        {{-- Exam PINs / tokens (successful only) --}}
         @php
             $rawPayload = $transaction->vendor_response_payload ?? [];
             if (is_string($rawPayload)) { $d=json_decode($rawPayload,true); if(is_array($d)) $rawPayload=$d; else $rawPayload=[]; }
-            
+
             $pins = data_get($rawPayload, 'pins', []);
             if (is_string($pins)) { $dp=json_decode($pins,true); if(is_array($dp)) $pins=$dp; else $pins=[]; }
             if (is_numeric($pins)) $pins = [['pin'=>(string)$pins]];
             if (!is_array($pins)) $pins = [];
-            
+
             $cleanPins = [];
             $addClean = function($val, $serial=null) use (&$cleanPins) {
                 if (!is_string($val) && !is_numeric($val)) return;
                 $v = trim((string)$val);
                 if ($v==='' || $v==='----------') return;
                 if (str_starts_with($v,'{') || str_starts_with($v,'[') || str_starts_with($v,'<')) return;
-                // STRICT: numeric only 10-16 digits
                 if (!ctype_digit($v)) return;
                 if (strlen($v) < 10 || strlen($v) > 16) return;
                 foreach ($cleanPins as $ex) { if (($ex['pin']??'')===$v) return; }
                 $cleanPins[] = ['pin'=>$v, 'serial'=>$serial];
             };
-            
+
             foreach ($pins as $p) {
                 if (is_array($p)) {
                     $v = $p['pin'] ?? $p['code'] ?? $p['token'] ?? '';
@@ -82,7 +102,7 @@
                 }
             }
             $pins = $cleanPins;
-            
+
             if (empty($pins)) {
                 $tmp = [];
                 $addTmp = function($val) use (&$tmp) {
@@ -123,52 +143,76 @@
             foreach ($pins as $p) { $v=$p['pin']??''; if($v && !in_array($v,$seen)){ $seen[]=$v; $finalPins[]=$p; } }
             $pins = $finalPins;
         @endphp
+
         @if (!empty($pins) && $transaction->status === 'successful')
             <div class="border-t border-slate-100 bg-accent-50/50 px-5 py-4 dark:border-slate-800 dark:bg-accent-500/5">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">Your result-checker pin{{ count($pins) > 1 ? 's ('.count($pins).')' : '' }}</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">Your result-checker pin{{ count($pins) > 1 ? 's ('.count($pins).')' : '' }}</p>
                 <div class="mt-2 grid gap-2">
                     @foreach ($pins as $idx => $pin)
                         @php $pinValue = $pin['pin'] ?? ''; @endphp
-                        <div class="ss-num rounded-xl bg-white px-3 py-3 text-sm shadow-sm dark:bg-slate-900 border border-accent-200">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold text-slate-400">PIN {{ $idx+1 }}</span>
-                                <button x-data="{copied:false}" @click="navigator.clipboard.writeText('{{ $pinValue }}'); copied=true; setTimeout(()=>copied=false,2000)" class="rounded bg-brand-800 px-2.5 py-1 text-[10px] text-white" x-text="copied ? 'Copied ✓' : 'Copy'"></button>
+                        <div class="ss-num rounded-xl border border-accent-200 bg-white px-3 py-3 text-sm shadow-sm dark:bg-slate-900">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold text-[var(--color-body)]">PIN {{ $idx+1 }}</span>
+                                <button type="button" x-data="{copied:false}"
+                                        @click="SwiftSub.copy('{{ $pinValue }}').then(ok => { if (ok) { copied = true; setTimeout(() => copied = false, 2000); } })"
+                                        class="tap-target rounded bg-brand-800 px-2.5 py-1 text-[11px] font-bold text-white"
+                                        x-text="copied ? 'Copied!' : 'Copy'">
+                                </button>
                             </div>
-                            <div class="mt-1 font-extrabold tracking-wider text-lg text-brand-800 dark:text-brand-300">{{ $pinValue }}</div>
+                            <div class="mt-1 text-lg font-extrabold tracking-wider text-brand-800 dark:text-brand-300">{{ $pinValue }}</div>
                         </div>
                     @endforeach
                 </div>
             </div>
         @elseif($transaction->service_type === 'education' && $transaction->status === 'successful')
             <div class="border-t border-amber-100 bg-amber-50 px-5 py-4 dark:border-amber-900/30 dark:bg-amber-500/10">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-600">⚠️ Pin processing</p>
-                <p class="mt-1 text-xs text-amber-700 dark:text-amber-300">Your pins are being generated. If not shown in 2 minutes, check email <span class="font-bold">{{ $transaction->user->email ?? '' }}</span>. Ref: {{ $transaction->reference }} | Provider: {{ $transaction->provider_slug ?? 'auto' }}</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">⚠️ Pin processing</p>
+                <p class="mt-1 text-xs text-amber-700 dark:text-amber-300">Your pins are being generated. If they are not shown in 2 minutes, check {{ $transaction->user->email ?? 'your email' }}. Ref: {{ $transaction->reference }}</p>
             </div>
         @endif
 
-        @if(in_array($transaction->status, ['refunded', 'failed']))
-            @php
-                $payload = $transaction->vendor_response_payload ?? [];
-                $failureReason = $payload['error'] ?? $payload['message'] ?? $payload['reason'] ?? 'Vendor could not fulfil this purchase. Your wallet has been auto-refunded.';
-                if (is_array($failureReason)) $failureReason = json_encode($failureReason);
-            @endphp
+        {{-- Failure / refund summary (friendly copy, no raw vendor dumps) --}}
+        @if (in_array($transaction->status, ['refunded', 'failed'], true))
             <div class="border-t border-rose-100 bg-rose-50 px-5 py-4 dark:border-rose-900/30 dark:bg-rose-500/10">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-rose-600">❌ Failure Reason</p>
-                <p class="mt-1 text-sm font-bold text-rose-700 dark:text-rose-300">{{ $failureReason }}</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600">{{ $transaction->status === 'refunded' ? 'Refunded' : 'Failed' }}</p>
+                <p class="mt-1 text-sm font-bold text-rose-700 dark:text-rose-300">
+                    @if ($transaction->status === 'refunded')
+                        This purchase could not be completed. <x-ui.money :amount="$transaction->total_debited" /> has been returned to your wallet.
+                    @else
+                        This purchase could not be completed. Any debit has been reversed to your wallet.
+                    @endif
+                </p>
             </div>
         @endif
 
-        @if($transaction->status === 'successful')
+        @if ($transaction->status === 'successful')
             <div class="border-t border-green-100 bg-green-50 px-5 py-3 dark:border-green-900/30 dark:bg-green-500/10">
                 <p class="text-[11px] font-bold text-green-700">✅ Successful — receipt sent to {{ $transaction->user->email ?? 'your email' }}</p>
             </div>
         @endif
 
-        <div class="flex gap-3 border-t border-slate-100 px-5 py-4 dark:border-slate-800">
-            <a href="{{ route('transactions.receipt', $transaction) }}" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-sm font-bold text-white hover:opacity-90 {{ $transaction->status === 'successful' ? 'bg-brand-800' : 'bg-slate-700' }}">
-                ⬇︎ Download receipt (PDF) — {{ ucfirst($transaction->status) }}
-            </a>
+        {{-- Actions --}}
+        <div class="flex flex-wrap gap-3 border-t border-[var(--color-border)] px-5 py-4">
+            <button type="button" x-data="{copied:false}"
+                    @click="SwiftSub.copy('{{ $transaction->reference }}').then(ok => { if (ok) { copied = true; setTimeout(() => copied = false, 2000); } })"
+                    class="tap-target rounded-xl border border-[var(--color-border)] px-4 py-3 text-sm font-bold text-[var(--color-ink)] hover:bg-slate-50 dark:hover:bg-slate-800"
+                    aria-label="Copy transaction reference"
+                    x-text="copied ? 'Copied!' : 'Copy reference'">
+            </button>
+
+            @if ($transaction->status === 'successful')
+                <a href="{{ route('transactions.receipt', $transaction) }}"
+                   class="tap-target flex items-center justify-center gap-1.5 rounded-xl bg-brand-800 px-4 py-3 text-sm font-bold text-white hover:opacity-90">
+                    ⬇︎ Download receipt (PDF)
+                </a>
+            @endif
+
+            <button type="button" x-data="{ shareMsg: '' }"
+                    @click="SwiftSub.share({ title: 'SwiftSub receipt', text: 'SwiftSub {{ $transaction->status }} · {{ $transaction->reference }} · ₦{{ number_format((float) $transaction->total_debited, 2) }}', url: '{{ route('transactions.show', $transaction) }}' }).then(r => { shareMsg = r === 'copied' ? 'Copied!' : (r === 'shared' ? 'Shared!' : ''); if (shareMsg) setTimeout(() => shareMsg = '', 2000); })"
+                    class="tap-target rounded-xl border border-[var(--color-border)] px-4 py-3 text-sm font-bold text-[var(--color-ink)] hover:bg-slate-50 dark:hover:bg-slate-800">
+                Share receipt <span x-show="shareMsg" x-text="shareMsg" class="ml-1 text-[var(--color-primary)]"></span>
+            </button>
         </div>
-    </div>
+    </x-ui.card>
 </div>
 @endsection

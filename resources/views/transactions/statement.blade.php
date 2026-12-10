@@ -25,17 +25,19 @@
 
     <table>
         <thead>
-            <tr><th>Ref</th><th>Date</th><th>Service</th><th>Provider</th><th>Amount</th><th>Status</th></tr>
+            <tr><th>Ref</th><th>Date</th><th>Service</th><th>Amount</th><th>Status</th></tr>
         </thead>
         <tbody>
+            @php
+                $statusLabels = ['pending' => 'Pending', 'processing' => 'Processing', 'successful' => 'Successful', 'failed' => 'Failed', 'refunded' => 'Refunded'];
+            @endphp
             @foreach($transactions as $tx)
                 <tr>
                     <td>{{ $tx->reference }}</td>
                     <td>{{ $tx->created_at->format('Y-m-d H:i') }}</td>
                     <td>{{ $tx->service_type }}</td>
-                    <td>{{ $tx->provider_slug ?? '—' }}</td>
-                    <td>₦{{ number_format($tx->service_type==='deposit' ? $tx->amount : $tx->total_debited,2) }}</td>
-                    <td>{{ $tx->status }}</td>
+                    <td><x-ui.money :amount="$tx->service_type==='deposit' ? $tx->amount : $tx->total_debited" /></td>
+                    <td>{{ $statusLabels[$tx->status] ?? ucfirst((string) $tx->status) }}</td>
                 </tr>
             @endforeach
         </tbody>

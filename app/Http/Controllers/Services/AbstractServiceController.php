@@ -83,7 +83,10 @@ abstract class AbstractServiceController extends Controller
      */
     public function purchase(Request $request)
     {
-        $request->validate($this->rules($request));
+        $request->validate(array_merge($this->rules($request), [
+            // Injected by the PIN dialog (resources/js/app.js) per checkout.
+            'idempotency_key' => ['nullable', 'uuid'],
+        ]));
 
         $service = $this->resolveService($request);
         $amount  = $this->amount($request, $service);
@@ -104,17 +107,37 @@ abstract class AbstractServiceController extends Controller
 
         try {
             // ── PHASE 1: atomic pre-debit ────────────────────────────
-            $transaction = $this->wallets->debitForPurchase(
-                user:              $request->user(),
-                serviceType:       $service->category,
-                amount:            $amount,
-                discount:          $this->discount($request, $service),
-                recipientDetails:  array_merge(
-                    $this->recipientDetails($request, $service),
-                    ['service_name' => $service->name],
-                ),
-                ipAddress:         $request->ip(),
-            );
+            try {
+                $transaction = $this->wallets->debitForPurchase(
+                    user:              $request->user(),
+                    serviceType:       $service->category,
+                    amount:            $amount,
+                    discount:          $this->discount($request, $service),
+                    recipientDetails:  array_merge(
+                        $this->recipientDetails($request, $service),
+                        ['service_name' => $service->name],
+                    ),
+                    ipAddress:         $request->ip(),
+                    idempotencyKey:    $request->input('idempotency_key'),
+                );
+            } catch (\Illuminate\Database\UniqueConstraintViolationException $e) {
+                // A duplicate submit with the same key: the whole debit was
+                // rolled back by the unique index. Answer with the original.
+                $existing = $request->input('idempotency_key')
+                    ? \App\Models\Transaction::where('user_id', $request->user()->id)
+                        ->where('idempotency_key', $request->input('idempotency_key'))
+                        ->latest('id')
+                        ->first()
+                    : null;
+
+                if ($existing !== null) {
+                    return $this->respond($request, $existing,
+                        $existing->status === \App\Models\Transaction::STATUS_SUCCESSFUL,
+                        'This purchase was already submitted ('.$existing->status.'). Ref: '.$existing->reference);
+                }
+
+                throw $e;
+            }
 
             // ── PHASE 2: vendor fulfilment (no locks held) ───────────
             try {

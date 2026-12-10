@@ -67,6 +67,57 @@ window.SwiftSub = (() => {
       input.value = pin;
       form.submit();
     },
+
+    /** Shortfall/remaining for a wallet balance vs an amount (Naira). */
+    affordability(balance, amount) {
+      const b = Number(balance) || 0;
+      const a = Number(amount) || 0;
+      return {
+        affordable: a > 0 && b >= a,
+        shortfall: Math.max(0, a - b),
+        remaining: Math.max(0, b - a),
+      };
+    },
+
+    /** Quick-fill a saved beneficiary into a wizard's state. */
+    fillBeneficiary(state, field, value, providerField, provider) {
+      if (!state || !field || value === undefined || value === null) return;
+      state[field] = String(value);
+      if (providerField && provider) state[providerField] = provider;
+    },
+
+    /** Data-plan filtering shared by the Data page. */
+    filterDataPlans(plans, network, validity, search) {
+      const q = String(search || '').trim().toLowerCase();
+      return (plans || [])
+        .filter((p) => p.network === network && p.validity_group === validity)
+        .filter((p) => !q || String(p.afrisub_name || '').toLowerCase().includes(q))
+        .sort((a, b) => {
+          const mbA = a.unit === 'GB' ? a.size * 1000 : a.size;
+          const mbB = b.unit === 'GB' ? b.size * 1000 : b.size;
+          if (mbA !== mbB) return mbA - mbB;
+          return a.price - b.price;
+        });
+    },
+
+    /** Per-group counts (e.g. plans per validity tab). */
+    countBy(items, key) {
+      return (items || []).reduce((acc, item) => {
+        const k = typeof key === 'function' ? key(item) : item[key];
+        acc[k] = (acc[k] || 0) + 1;
+        return acc;
+      }, {});
+    },
+
+    /** RFC4122 v4 UUID (crypto when available). */
+    uuid() {
+      try { if (window.crypto?.randomUUID) return window.crypto.randomUUID(); } catch { /* fall through */ }
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+        const r = (Math.random() * 16) | 0;
+        const v = c === 'x' ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+      });
+    },
   };
 })();
 
@@ -125,8 +176,10 @@ const __registerSwiftSub = () => {
         const visible = this.isVisible();
         // Only poll while the modal is open — closing it stops the requests.
         if (visible) this.refreshLockState();
+        // Focus the first box the moment the dialog opens (keyboard/touch).
+        if (visible && !this._wasVisible) this.focusBox(0);
         this._wasVisible = visible;
-      }, 5000);
+      }, 1000);
     },
 
     /** The modal root is hidden via x-show → display:none while closed. */
@@ -260,16 +313,42 @@ const __registerSwiftSub = () => {
     /**
      * Standard Blade form POST (full page navigation) — matches the hidden
      * purchase forms (e.g. data.blade.php): fill transaction_pin, submit().
+     *
+     * Once submitted the button stays LOCKED until the browser navigates.
+     * It is never auto-re-enabled by a timer (that allowed double charges
+     * on slow networks); a network error requires a reload.
      */
     submitViaForm(formId) {
       if (!this.complete || this.submitting || this.lockState.locked) return;
 
-      this.submitting = true;
-      window.SwiftSub.submitWithPin(document.getElementById(formId), this.digits.join(''));
+      const form = document.getElementById(formId);
+      if (!form) { this.submitting = false; return; }
 
-      // Safety net: re-enable if no navigation happened within 8s
-      // (e.g. network drop) so the user is never stuck on a dead modal.
-      setTimeout(() => { this.submitting = false; this.reset(); }, 8000);
+      // Per-checkout idempotency key: a duplicate POST (double tap, retry)
+      // can never debit twice.
+      if (!form.querySelector('input[name="idempotency_key"]')) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'idempotency_key';
+        input.value = window.SwiftSub.uuid();
+        form.appendChild(input);
+      }
+
+      this.submitting = true;
+      window.SwiftSub.submitWithPin(form, this.digits.join(''));
+    },
+
+    /** Keep Tab focus inside the PIN dialog. */
+    trapTab(event) {
+      const items = Array.from(
+        this.$refs.panel?.querySelectorAll('button:not([disabled]), input, a[href]') || []
+      ).filter((el) => el.offsetParent !== null);
+
+      if (!items.length) { event.preventDefault(); return; }
+
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     },
   }));
 

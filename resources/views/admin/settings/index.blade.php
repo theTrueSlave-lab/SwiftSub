@@ -97,6 +97,25 @@
             <p class="mt-2 text-[11px] text-amber-500">⚠️ One email per line. You can't remove your own email — attempts are ignored (lockout protection). An empty list lets any admin-flagged user in.</p>
         </div>
 
+        <!-- Manual funding account (shown on Fund Wallet only when fully set) -->
+        <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-lg dark:bg-amber-500/15">🏦</span>
+                <div>
+                    <p class="text-sm font-extrabold text-slate-800 dark:text-white">Manual funding account</p>
+                    <p class="text-[11px] text-slate-400">Shown on Fund Wallet for manual transfers. Leave all three empty to hide the section.</p>
+                </div>
+            </div>
+            <div class="mt-3 grid gap-3 sm:grid-cols-3">
+                <input name="manual_funding_bank" value="{{ $manualFunding['bank'] ?? '' }}" placeholder="Bank name"
+                       class="w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
+                <input name="manual_funding_account_number" value="{{ $manualFunding['account_number'] ?? '' }}" placeholder="Account number" inputmode="numeric"
+                       class="ss-num w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
+                <input name="manual_funding_account_name" value="{{ $manualFunding['account_name'] ?? '' }}" placeholder="Account name"
+                       class="w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
+            </div>
+        </div>
+
         <button class="w-full rounded-xl bg-accent-500 py-3.5 text-sm font-bold text-white hover:bg-accent-600">Save settings</button>
     </form>
 </div>

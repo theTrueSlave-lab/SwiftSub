@@ -22,6 +22,11 @@ class SettingController extends Controller
             'whatsappFloatingMessage' => $this->settings->whatsappFloatingMessage(),
             'whatsappChannel' => $this->settings->whatsappChannel(),
             'adminEmails'     => (array) $this->settings->get('admin_emails', []),
+            'manualFunding'   => [
+                'bank'           => (string) $this->settings->get('manual_funding_bank', ''),
+                'account_number' => (string) $this->settings->get('manual_funding_account_number', ''),
+                'account_name'   => (string) $this->settings->get('manual_funding_account_name', ''),
+            ],
         ]);
     }
 
@@ -35,6 +40,9 @@ class SettingController extends Controller
             'whatsapp_floating_message' => ['nullable', 'string', 'max:300'],
             'whatsapp_channel' => ['nullable', 'url', 'max:300'],
             'admin_emails'     => ['nullable', 'string', 'max:4000'],
+            'manual_funding_bank' => ['nullable', 'string', 'max:120'],
+            'manual_funding_account_number' => ['nullable', 'string', 'max:20'],
+            'manual_funding_account_name' => ['nullable', 'string', 'max:120'],
         ]);
 
         // One number per line (also tolerates comma-separated).
@@ -70,6 +78,11 @@ class SettingController extends Controller
 
         $this->settings->set('admin_emails', $adminEmails);
 
-        return back()->with('admin.success', 'Settings saved — WhatsApp numbers & authorized personnel updated.');
+        // Manual transfer account (hidden on the fund page when unset).
+        $this->settings->set('manual_funding_bank', trim((string) ($validated['manual_funding_bank'] ?? '')));
+        $this->settings->set('manual_funding_account_number', trim((string) ($validated['manual_funding_account_number'] ?? '')));
+        $this->settings->set('manual_funding_account_name', trim((string) ($validated['manual_funding_account_name'] ?? '')));
+
+        return back()->with('admin.success', 'Settings saved — WhatsApp numbers, authorized personnel & manual funding account updated.');
     }
 }

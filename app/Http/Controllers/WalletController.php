@@ -45,11 +45,20 @@ class WalletController extends Controller
             }
         }
 
+        $settings = app(\App\Services\SettingsService::class);
+
         return view('wallet.fund', [
             'options'         => $options,
             'pendingDeposits' => $request->user()->pendingDeposits()
                 ->where('gateway_slug', 'paymentpoint')
                 ->latest()->limit(5)->get(),
+            // Admin-managed manual-transfer details; the section is hidden
+            // entirely in the view when any of these is empty.
+            'manualFunding'  => [
+                'bank'           => (string) $settings->get('manual_funding_bank', ''),
+                'account_number' => (string) $settings->get('manual_funding_account_number', ''),
+                'account_name'   => (string) $settings->get('manual_funding_account_name', ''),
+            ],
         ]);
     }
 }

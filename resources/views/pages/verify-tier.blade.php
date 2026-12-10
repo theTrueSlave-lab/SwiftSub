@@ -17,9 +17,9 @@
             <p class="text-xs text-[var(--color-body)]">Single purchase limit ₦{{ number_format($user->tier_level === 1 ? 3000 : ($user->tier_level === 2 ? 20000 : 100000)) }} · Daily limit ₦{{ number_format($user->tier_level === 1 ? 10000 : ($user->tier_level === 2 ? 100000 : 1000000)) }}</p>
         </div>
         @if ($user->tier_level < 3)
-            <span class="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-extrabold uppercase text-amber-600">Verify your account</span>
+            <span class="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-extrabold uppercase text-amber-600 dark:bg-amber-500/15 dark:text-amber-300">Verify your account</span>
         @else
-            <span class="rounded-full bg-accent-50 px-3 py-1 text-[11px] font-extrabold uppercase text-accent-600">Fully verified</span>
+            <span class="rounded-full bg-accent-50 px-3 py-1 text-[11px] font-extrabold uppercase text-accent-600 dark:bg-accent-500/15 dark:text-accent-300">Fully verified</span>
         @endif
     </div>
 
@@ -50,12 +50,12 @@
                         </select>
                         <input name="identity_number" required inputmode="numeric" maxlength="11" placeholder="11-digit number"
                                class="ss-num w-full rounded-xl border-0 bg-slate-100 px-3 py-2 text-xs tracking-widest outline-none dark:bg-slate-800">
-                        @error('identity_number') <p class="text-[11px] font-semibold text-rose-500">{{ $message }}</p> @enderror
+                        @error('identity_number') <p class="text-[11px] font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
                         <label class="mt-1 flex items-start gap-2 text-[11px] leading-snug text-slate-500 dark:text-slate-300">
                             <input type="checkbox" name="kyc_consent" value="1" class="mt-0.5 accent-[#1fa55a]">
-                            <span>I consent to SwiftSub verifying my {{ '' }}BVN/NIN with its identity-verification partner for identity verification purposes — see the <a href="{{ route('privacy') }}" class="font-bold text-accent-500 underline">Privacy Policy</a>.</span>
+                            <span>I consent to SwiftSub verifying my {{ '' }}BVN/NIN with its identity-verification partner for identity verification purposes — see the <a href="{{ route('privacy') }}" class="font-bold text-accent-500 underline dark:text-accent-300">Privacy Policy</a>.</span>
                         </label>
-                        @error('kyc_consent') <p class="text-[11px] font-semibold text-rose-500">{{ $message }}</p> @enderror
+                        @error('kyc_consent') <p class="text-[11px] font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
                         <button class="w-full rounded-xl bg-brand-800 py-2.5 text-xs font-bold text-white hover:bg-brand-900">
                             Verify &amp; upgrade to Tier {{ $tier }}
                         </button>

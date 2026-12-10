@@ -35,7 +35,7 @@
 
             <!-- Token-VTU only: numeric network ids + Maskawa payment_medium -->
             <div x-show="isTokenVtu()" x-transition class="sm:col-span-3 rounded-2xl bg-amber-50 p-4 dark:bg-amber-500/10" x-cloak>
-                <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">Vendor network IDs <span class="font-normal normal-case">(from the vendor's dashboard — required per network you sell)</span></p>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300">Vendor network IDs <span class="font-normal normal-case">(from the vendor's dashboard — required per network you sell)</span></p>
                 <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                     @foreach (['MTN' => 'MTN', 'GLO' => 'GLO', 'AIRTEL' => 'Airtel', '9MOBILE' => '9mobile'] as $net => $label)
                         <label class="block">
@@ -47,13 +47,13 @@
                 </div>
                 <div x-show="driver === 'maskawa'" class="mt-3" x-cloak>
                     <label class="block">
-                        <span class="text-[11px] font-bold text-amber-600">payment_medium (OPTIONAL &amp; UNCONFIRMED — Maskawa only)</span>
+                        <span class="text-[11px] font-bold text-amber-600 dark:text-amber-300">payment_medium (OPTIONAL &amp; UNCONFIRMED — Maskawa only)</span>
                         <input name="payment_medium" placeholder="leave blank unless Maskawa confirms a value"
                                class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2 text-xs outline-none dark:bg-slate-800">
                     </label>
-                    <p class="mt-1 text-[11px] leading-relaxed text-amber-600">⚠️ Appears in Maskawa's example data body with a truncated note — requirement unknown. Blank = the key is omitted from requests entirely. Data purchases may fail against Maskawa if it turns out to be required.</p>
+                    <p class="mt-1 text-[11px] leading-relaxed text-amber-600 dark:text-amber-300">⚠️ Appears in Maskawa's example data body with a truncated note — requirement unknown. Blank = the key is omitted from requests entirely. Data purchases may fail against Maskawa if it turns out to be required.</p>
                 </div>
-                <p class="mt-2 text-[11px] text-amber-600">⚠️ Plan IDs are set per-plan afterwards: open <b>Edit → Plan IDs / mappings</b> and enter the vendor's numeric plan id for each data plan. Cable/electricity/education are not supported by this driver.</p>
+                <p class="mt-2 text-[11px] text-amber-600 dark:text-amber-300">⚠️ Plan IDs are set per-plan afterwards: open <b>Edit → Plan IDs / mappings</b> and enter the vendor's numeric plan id for each data plan. Cable/electricity/education are not supported by this driver.</p>
             </div>
 
             <div class="sm:col-span-3">
@@ -101,7 +101,7 @@
                             </td>
                             <td class="px-5 py-3 text-[11px] text-slate-500">{{ $p->base_url }}</td>
                             <td class="px-5 py-3 text-center">
-                                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $p->isTokenVtuDriver() ? 'bg-indigo-100 text-indigo-600' : 'bg-slate-100 text-slate-500 dark:bg-slate-800' }}">
+                                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $p->isTokenVtuDriver() ? 'bg-indigo-100 text-indigo-600' : 'bg-slate-100 text-slate-500 dark:bg-slate-800' }} dark:text-indigo-300">
                                     {{ strtoupper($p->isTokenVtuDriver() ? $p->driver : 'generic') }}
                                 </span>
                             </td>
@@ -122,7 +122,7 @@
                             <td class="px-5 py-3 text-center">
                                 @php $bal = $balances[$p->id] ?? null; @endphp
                                 @if($bal !== null)
-                                    <span class="ss-num inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold {{ $bal < 2000 ? 'bg-rose-50 text-rose-600 dark:bg-rose-500/10' : ($bal < 5000 ? 'bg-amber-50 text-amber-600 dark:bg-amber-500/10' : 'bg-accent-50 text-accent-700 dark:bg-accent-500/10') }}">
+                                    <span class="ss-num inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold {{ $bal < 2000 ? 'bg-rose-50 text-rose-600 dark:bg-rose-500/10' : ($bal < 5000 ? 'bg-amber-50 text-amber-600 dark:bg-amber-500/10' : 'bg-accent-50 text-accent-700 dark:bg-accent-500/10') }} dark:text-rose-300 dark:text-amber-300 dark:text-accent-300">
                                         ₦{{ number_format($bal, 0) }}
                                     </span>
                                 @else
@@ -141,14 +141,14 @@
                                     <input type="hidden" name="api_key" value="">
                                     <input type="hidden" name="secret_key" value="">
                                     <input type="hidden" name="priority" value="{{ $p->priority }}">
-                                    <label class="flex cursor-pointer items-center gap-2 text-[11px] font-bold {{ $p->is_sandbox ? 'text-amber-500' : 'text-accent-500' }}">
+                                    <label class="flex cursor-pointer items-center gap-2 text-[11px] font-bold {{ $p->is_sandbox ? 'text-amber-500' : 'text-accent-500' }} dark:text-amber-300 dark:text-accent-300">
                                         <input type="checkbox" name="is_sandbox" value="1" {{ $p->is_sandbox ? 'checked' : '' }} onchange="this.checked || this.form.append(Object.assign(document.createElement('input'),{type:'hidden',name:'is_sandbox',value:'0'})); this.form.submit()" class="accent-[#1fa55a]">
                                         {{ $p->is_sandbox ? 'SANDBOX' : 'LIVE' }}
                                     </label>
                                 </form>
                             </td>
                             <td class="px-5 py-3">
-                                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $p->is_active ? 'bg-accent-50 text-accent-600' : 'bg-slate-200 text-slate-500' }}">{{ $p->is_active ? 'enabled' : 'disabled' }}</span>
+                                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $p->is_active ? 'bg-accent-50 text-accent-600' : 'bg-slate-200 text-slate-500' }} dark:bg-accent-500/15 dark:text-accent-300">{{ $p->is_active ? 'enabled' : 'disabled' }}</span>
                             </td>
                             <td class="whitespace-nowrap px-5 py-3 text-right">
                                 <div class="flex justify-end gap-1.5">
@@ -161,7 +161,7 @@
                                         <button class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-slate-500 hover:bg-slate-200 dark:bg-slate-800">{{ $p->is_active ? 'Disable' : 'Enable' }}</button>
                                     </form>
                                     <form method="POST" action="{{ route('admin.providers.delete', $p) }}" onsubmit="return confirm('Remove {{ $p->name }} and all its plan mappings?')">@csrf
-                                        <button class="rounded-lg bg-rose-50 px-2.5 py-1.5 text-[11px] font-bold text-rose-500 hover:bg-rose-100">Delete</button>
+                                        <button class="rounded-lg bg-rose-50 px-2.5 py-1.5 text-[11px] font-bold text-rose-500 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300">Delete</button>
                                     </form>
                                 </div>
                             </td>

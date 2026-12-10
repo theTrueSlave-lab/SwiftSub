@@ -25,7 +25,7 @@
             <label for="data-phone" class="mb-1.5 block text-xs font-bold text-[var(--color-ink)]">Mobile Number</label>
             <input id="data-phone" type="tel" inputmode="numeric" maxlength="11" x-model="phone"
                    placeholder="0803 000 0000" autocomplete="tel"
-                   class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
+                   class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
 
             <p x-show="phone && !phoneValid" x-cloak class="mt-1 text-xs font-semibold text-[var(--color-danger)]">Enter valid 11-digit number</p>
 
@@ -68,7 +68,7 @@
         <div class="relative mt-4">
             <label for="data-search" class="sr-only">Search plans</label>
             <input id="data-search" type="text" x-model="search" placeholder="Search 1GB, TikTok..."
-                   class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] py-3 pl-10 pr-4 text-base text-[var(--color-ink)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
+                   class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] py-3 pl-10 pr-4 text-base text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
             <svg class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--color-body)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         </div>
 

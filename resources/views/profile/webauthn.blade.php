@@ -60,7 +60,7 @@
                         </div>
                     </div>
                     <button type="button" data-remove-passkey="{{ $cred->id }}"
-                            class="tap-target rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-600">Remove</button>
+                            class="tap-target rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-600 dark:bg-rose-500/15 dark:text-rose-300">Remove</button>
                 </div>
             @empty
                 <p class="rounded-2xl bg-amber-50 p-4 text-xs text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">

@@ -18,16 +18,16 @@
                     <p class="truncate text-xs text-[var(--color-body)]">{{ $user->email }} · {{ $user->phone }}</p>
                     <div class="mt-1.5 flex flex-wrap items-center gap-2">
                         <span class="rounded bg-brand-800 px-1.5 py-px text-[11px] font-extrabold text-white">TIER {{ $user->tier_level }}</span>
-                        <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $user->is_active ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }}">{{ $user->is_active ? 'active' : 'disabled' }}</span>
+                        <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $user->is_active ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }} dark:bg-accent-500/15 dark:text-accent-300 dark:text-rose-300">{{ $user->is_active ? 'active' : 'disabled' }}</span>
                         @unless ($user->hasVerifiedEmail())
-                            <span class="rounded-full bg-amber-100 px-2 py-px text-[11px] font-extrabold uppercase text-amber-600">email unverified</span>
+                            <span class="rounded-full bg-amber-100 px-2 py-px text-[11px] font-extrabold uppercase text-amber-600 dark:bg-amber-500/15 dark:text-amber-300">email unverified</span>
                         @endunless
                         <span class="text-[11px] text-[var(--color-body)]">Joined {{ $user->created_at->format('d M Y') }}</span>
                     </div>
                 </div>
                 <div class="text-right">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)]">Main wallet</p>
-                    <p class="ss-num text-2xl font-extrabold text-accent-500">₦{{ number_format((float) ($user->wallet?->main_balance ?? 0), 2) }}</p>
+                    <p class="ss-num text-2xl font-extrabold text-accent-500 dark:text-accent-300">₦{{ number_format((float) ($user->wallet?->main_balance ?? 0), 2) }}</p>
                     <p class="ss-num text-[11px] text-[var(--color-body)]">Earnings ₦{{ number_format((float) ($user->wallet?->earning_balance ?? 0), 2) }} · v{{ $user->wallet?->version ?? 0 }}</p>
                 </div>
             </div>
@@ -46,13 +46,13 @@
             <div class="mt-4 flex flex-wrap gap-2">
                 @unless ($user->hasVerifiedEmail())
                     <form method="POST" action="{{ route('admin.users.resend-verification', $user) }}">@csrf
-                        <button class="rounded-xl bg-amber-100 px-4 py-2 text-xs font-bold text-amber-700 hover:bg-amber-200">
+                        <button class="rounded-xl bg-amber-100 px-4 py-2 text-xs font-bold text-amber-700 hover:bg-amber-200 dark:bg-amber-500/15 dark:text-amber-300">
                             ✉️ Re-send verification email
                         </button>
                     </form>
                 @endunless
                 <form method="POST" action="{{ route('admin.users.toggle', $user) }}">@csrf
-                    <button class="rounded-xl px-4 py-2 text-xs font-bold {{ $user->is_active ? 'bg-rose-100 text-rose-600 hover:bg-rose-200' : 'bg-accent-500 text-white hover:bg-accent-600' }}">
+                    <button class="rounded-xl px-4 py-2 text-xs font-bold {{ $user->is_active ? 'bg-rose-100 text-rose-600 hover:bg-rose-200' : 'bg-accent-500 text-white hover:bg-accent-600' }} dark:bg-rose-500/15 dark:text-rose-300">
                         {{ $user->is_active ? 'Deactivate account' : 'Activate account' }}
                     </button>
                 </form>
@@ -77,7 +77,7 @@
                        class="ss-num w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm font-bold outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
                 <input type="text" name="reason" required placeholder="Reason (audited in ledger)"
                        class="w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @if ($errors->has('amount')) <p class="text-[11px] font-semibold text-rose-500">{{ $errors->first('amount') }}</p> @endif
+                @if ($errors->has('amount')) <p class="text-[11px] font-semibold text-rose-500 dark:text-rose-300">{{ $errors->first('amount') }}</p> @endif
                 <button class="w-full rounded-xl bg-brand-800 py-3 text-sm font-bold text-white hover:bg-brand-900">Apply adjustment</button>
             </form>
         </div>
@@ -149,7 +149,7 @@
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     @forelse ($ledger as $e)
                         <tr>
-                            <td class="px-5 py-2.5"><span class="rounded px-2 py-px text-[11px] font-extrabold uppercase {{ $e->type === 'credit' ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }}">{{ $e->type }}</span></td>
+                            <td class="px-5 py-2.5"><span class="rounded px-2 py-px text-[11px] font-extrabold uppercase {{ $e->type === 'credit' ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }} dark:bg-accent-500/15 dark:text-accent-300 dark:text-rose-300">{{ $e->type }}</span></td>
                             <td class="ss-num px-5 py-2.5 font-extrabold">₦{{ number_format((float) $e->amount, 2) }}</td>
                             <td class="ss-num px-5 py-2.5 text-[var(--color-body)]">₦{{ number_format((float) $e->balance_before, 2) }} → ₦{{ number_format((float) $e->balance_after, 2) }}</td>
                             <td class="px-5 py-2.5 text-slate-500 dark:text-slate-300">{{ $e->description }}</td>

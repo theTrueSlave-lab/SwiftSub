@@ -55,7 +55,7 @@
                     <div class="mt-2 flex gap-2">
                         <input id="cable-iuc" type="tel" inputmode="numeric" maxlength="13" x-model="iuc" @input="customerName = ''"
                                placeholder="e.g. 7023456789"
-                               class="ss-num min-w-0 flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 text-base font-bold tracking-widest text-[var(--color-ink)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
+                               class="ss-num min-w-0 flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 text-base font-bold tracking-widest text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
                         <button type="button" @click="verify()" :disabled="verifying || iuc.length < 8"
                                 class="tap-target shrink-0 rounded-xl bg-brand-800 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-brand-900 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
                             <span x-show="!verifying">Verify</span>

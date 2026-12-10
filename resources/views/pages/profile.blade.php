@@ -20,7 +20,7 @@
             <p class="truncate text-xs text-[var(--color-body)]">{{ $user->email }} · {{ $user->phone }}</p>
             <div class="mt-1 flex items-center gap-2">
                 <span class="rounded bg-brand-800 px-1.5 py-px text-[11px] font-extrabold tracking-wider text-white">{{ $user->tierLabel() }}</span>
-                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $user->is_active ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }}">
+                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $user->is_active ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }} dark:bg-accent-500/15 dark:text-accent-300 dark:text-rose-300">
                     {{ $user->is_active ? 'Active' : 'Deactivated' }}
                 </span>
             </div>
@@ -68,13 +68,13 @@
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Full name</label>
                 <input name="name" required maxlength="120" value="{{ $user->name }}"
                        class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('name') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+                @error('name') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Phone</label>
                 <input name="phone" required inputmode="numeric" maxlength="11" value="{{ $user->phone }}"
                        class="ss-num mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('phone') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+                @error('phone') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
             </div>
             <div class="sm:col-span-3">
                 <button class="rounded-xl bg-brand-800 px-6 py-3 text-sm font-bold text-white hover:bg-brand-900">Save changes</button>
@@ -92,13 +92,13 @@
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">New email</label>
                 <input type="email" name="email" required value="{{ $user->email }}"
                        class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('email') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+                @error('email') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Current password</label>
                 <input type="password" name="password" required
                        class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('password') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+                @error('password') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
             </div>
             <div class="sm:col-span-3">
                 <button class="rounded-xl bg-brand-800 px-6 py-3 text-sm font-bold text-white hover:bg-brand-900">Change email</button>
@@ -115,13 +115,13 @@
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Current password</label>
                 <input type="password" name="current_password" required
                        class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('current_password') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+                @error('current_password') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">New password</label>
                 <input type="password" name="password" required
                        class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('password') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+                @error('password') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Confirm new password</label>
@@ -178,21 +178,21 @@
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Account Password</label>
                 <input type="password" name="current_password" autocomplete="current-password" required
                        class="mt-1.5 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
-                @error('current_password') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+                @error('current_password') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Current PIN</label>
                 <input type="password" name="current_pin" maxlength="4" inputmode="numeric" autocomplete="current-password" required
                        oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) this.form.elements['transaction_pin'].focus()"
                        class="ss-num mt-1.5 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm tracking-[0.5em] outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
-                @error('current_pin') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+                @error('current_pin') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">New PIN</label>
                 <input type="password" name="transaction_pin" maxlength="4" inputmode="numeric" autocomplete="new-password" required
                        oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) this.form.elements['transaction_pin_confirmation'].focus()"
                        class="ss-num mt-1.5 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm tracking-[0.5em] outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
-                @error('transaction_pin') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+                @error('transaction_pin') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Confirm new PIN</label>

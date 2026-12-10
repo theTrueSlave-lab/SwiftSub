@@ -53,11 +53,11 @@
                         {{ $g->name }} <span class="ss-num text-xs font-normal text-body">({{ $g->slug }})</span>
                     </p>
                     <div class="mt-1 flex flex-wrap items-center gap-2">
-                        <span class="rounded-full px-2 py-px text-xs font-extrabold uppercase {{ (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive()) ? 'bg-accent-50 text-accent-600' : 'bg-amber-100 text-amber-600' }}">
+                        <span class="rounded-full px-2 py-px text-xs font-extrabold uppercase {{ (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive()) ? 'bg-accent-50 text-accent-600' : 'bg-amber-100 text-amber-600' }} dark:bg-accent-500/15 dark:text-accent-300 dark:text-amber-300">
                             {{ (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive()) ? 'LIVE' : 'SANDBOX' }}
                         </span>
-                        <span class="rounded-full px-2 py-px text-xs font-extrabold uppercase {{ $g->is_active ? 'bg-sky-100 text-sky-600' : 'bg-slate-200 text-slate-500' }}">{{ $g->is_active ? 'enabled' : 'disabled' }}</span>
-                        @if (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive())<span class="text-xs font-semibold text-accent-500">Real DVAs &amp; webhooks active</span>@endif
+                        <span class="rounded-full px-2 py-px text-xs font-extrabold uppercase {{ $g->is_active ? 'bg-sky-100 text-sky-600' : 'bg-slate-200 text-slate-500' }} dark:bg-sky-500/15 dark:text-sky-300">{{ $g->is_active ? 'enabled' : 'disabled' }}</span>
+                        @if (in_array($g->slug, \App\Models\PaymentGateway::DRIVER_SLUGS, true) && $g->isLive())<span class="text-xs font-semibold text-accent-500 dark:text-accent-300">Real DVAs &amp; webhooks active</span>@endif
                     </div>
                 </div>
                 <div class="flex gap-1.5">
@@ -69,7 +69,7 @@
                     </form>
                     @if ($g->slug !== 'paymentpoint')
                         <form method="POST" action="{{ route('admin.gateways.delete', $g) }}" onsubmit="return confirm('Remove {{ $g->name }}?')">@csrf
-                            <button class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-500 hover:bg-rose-100">Delete</button>
+                            <button class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-500 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300">Delete</button>
                         </form>
                     @endif
                 </div>

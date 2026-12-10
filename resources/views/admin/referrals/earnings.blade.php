@@ -7,7 +7,8 @@
     <h1 class="text-lg font-extrabold">Referral Earnings</h1>
     
     <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <table class="w-full text-left text-xs">
+        <div class="ss-scroll overflow-x-auto">
+            <table class="w-full text-left text-xs">
             <thead>
                 <tr class="border-b text-[10px] uppercase text-slate-400">
                     <th class="pb-2">Referrer</th>
@@ -31,6 +32,7 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
         <div class="mt-4">{{ $earnings->links() }}</div>
     </div>
 </div>

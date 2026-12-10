@@ -16,13 +16,13 @@
     </div>
 
     @if (session('admin.success'))
-        <div class="rounded-2xl bg-accent-50 px-4 py-3 text-xs font-semibold text-accent-700 dark:bg-accent-500/10">{{ session('admin.success') }}</div>
+        <div class="rounded-2xl bg-accent-50 px-4 py-3 text-xs font-semibold text-accent-700 dark:bg-accent-500/10 dark:text-accent-300">{{ session('admin.success') }}</div>
     @endif
     @if (session('admin.error'))
-        <div class="rounded-2xl bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-600 dark:bg-rose-500/10">{{ session('admin.error') }}</div>
+        <div class="rounded-2xl bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-600 dark:bg-rose-500/10 dark:text-rose-300">{{ session('admin.error') }}</div>
     @endif
     @if ($errors->any())
-        <div class="rounded-2xl bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-500 dark:bg-rose-500/10">{{ $errors->first() }}</div>
+        <div class="rounded-2xl bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-500 dark:bg-rose-500/10 dark:text-rose-300">{{ $errors->first() }}</div>
     @endif
 
     {{-- ── Create form ── --}}
@@ -92,9 +92,9 @@
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="rounded-full px-2 py-0.5 text-xs font-extrabold
-                                {{ $n->type === 'urgent' ? 'bg-rose-100 text-rose-600' : ($n->type === 'warning' ? 'bg-amber-100 text-amber-700' : ($n->type === 'success' ? 'bg-accent-50 text-accent-700' : 'bg-sky-100 text-sky-700')) }}">{{ strtoupper($n->type) }}</span>
+                                {{ $n->type === 'urgent' ? 'bg-rose-100 text-rose-600' : ($n->type === 'warning' ? 'bg-amber-100 text-amber-700' : ($n->type === 'success' ? 'bg-accent-50 text-accent-700' : 'bg-sky-100 text-sky-700')) }} dark:bg-rose-500/15 dark:text-rose-300 dark:text-amber-300 dark:text-accent-300 dark:text-sky-300">{{ strtoupper($n->type) }}</span>
                             <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-extrabold text-slate-600 dark:bg-slate-800">{{ strtoupper(str_replace('_', ' ', $n->audience)) }}@if($n->audience === 'specific_user') #{{ $n->target_user_id }}@endif</span>
-                            <span class="rounded-full px-2 py-0.5 text-xs font-extrabold {{ $n->is_active ? 'bg-accent-50 text-accent-700' : 'bg-slate-100 text-slate-500 dark:bg-slate-800' }}">{{ $n->is_active ? 'ACTIVE' : 'PAUSED' }}</span>
+                            <span class="rounded-full px-2 py-0.5 text-xs font-extrabold {{ $n->is_active ? 'bg-accent-50 text-accent-700' : 'bg-slate-100 text-slate-500 dark:bg-slate-800' }} dark:text-accent-300">{{ $n->is_active ? 'ACTIVE' : 'PAUSED' }}</span>
                             @if ($n->expires_at && $n->expires_at->isPast())
                                 <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-extrabold text-body dark:bg-slate-800">EXPIRED</span>
                             @endif
@@ -110,16 +110,16 @@
                     <div class="flex shrink-0 flex-wrap items-center gap-2">
                         <form method="POST" action="{{ route('admin.notifications.toggle', $n) }}">
                             @csrf
-                            <button class="rounded-xl px-3 py-2 text-[11px] font-extrabold {{ $n->is_active ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'bg-accent-50 text-accent-700 hover:bg-accent-100' }}">{{ $n->is_active ? 'Deactivate' : 'Activate' }}</button>
+                            <button class="rounded-xl px-3 py-2 text-[11px] font-extrabold {{ $n->is_active ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'bg-accent-50 text-accent-700 hover:bg-accent-100' }} dark:bg-amber-500/15 dark:text-amber-300 dark:text-accent-300">{{ $n->is_active ? 'Deactivate' : 'Activate' }}</button>
                         </form>
                         <form method="POST" action="{{ route('admin.notifications.email', $n) }}" onsubmit="return confirm('Email this notification to {{ $n->audience === 'all' ? 'ALL users' : strtoupper($n->audience) }}? This will queue emails.')">
                             @csrf
-                            <button class="rounded-xl bg-sky-100 px-3 py-2 text-[11px] font-extrabold text-sky-700 hover:bg-sky-200 dark:bg-sky-500/10">📧 Email</button>
+                            <button class="rounded-xl bg-sky-100 px-3 py-2 text-[11px] font-extrabold text-sky-700 hover:bg-sky-200 dark:bg-sky-500/10 dark:text-sky-300">📧 Email</button>
                         </form>
                         <button @click="edit = !edit" class="rounded-xl bg-slate-100 px-3 py-2 text-[11px] font-extrabold text-slate-600 hover:bg-slate-200 dark:bg-slate-800">Edit</button>
                         <form method="POST" action="{{ route('admin.notifications.delete', $n) }}" onsubmit="return confirm('Delete notification #{{ $n->id }}?')">
                             @csrf
-                            <button class="rounded-xl bg-rose-50 px-3 py-2 text-[11px] font-extrabold text-rose-600 hover:bg-rose-100 dark:bg-rose-500/10">Delete</button>
+                            <button class="rounded-xl bg-rose-50 px-3 py-2 text-[11px] font-extrabold text-rose-600 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-300">Delete</button>
                         </form>
                     </div>
                 </div>

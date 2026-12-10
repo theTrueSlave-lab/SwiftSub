@@ -28,7 +28,7 @@
                 <label for="education-quantity" class="mb-1.5 block text-xs font-bold text-[var(--color-ink)]">Quantity (pins)</label>
                 <input id="education-quantity" type="number" inputmode="numeric" min="1" :max="maxPins" x-model.number="quantity"
                        placeholder="How many pins?"
-                       class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
+                       class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
                 <p class="mt-1 text-[11px] text-[var(--color-body)]">Max <span class="font-bold text-[var(--color-ink)]" x-text="maxPins"></span> pins per transaction</p>
                 <p x-show="quantity && !quantityValid" x-cloak class="mt-1 text-xs font-semibold text-[var(--color-danger)]">Enter a quantity between 1 and <span x-text="maxPins"></span></p>
             </div>

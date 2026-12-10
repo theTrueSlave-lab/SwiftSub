@@ -117,7 +117,7 @@
                 @if($provider->markupPercent() !== null)
                     <p class="mt-2 text-[11px] font-bold text-green-700">Current: {{ $provider->markupPercent() }}% on {{ $provider->markupBase() }} ({{ $provider->markupRound() === 'none' ? 'no rounding' : 'round to ₦'.$provider->markupRound() }})</p>
                 @endif
-                <div class="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-white p-3">
+                <div class="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-white p-3 dark:bg-slate-800">
                     <label class="flex items-center gap-2 text-[11px] font-bold">
                         <input type="hidden" name="auto_update_cost" value="0">
                         <input type="checkbox" name="auto_update_cost" value="1" {{ $provider->autoUpdateCost() ? 'checked' : '' }} class="accent-green-600"> Auto-update cost from API response?

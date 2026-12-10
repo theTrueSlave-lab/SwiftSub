@@ -24,7 +24,7 @@
                             @endforeach
                         </div>
                     </div>
-                    <div class="ss-scroll max-h-72 overflow-y-auto">
+                    <div class="ss-scroll max-h-72 overflow-auto">
                         <table class="w-full text-left text-sm">
                             <thead class="sticky top-0 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)] dark:bg-slate-800/80">
                                 <tr>

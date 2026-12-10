@@ -209,17 +209,17 @@
             </div>
             <form method="POST" action="{{ route('admin.providers.pricing', $prov) }}" class="mt-3 grid gap-2 sm:grid-cols-5">
                 @csrf
-                <input type="number" step="0.1" name="markup_percent" required value="{{ $prov->markupPercent() ?? 10 }}" placeholder="% e.g. 15" class="rounded-xl bg-white px-3 py-2.5 text-sm font-extrabold text-green-700">
-                <select name="markup_base" class="rounded-xl bg-white px-3 py-2.5 text-xs font-bold">
+                <input type="number" step="0.1" name="markup_percent" required value="{{ $prov->markupPercent() ?? 10 }}" placeholder="% e.g. 15" class="rounded-xl bg-white px-3 py-2.5 text-sm font-extrabold text-green-700 dark:bg-slate-800 dark:text-green-400">
+                <select name="markup_base" class="rounded-xl bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-800 dark:text-slate-200">
                     <option value="vendor_cost" {{ $prov->markupBase() === 'vendor_cost' ? 'selected' : '' }}>Vendor Cost</option>
                     <option value="cost_price" {{ $prov->markupBase() === 'cost_price' ? 'selected' : '' }}>Cost Price</option>
                 </select>
-                <select name="markup_round" class="rounded-xl bg-white px-3 py-2.5 text-xs font-bold">
+                <select name="markup_round" class="rounded-xl bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-800 dark:text-slate-200">
                     <option value="none">No rounding</option>
                     <option value="5">Round to ₦5</option>
                     <option value="10">Round to ₦10</option>
                 </select>
-                <select name="apply_to" class="rounded-xl bg-white px-3 py-2.5 text-xs font-bold">
+                <select name="apply_to" class="rounded-xl bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-800 dark:text-slate-200">
                     <option value="all">All {{ $services->total() }} plans</option>
                     <option value="active_only">Active only</option>
                 </select>

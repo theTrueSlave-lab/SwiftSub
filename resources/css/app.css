@@ -43,12 +43,19 @@
     --color-brand-800: #142464;
     --color-brand-900: #0e1a4e;
     --color-brand-950: #090f33;
+    /* Full accent scale: every shade used by a view must exist here, or the
+       utility silently compiles to nothing. */
     --color-accent-50: #e9faf0;
     --color-accent-100: #cbf3dd;
+    --color-accent-200: #9fe7c2;
+    --color-accent-300: #66d6a0;
     --color-accent-400: #34c373;
     --color-accent-500: #1fa55a;
     --color-accent-600: #178a4b;
     --color-accent-700: #126e3c;
+    --color-accent-800: #115a33;
+    --color-accent-900: #0f4a2b;
+    --color-accent-950: #062a17;
 
     --shadow-card: 0 1px 2px rgb(16 24 40 / .05), 0 8px 24px -8px rgb(16 24 40 / .12);
     --shadow-float: 0 12px 32px -8px rgb(9 15 51 / .35);

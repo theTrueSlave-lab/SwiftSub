@@ -10,7 +10,7 @@
     </div>
 
     @if (session('purchase.success'))
-        <div class="rounded-2xl bg-accent-50 px-4 py-3 text-xs font-bold text-accent-600 dark:bg-accent-500/10">{{ session('purchase.success') }}</div>
+        <div class="rounded-2xl bg-accent-50 px-4 py-3 text-xs font-bold text-accent-600 dark:bg-accent-500/10 dark:text-accent-300">{{ session('purchase.success') }}</div>
     @endif
 
     @if ($tickets->isEmpty())
@@ -26,7 +26,7 @@
                     <div class="flex flex-wrap items-center gap-2">
                         <p class="text-sm font-extrabold text-slate-800 dark:text-white">{{ $t->subject }}</p>
                         <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase
-                            {{ $t->status === 'open' ? 'bg-amber-100 text-amber-600' : ($t->status === 'answered' ? 'bg-accent-50 text-accent-600' : 'bg-slate-200 text-slate-500') }}">
+                            {{ $t->status === 'open' ? 'bg-amber-100 text-amber-600' : ($t->status === 'answered' ? 'bg-accent-50 text-accent-600' : 'bg-slate-200 text-slate-500') }} dark:bg-amber-500/15 dark:text-amber-300 dark:text-accent-300">
                             {{ $t->status }}
                         </span>
                         <span class="ml-auto text-[11px] text-[var(--color-body)]">#{{ $t->id }} · {{ $t->created_at->format('d M Y, H:i') }}</span>
@@ -47,7 +47,7 @@
                             <p class="mt-1 text-[11px] text-[var(--color-body)]">{{ $t->replied_at?->format('d M Y, H:i') }}</p>
                         </div>
                     @elseif ($t->status === 'open')
-                        <p class="mt-3 text-[11px] font-semibold text-amber-500">⏳ Awaiting our reply…</p>
+                        <p class="mt-3 text-[11px] font-semibold text-amber-500 dark:text-amber-300">⏳ Awaiting our reply…</p>
                     @endif
                 </div>
             @endforeach

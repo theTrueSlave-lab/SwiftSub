@@ -31,7 +31,7 @@
             type="{{ $type }}"
             value="{{ old($name, $value) }}"
             @if ($error) aria-invalid="true" aria-describedby="{{ $inputId }}-error" @endif
-            {{ $attributes->except('class')->merge(['class' => 'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 '.($prefix ? 'pl-10 ' : '').($suffix ? 'pr-12 ' : '').($error ? 'border-[var(--color-danger)] ' : '')]) }}
+            {{ $attributes->except('class')->merge(['class' => 'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 '.($prefix ? 'pl-10 ' : '').($suffix ? 'pr-12 ' : '').($error ? 'border-[var(--color-danger)] ' : '')]) }}
         >
 
         @if ($suffix)

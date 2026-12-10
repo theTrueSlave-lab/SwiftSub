@@ -12,7 +12,7 @@
     </div>
 
     @if (session('purchase.success'))
-        <div class="rounded-2xl bg-accent-50 px-4 py-3 text-xs font-bold text-accent-600 dark:bg-accent-500/10">{{ session('purchase.success') }}</div>
+        <div class="rounded-2xl bg-accent-50 px-4 py-3 text-xs font-bold text-accent-600 dark:bg-accent-500/10 dark:text-accent-300">{{ session('purchase.success') }}</div>
     @endif
 
     @forelse (['data' => '📶 Data', 'airtime' => '📱 Airtime', 'electricity' => '⚡ Electricity', 'cable' => '📺 Cable TV'] as $cat => $label)
@@ -34,7 +34,7 @@
                             </div>
                             <form method="POST" action="{{ route('beneficiaries.delete', $b) }}">
                                 @csrf
-                                <button class="rounded-lg bg-rose-50 px-3 py-1.5 text-[11px] font-bold text-rose-500 hover:bg-rose-100">Remove</button>
+                                <button class="rounded-lg bg-rose-50 px-3 py-1.5 text-[11px] font-bold text-rose-500 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300">Remove</button>
                             </form>
                         </div>
                     @endforeach
@@ -58,7 +58,7 @@
             <input name="value" required inputmode="numeric" placeholder="Number"
                    class="ss-num rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs outline-none dark:bg-slate-800">
             <button class="rounded-xl bg-accent-500 text-xs font-bold text-white hover:bg-accent-600">Save</button>
-            @error('value') <p class="text-[11px] font-semibold text-rose-500 sm:col-span-4">{{ $message }}</p> @enderror
+            @error('value') <p class="text-[11px] font-semibold text-rose-500 sm:col-span-4 dark:text-rose-300">{{ $message }}</p> @enderror
         </form>
     </div>
 </div>

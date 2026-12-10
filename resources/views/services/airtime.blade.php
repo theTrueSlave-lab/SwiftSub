@@ -25,7 +25,7 @@
                 <label for="airtime-phone" class="mb-1.5 block text-xs font-bold text-[var(--color-ink)]">Mobile Number</label>
                 <input id="airtime-phone" type="tel" inputmode="numeric" maxlength="11" x-model="phone" autocomplete="tel"
                        placeholder="0803 000 0000"
-                       class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
+                       class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
                 <p x-show="phone && !phoneValid" x-cloak class="mt-1 text-xs font-semibold text-[var(--color-danger)]">Enter valid 11-digit number</p>
             </div>
 
@@ -44,7 +44,7 @@
                 <label for="airtime-amount" class="mb-1.5 block text-xs font-bold text-[var(--color-ink)]">Amount</label>
                 <input id="airtime-amount" type="number" inputmode="numeric" x-model.number="amount" :min="min" :max="max"
                        placeholder="Amount"
-                       class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
+                       class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30">
                 <p class="mt-1 text-[11px] text-[var(--color-body)]">Min ₦50 · Max ₦50,000</p>
             </div>
 

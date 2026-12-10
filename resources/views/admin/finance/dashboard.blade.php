@@ -33,7 +33,7 @@
     </div>
 
     @if(session('admin.success'))
-        <div class="rounded-2xl bg-emerald-50 px-4 py-3 text-xs font-bold text-emerald-700">{{ session('admin.success') }}</div>
+        <div class="rounded-2xl bg-emerald-50 px-4 py-3 text-xs font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">{{ session('admin.success') }}</div>
     @endif
 
     <!-- Summary Cards -->
@@ -45,23 +45,23 @@
         </div>
         <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <p class="text-[11px] font-bold uppercase tracking-widest text-[var(--color-body)]">Vendor Cost</p>
-            <p class="mt-1 text-lg font-extrabold text-rose-600">₦{{ number_format($summary['vendor_cost'], 2) }}</p>
+            <p class="mt-1 text-lg font-extrabold text-rose-600 dark:text-rose-300">₦{{ number_format($summary['vendor_cost'], 2) }}</p>
             <p class="text-[11px] text-[var(--color-body)]">Actual cost</p>
         </div>
         <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-500/10">
-            <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-600">Gross Profit</p>
-            <p class="mt-1 text-lg font-extrabold text-emerald-700">₦{{ number_format($summary['gross_profit'], 2) }}</p>
-            <p class="text-[11px] text-emerald-600">Revenue - Cost</p>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-300">Gross Profit</p>
+            <p class="mt-1 text-lg font-extrabold text-emerald-700 dark:text-emerald-300">₦{{ number_format($summary['gross_profit'], 2) }}</p>
+            <p class="text-[11px] text-emerald-600 dark:text-emerald-300">Revenue - Cost</p>
         </div>
         <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-500/10">
-            <p class="text-[11px] font-bold uppercase tracking-widest text-amber-600">Expenses</p>
-            <p class="mt-1 text-lg font-extrabold text-amber-700">₦{{ number_format($summary['expenses'], 2) }}</p>
-            <p class="text-[11px] text-amber-600">Gateway fees + hosting etc</p>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-300">Expenses</p>
+            <p class="mt-1 text-lg font-extrabold text-amber-700 dark:text-amber-300">₦{{ number_format($summary['expenses'], 2) }}</p>
+            <p class="text-[11px] text-amber-600 dark:text-amber-300">Gateway fees + hosting etc</p>
         </div>
         <div class="rounded-2xl border {{ $summary['net_profit']>=0 ? 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900' : 'border-rose-200 bg-rose-50 dark:border-rose-800 dark:bg-rose-500/10' }} p-4">
-            <p class="text-[11px] font-bold uppercase tracking-widest {{ $summary['net_profit']>=0 ? 'text-[var(--color-body)]' : 'text-rose-500' }}">Net Profit</p>
-            <p class="mt-1 text-lg font-extrabold {{ $summary['net_profit']>=0 ? 'text-slate-800 dark:text-white' : 'text-rose-600' }}">₦{{ number_format($summary['net_profit'], 2) }}</p>
-            <p class="text-[11px] {{ $summary['net_profit']>=0 ? 'text-[var(--color-body)]' : 'text-rose-500' }}">Gross - Expenses</p>
+            <p class="text-[11px] font-bold uppercase tracking-widest {{ $summary['net_profit']>=0 ? 'text-[var(--color-body)]' : 'text-rose-500' }} dark:text-rose-300">Net Profit</p>
+            <p class="mt-1 text-lg font-extrabold {{ $summary['net_profit']>=0 ? 'text-slate-800 dark:text-white' : 'text-rose-600' }} dark:text-rose-300">₦{{ number_format($summary['net_profit'], 2) }}</p>
+            <p class="text-[11px] {{ $summary['net_profit']>=0 ? 'text-[var(--color-body)]' : 'text-rose-500' }} dark:text-rose-300">Gross - Expenses</p>
         </div>
     </div>
 
@@ -92,7 +92,7 @@
                 <span class="text-[11px] text-[var(--color-body)]">Total: ₦{{ number_format($totalVendor, 2) }}</span>
             </div>
             @if($lowVendors->isNotEmpty())
-                <div class="mt-3 rounded-xl bg-rose-50 p-3 text-xs font-bold text-rose-600 dark:bg-rose-500/10">
+                <div class="mt-3 rounded-xl bg-rose-50 p-3 text-xs font-bold text-rose-600 dark:bg-rose-500/10 dark:text-rose-300">
                     ⚠️ Low balance alert ( < ₦{{ number_format($lowThreshold,2) }} ): {{ $lowVendors->pluck('name')->join(', ') }}
                 </div>
             @endif
@@ -100,8 +100,8 @@
                 @foreach($providers as $p)
                     @php $bal = $vendorBalances[$p->id] ?? null; @endphp
                     <div class="flex justify-between py-2 text-xs">
-                        <span class="font-bold {{ $bal!==null && $bal<$lowThreshold ? 'text-rose-600' : 'text-slate-700 dark:text-slate-200' }}">{{ $p->name }} <span class="text-[11px] text-[var(--color-body)]">{{ $p->slug }}</span></span>
-                        <span class="ss-num font-extrabold {{ $bal===null ? 'text-[var(--color-body)]' : ($bal<$lowThreshold ? 'text-rose-600' : 'text-emerald-600') }}">{{ $bal!==null ? '₦'.number_format($bal,2) : '—' }}</span>
+                        <span class="font-bold {{ $bal!==null && $bal<$lowThreshold ? 'text-rose-600' : 'text-slate-700 dark:text-slate-200' }} dark:text-rose-300">{{ $p->name }} <span class="text-[11px] text-[var(--color-body)]">{{ $p->slug }}</span></span>
+                        <span class="ss-num font-extrabold {{ $bal===null ? 'text-[var(--color-body)]' : ($bal<$lowThreshold ? 'text-rose-600' : 'text-emerald-600') }} dark:text-rose-300 dark:text-emerald-300">{{ $bal!==null ? '₦'.number_format($bal,2) : '—' }}</span>
                     </div>
                 @endforeach
             </div>
@@ -128,7 +128,7 @@
                 <thead class="bg-slate-50 text-[11px] uppercase text-[var(--color-body)] dark:bg-slate-800"><tr><th class="px-4 py-2">Service</th><th class="px-4 py-2 text-center">Cnt</th><th class="px-4 py-2 text-right">Revenue</th><th class="px-4 py-2 text-right">Cost</th><th class="px-4 py-2 text-right">Profit</th></tr></thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     @foreach($byService as $row)
-                        <tr><td class="px-4 py-2 font-bold capitalize">{{ $row->service_type }}</td><td class="px-4 py-2 text-center">{{ $row->cnt }}</td><td class="px-4 py-2 text-right">₦{{ number_format($row->revenue,2) }}</td><td class="px-4 py-2 text-right">₦{{ number_format($row->cost,2) }}</td><td class="px-4 py-2 text-right font-extrabold text-emerald-600">₦{{ number_format($row->profit,2) }}</td></tr>
+                        <tr><td class="px-4 py-2 font-bold capitalize">{{ $row->service_type }}</td><td class="px-4 py-2 text-center">{{ $row->cnt }}</td><td class="px-4 py-2 text-right">₦{{ number_format($row->revenue,2) }}</td><td class="px-4 py-2 text-right">₦{{ number_format($row->cost,2) }}</td><td class="px-4 py-2 text-right font-extrabold text-emerald-600 dark:text-emerald-300">₦{{ number_format($row->profit,2) }}</td></tr>
                     @endforeach
                 </tbody>
             </table>
@@ -140,7 +140,7 @@
                 <thead class="bg-slate-50 text-[11px] uppercase text-[var(--color-body)] dark:bg-slate-800"><tr><th class="px-4 py-2">Provider</th><th class="px-4 py-2 text-center">Cnt</th><th class="px-4 py-2 text-right">Revenue</th><th class="px-4 py-2 text-right">Profit</th></tr></thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     @foreach($byProvider as $row)
-                        <tr><td class="px-4 py-2 font-bold">{{ $row->provider_slug ?? 'unknown' }}</td><td class="px-4 py-2 text-center">{{ $row->cnt }}</td><td class="px-4 py-2 text-right">₦{{ number_format($row->revenue,2) }}</td><td class="px-4 py-2 text-right font-extrabold text-emerald-600">₦{{ number_format($row->profit,2) }}</td></tr>
+                        <tr><td class="px-4 py-2 font-bold">{{ $row->provider_slug ?? 'unknown' }}</td><td class="px-4 py-2 text-center">{{ $row->cnt }}</td><td class="px-4 py-2 text-right">₦{{ number_format($row->revenue,2) }}</td><td class="px-4 py-2 text-right font-extrabold text-emerald-600 dark:text-emerald-300">₦{{ number_format($row->profit,2) }}</td></tr>
                     @endforeach
                 </tbody>
             </table>
@@ -171,7 +171,7 @@
                     </div>
                 @endforeach
             </div>
-            <a href="{{ route('admin.reconciliation.index') }}" class="mt-3 inline-block text-xs font-bold text-amber-700 underline">View all →</a>
+            <a href="{{ route('admin.reconciliation.index') }}" class="mt-3 inline-block text-xs font-bold text-amber-700 underline dark:text-amber-300">View all →</a>
         </div>
     @endif
 </div>

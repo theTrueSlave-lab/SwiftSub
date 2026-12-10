@@ -80,7 +80,7 @@
                     <p class="mt-1 text-[11px] font-bold text-green-700">Saved: {{ $provider->markupPercent() }}% on {{ $provider->markupBase() }} ({{ $provider->markupRound() }})</p>
                 @endif
             </div>
-            <span class="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-green-700">{{ $codes->count() }} plans</span>
+            <span class="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-green-700 dark:bg-slate-800 dark:text-green-400">{{ $codes->count() }} plans</span>
         </div>
         <form method="POST" action="{{ route('admin.providers.pricing', $provider) }}" class="mt-3 grid gap-3 sm:grid-cols-5">
             @csrf

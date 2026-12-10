@@ -47,10 +47,10 @@
                             </td>
                             <td class="ss-num px-5 py-3 text-xs text-slate-500 dark:text-[var(--color-body)]">{{ $u->phone }}</td>
                             <td class="px-5 py-3"><span class="rounded bg-brand-800 px-1.5 py-px text-[11px] font-extrabold text-white">TIER {{ $u->tier_level }}</span></td>
-                            <td class="ss-num px-5 py-3 text-right font-extrabold text-accent-500">₦{{ number_format((float) ($u->wallet?->main_balance ?? 0), 2) }}</td>
+                            <td class="ss-num px-5 py-3 text-right font-extrabold text-accent-500 dark:text-accent-300">₦{{ number_format((float) ($u->wallet?->main_balance ?? 0), 2) }}</td>
                             <td class="ss-num px-5 py-3 text-right text-xs text-[var(--color-body)]">{{ $u->transactions_count }}</td>
                             <td class="px-5 py-3">
-                                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $u->is_active ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }}">
+                                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $u->is_active ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }} dark:bg-accent-500/15 dark:text-accent-300 dark:text-rose-300">
                                     {{ $u->is_active ? 'active' : 'disabled' }}
                                 </span>
                             </td>

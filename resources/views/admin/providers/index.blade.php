@@ -8,7 +8,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-lg font-extrabold text-slate-800 dark:text-white">VTU API Providers</h1>
-            <p class="text-xs text-slate-400">Highest-priority active provider wins each service. Sandbox = simulated, uncheck for live dispatch.</p>
+            <p class="text-xs text-[var(--color-body)]">Highest-priority active provider wins each service. Sandbox = simulated, uncheck for live dispatch.</p>
         </div>
         <button @click="open = !open; $nextTick(() => open && document.getElementById('new-provider-panel').scrollIntoView({ behavior: 'smooth' }))"
                 class="rounded-xl bg-accent-500 px-4 py-2.5 text-xs font-bold text-white hover:bg-accent-600">
@@ -39,7 +39,7 @@
                 <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                     @foreach (['MTN' => 'MTN', 'GLO' => 'GLO', 'AIRTEL' => 'Airtel', '9MOBILE' => '9mobile'] as $net => $label)
                         <label class="block">
-                            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-300">{{ $label }} network_id</span>
+                            <span class="text-[11px] font-bold text-slate-500 dark:text-slate-300">{{ $label }} network_id</span>
                             <input name="network_ids[{{ $net }}]" type="number" min="0" placeholder="e.g. {{ $loop->iteration }}"
                                    class="ss-num mt-1 w-full rounded-xl border-0 bg-white px-3 py-2 text-xs outline-none dark:bg-slate-800">
                         </label>
@@ -47,17 +47,17 @@
                 </div>
                 <div x-show="driver === 'maskawa'" class="mt-3" x-cloak>
                     <label class="block">
-                        <span class="text-[10px] font-bold text-amber-600">payment_medium (OPTIONAL &amp; UNCONFIRMED — Maskawa only)</span>
+                        <span class="text-[11px] font-bold text-amber-600">payment_medium (OPTIONAL &amp; UNCONFIRMED — Maskawa only)</span>
                         <input name="payment_medium" placeholder="leave blank unless Maskawa confirms a value"
                                class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2 text-xs outline-none dark:bg-slate-800">
                     </label>
-                    <p class="mt-1 text-[10px] leading-relaxed text-amber-600">⚠️ Appears in Maskawa's example data body with a truncated note — requirement unknown. Blank = the key is omitted from requests entirely. Data purchases may fail against Maskawa if it turns out to be required.</p>
+                    <p class="mt-1 text-[11px] leading-relaxed text-amber-600">⚠️ Appears in Maskawa's example data body with a truncated note — requirement unknown. Blank = the key is omitted from requests entirely. Data purchases may fail against Maskawa if it turns out to be required.</p>
                 </div>
-                <p class="mt-2 text-[10px] text-amber-600">⚠️ Plan IDs are set per-plan afterwards: open <b>Edit → Plan IDs / mappings</b> and enter the vendor's numeric plan id for each data plan. Cable/electricity/education are not supported by this driver.</p>
+                <p class="mt-2 text-[11px] text-amber-600">⚠️ Plan IDs are set per-plan afterwards: open <b>Edit → Plan IDs / mappings</b> and enter the vendor's numeric plan id for each data plan. Cable/electricity/education are not supported by this driver.</p>
             </div>
 
             <div class="sm:col-span-3">
-                <p class="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Map to service categories (auto-creates plan-code mappings)</p>
+                <p class="mb-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)]">Map to service categories (auto-creates plan-code mappings)</p>
                 <div class="flex flex-wrap gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300">
                     @foreach (['data' => '📶 Data', 'airtime' => '📱 Airtime', 'cable' => '📺 Cable', 'electricity' => '⚡ Electricity', 'education' => '🎓 Education'] as $c => $label)
                         <label class="flex items-center gap-1.5" :class="isTokenVtu() && !['data','airtime'].includes('{{ $c }}') && 'pointer-events-none opacity-40'">
@@ -79,7 +79,7 @@
     <div class="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900">
         <div class="ss-scroll overflow-x-auto">
             <table class="w-full min-w-[1020px] text-left text-sm">
-                <thead class="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:bg-slate-800/80">
+                <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)] dark:bg-slate-800/80">
                     <tr>
                         <th class="px-5 py-3">Provider</th>
                         <th class="px-5 py-3">Base URL</th>
@@ -97,11 +97,11 @@
                         <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
                             <td class="px-5 py-3">
                                 <p class="font-bold text-slate-700 dark:text-slate-200">{{ $p->name }}</p>
-                                <p class="text-[10px] text-slate-400">{{ $p->slug }}</p>
+                                <p class="text-[11px] text-[var(--color-body)]">{{ $p->slug }}</p>
                             </td>
                             <td class="px-5 py-3 text-[11px] text-slate-500">{{ $p->base_url }}</td>
                             <td class="px-5 py-3 text-center">
-                                <span class="rounded-full px-2 py-px text-[9px] font-extrabold uppercase {{ $p->isTokenVtuDriver() ? 'bg-indigo-100 text-indigo-600' : 'bg-slate-100 text-slate-500 dark:bg-slate-800' }}">
+                                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $p->isTokenVtuDriver() ? 'bg-indigo-100 text-indigo-600' : 'bg-slate-100 text-slate-500 dark:bg-slate-800' }}">
                                     {{ strtoupper($p->isTokenVtuDriver() ? $p->driver : 'generic') }}
                                 </span>
                             </td>
@@ -126,11 +126,11 @@
                                         ₦{{ number_format($bal, 0) }}
                                     </span>
                                 @else
-                                    <span class="text-[10px] text-slate-400">—</span>
+                                    <span class="text-[11px] text-[var(--color-body)]">—</span>
                                 @endif
                                 <form method="POST" action="{{ route('admin.providers.balance', $p) }}" class="mt-1">
                                     @csrf
-                                    <button class="text-[9px] font-bold text-brand-600 hover:underline dark:text-brand-400">Refresh</button>
+                                    <button class="text-[11px] font-bold text-brand-600 hover:underline dark:text-brand-400">Refresh</button>
                                 </form>
                             </td>
                             <td class="px-5 py-3">
@@ -141,27 +141,27 @@
                                     <input type="hidden" name="api_key" value="">
                                     <input type="hidden" name="secret_key" value="">
                                     <input type="hidden" name="priority" value="{{ $p->priority }}">
-                                    <label class="flex cursor-pointer items-center gap-2 text-[10px] font-bold {{ $p->is_sandbox ? 'text-amber-500' : 'text-accent-500' }}">
+                                    <label class="flex cursor-pointer items-center gap-2 text-[11px] font-bold {{ $p->is_sandbox ? 'text-amber-500' : 'text-accent-500' }}">
                                         <input type="checkbox" name="is_sandbox" value="1" {{ $p->is_sandbox ? 'checked' : '' }} onchange="this.checked || this.form.append(Object.assign(document.createElement('input'),{type:'hidden',name:'is_sandbox',value:'0'})); this.form.submit()" class="accent-[#1fa55a]">
                                         {{ $p->is_sandbox ? 'SANDBOX' : 'LIVE' }}
                                     </label>
                                 </form>
                             </td>
                             <td class="px-5 py-3">
-                                <span class="rounded-full px-2 py-px text-[9px] font-extrabold uppercase {{ $p->is_active ? 'bg-accent-50 text-accent-600' : 'bg-slate-200 text-slate-500' }}">{{ $p->is_active ? 'enabled' : 'disabled' }}</span>
+                                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $p->is_active ? 'bg-accent-50 text-accent-600' : 'bg-slate-200 text-slate-500' }}">{{ $p->is_active ? 'enabled' : 'disabled' }}</span>
                             </td>
                             <td class="whitespace-nowrap px-5 py-3 text-right">
                                 <div class="flex justify-end gap-1.5">
-                                    <a href="{{ route('admin.providers.edit', $p) }}" class="rounded-lg bg-brand-800 px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-brand-900">Edit</a>
-                                    <a href="{{ route('admin.providers.mappings', $p) }}" class="rounded-lg bg-brand-50 px-2.5 py-1.5 text-[10px] font-bold text-brand-700 hover:bg-brand-100 dark:bg-brand-500/10 dark:text-brand-300">Plan IDs</a>
+                                    <a href="{{ route('admin.providers.edit', $p) }}" class="rounded-lg bg-brand-800 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-brand-900">Edit</a>
+                                    <a href="{{ route('admin.providers.mappings', $p) }}" class="rounded-lg bg-brand-50 px-2.5 py-1.5 text-[11px] font-bold text-brand-700 hover:bg-brand-100 dark:bg-brand-500/10 dark:text-brand-300">Plan IDs</a>
                                     <form method="POST" action="{{ route('admin.providers.test', $p) }}">@csrf
-                                        <button class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-[10px] font-bold text-slate-500 hover:bg-slate-200 dark:bg-slate-800">Test</button>
+                                        <button class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-slate-500 hover:bg-slate-200 dark:bg-slate-800">Test</button>
                                     </form>
                                     <form method="POST" action="{{ route('admin.providers.toggle', $p) }}">@csrf
-                                        <button class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-[10px] font-bold text-slate-500 hover:bg-slate-200 dark:bg-slate-800">{{ $p->is_active ? 'Disable' : 'Enable' }}</button>
+                                        <button class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-slate-500 hover:bg-slate-200 dark:bg-slate-800">{{ $p->is_active ? 'Disable' : 'Enable' }}</button>
                                     </form>
                                     <form method="POST" action="{{ route('admin.providers.delete', $p) }}" onsubmit="return confirm('Remove {{ $p->name }} and all its plan mappings?')">@csrf
-                                        <button class="rounded-lg bg-rose-50 px-2.5 py-1.5 text-[10px] font-bold text-rose-500 hover:bg-rose-100">Delete</button>
+                                        <button class="rounded-lg bg-rose-50 px-2.5 py-1.5 text-[11px] font-bold text-rose-500 hover:bg-rose-100">Delete</button>
                                     </form>
                                 </div>
                             </td>

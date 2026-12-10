@@ -8,7 +8,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-lg font-extrabold text-slate-800 dark:text-white">Notifications</h1>
-            <p class="text-xs text-slate-400">
+            <p class="text-xs text-[var(--color-body)]">
                 @if ($unreadCount > 0)
                     <span class="font-bold text-rose-500">{{ $unreadCount }} unread</span> ·
                 @endif
@@ -45,13 +45,13 @@
                                 <span class="h-2 w-2 shrink-0 rounded-full bg-rose-500"></span>
                             @endunless
                         </div>
-                        <p class="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{{ $n->body }}</p>
+                        <p class="mt-1 text-xs leading-relaxed text-slate-500 dark:text-[var(--color-body)]">{{ $n->body }}</p>
                         <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
-                            <p class="text-[10px] text-slate-400">{{ $n->created_at->diffForHumans() }}</p>
+                            <p class="text-[11px] text-[var(--color-body)]">{{ $n->created_at->diffForHumans() }}</p>
                             @unless ($isRead)
                                 <form method="POST" action="{{ route('notifications.read', $n) }}">
                                     @csrf
-                                    <button class="rounded-full border border-slate-200 px-3 py-1 text-[10px] font-bold text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Mark as read</button>
+                                    <button class="rounded-full border border-slate-200 px-3 py-1 text-[11px] font-bold text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Mark as read</button>
                                 </form>
                             @endunless
                         </div>
@@ -59,13 +59,11 @@
                 </div>
             </div>
         @empty
-            <div class="rounded-3xl border border-slate-200/70 bg-white p-10 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
-                <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-50 dark:bg-accent-500/10">
-                    <svg class="h-6 w-6 text-accent-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </span>
-                <p class="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">All caught up!</p>
-                <p class="mt-1 text-xs text-slate-400">New alerts from SwiftSub will appear here.</p>
-            </div>
+            <x-ui.empty-state title="All caught up!" description="New alerts from SwiftSub will appear here.">
+                <x-slot:icon>
+                    <svg class="h-6 w-6 text-[var(--color-primary)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </x-slot:icon>
+            </x-ui.empty-state>
         @endforelse
     </div>
 

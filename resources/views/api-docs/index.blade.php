@@ -64,7 +64,7 @@
             </div>
             <div class="mt-4 overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                    <thead class="text-[10px] uppercase text-slate-400"><tr><th class="py-2">Scenario</th><th>Outcome</th><th>HTTP</th><th>Webhook Event</th></tr></thead>
+                    <thead class="text-[11px] uppercase text-[var(--color-body)]"><tr><th class="py-2">Scenario</th><th>Outcome</th><th>HTTP</th><th>Webhook Event</th></tr></thead>
                     <tbody class="divide-y">
                         <tr><td class="py-2 font-mono">success</td><td>successful</td><td>200</td><td>transaction.successful</td></tr>
                         <tr><td class="py-2 font-mono">ineligible</td><td>ineligible_line</td><td>422</td><td>transaction.ineligible</td></tr>
@@ -90,7 +90,7 @@
             <h2 class="text-lg font-extrabold">POST /purchase — Buy service</h2>
             <div class="mt-3 grid gap-4 md:grid-cols-2">
                 <div>
-                    <p class="text-xs font-bold uppercase text-slate-400">Request</p>
+                    <p class="text-xs font-bold uppercase text-[var(--color-body)]">Request</p>
                     <div class="mt-2 rounded-2xl bg-slate-900 p-4 font-mono text-xs text-slate-300">
                         {<br>
                         &nbsp;&nbsp;"service_id": 12, // required<br>
@@ -109,7 +109,7 @@
                     <p class="mt-3 text-[11px] text-slate-500">Idempotency: send same Idempotency-Key or external_ref within 24h → original transaction returned, no new debit. Header X-Idempotent-Replayed: true on replay.</p>
                 </div>
                 <div>
-                    <p class="text-xs font-bold uppercase text-slate-400">Response (success)</p>
+                    <p class="text-xs font-bold uppercase text-[var(--color-body)]">Response (success)</p>
                     <div class="mt-2 rounded-2xl bg-slate-900 p-4 font-mono text-xs text-accent-300">
                         {<br>
                         &nbsp;&nbsp;"status": "success",<br>
@@ -212,7 +212,7 @@
             <p class="mt-2 text-sm text-slate-600">NotificationBotService classifies using deterministic PHP logic (NOT LLM).</p>
             <div class="mt-4 overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                    <thead class="text-[10px] uppercase text-slate-400"><tr><th class="py-2">Outcome</th><th>Customer Message</th><th>Admin Alert</th><th>Webhook</th></tr></thead>
+                    <thead class="text-[11px] uppercase text-[var(--color-body)]"><tr><th class="py-2">Outcome</th><th>Customer Message</th><th>Admin Alert</th><th>Webhook</th></tr></thead>
                     <tbody class="divide-y">
                         <tr><td class="py-2 font-bold text-accent-600">successful</td><td>Confirmation with amount, network, ref</td><td>Log only</td><td>transaction.successful</td></tr>
                         <tr><td class="py-2 font-bold text-amber-600">ineligible_line</td><td>Clear reason: number not eligible</td><td>Log</td><td>transaction.ineligible + INELIGIBLE_LINE</td></tr>
@@ -229,7 +229,7 @@
             <div class="mt-4 flex gap-2"><a href="{{ route('pricing') }}" class="rounded-xl bg-white px-4 py-2 text-xs font-bold text-brand-800">Get API Keys</a><a href="/" class="rounded-xl bg-white/10 px-4 py-2 text-xs font-bold">Back to home</a></div>
         </div>
 
-        <p class="mt-8 text-center text-xs text-slate-400">SwiftSub API v2 • Lagos, Nigeria • Built with Laravel • Docs generated from actual routes/controllers</p>
+        <p class="mt-8 text-center text-xs text-[var(--color-body)]">SwiftSub API v2 • Lagos, Nigeria • Built with Laravel • Docs generated from actual routes/controllers</p>
     </div>
 </main>
 </body>

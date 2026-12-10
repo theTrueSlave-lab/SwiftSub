@@ -6,7 +6,7 @@
 <div class="mx-auto max-w-4xl">
     <div class="mb-6">
         <h1 class="text-2xl font-extrabold text-slate-800 dark:text-white">Refer & Earn</h1>
-        <p class="text-sm text-slate-400">Invite friends, earn ₦90 instantly + 5% of their funding for 30 days</p>
+        <p class="text-sm text-[var(--color-body)]">Invite friends, earn ₦90 instantly + 5% of their funding for 30 days</p>
     </div>
 
     <!-- Referral Link Card -->
@@ -15,7 +15,7 @@
             <div>
                 <p class="text-xs font-bold uppercase tracking-wider text-amber-600">Your Referral Code</p>
                 <p class="mt-1 text-2xl font-extrabold tracking-wider text-slate-800 dark:text-white">{{ $stats['referral_code'] }}</p>
-                <p class="mt-2 text-xs text-slate-400">Share this link:</p>
+                <p class="mt-2 text-xs text-[var(--color-body)]">Share this link:</p>
                 <p class="mt-1 break-all rounded-xl bg-white px-3 py-2 text-xs font-bold text-brand-800 dark:bg-slate-800 dark:text-white border border-slate-200 dark:border-slate-700">{{ $stats['referral_link'] }}</p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -25,15 +25,15 @@
         </div>
         <div class="mt-4 grid grid-cols-3 gap-3">
             <div class="rounded-2xl bg-white p-4 text-center dark:bg-slate-800">
-                <p class="text-[10px] font-bold uppercase text-slate-400">Total Referred</p>
+                <p class="text-[11px] font-bold uppercase text-[var(--color-body)]">Total Referred</p>
                 <p class="mt-1 text-xl font-extrabold text-slate-800 dark:text-white">{{ $stats['total_referred'] }}</p>
             </div>
             <div class="rounded-2xl bg-white p-4 text-center dark:bg-slate-800">
-                <p class="text-[10px] font-bold uppercase text-slate-400">Total Earned</p>
+                <p class="text-[11px] font-bold uppercase text-[var(--color-body)]">Total Earned</p>
                 <p class="mt-1 text-xl font-extrabold text-green-600">₦{{ number_format($stats['total_earnings'], 2) }}</p>
             </div>
             <div class="rounded-2xl bg-white p-4 text-center dark:bg-slate-800">
-                <p class="text-[10px] font-bold uppercase text-slate-400">Pending 5% Bonus</p>
+                <p class="text-[11px] font-bold uppercase text-[var(--color-body)]">Pending 5% Bonus</p>
                 <p class="mt-1 text-xl font-extrabold text-amber-600">{{ $stats['pending_monthly'] }}</p>
             </div>
         </div>
@@ -47,21 +47,21 @@
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-800 text-xs font-bold text-white">1</span>
                 <div>
                     <p class="text-xs font-bold text-slate-800 dark:text-white">Share your link</p>
-                    <p class="text-[11px] text-slate-400">Your friend registers using your referral code/link</p>
+                    <p class="text-[11px] text-[var(--color-body)]">Your friend registers using your referral code/link</p>
                 </div>
             </div>
             <div class="flex gap-3">
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-500 text-xs font-bold text-white">2</span>
                 <div>
                     <p class="text-xs font-bold text-slate-800 dark:text-white">They fund wallet</p>
-                    <p class="text-[11px] text-slate-400">When they fund min ₦100, you get <span class="font-bold text-green-600">₦90 instantly</span></p>
+                    <p class="text-[11px] text-[var(--color-body)]">When they fund min ₦100, you get <span class="font-bold text-green-600">₦90 instantly</span></p>
                 </div>
             </div>
             <div class="flex gap-3">
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white">3</span>
                 <div>
                     <p class="text-xs font-bold text-slate-800 dark:text-white">Earn 5% monthly</p>
-                    <p class="text-[11px] text-slate-400">After 30 days, you get <span class="font-bold text-amber-600">5% of their total funding</span> in first 30 days</p>
+                    <p class="text-[11px] text-[var(--color-body)]">After 30 days, you get <span class="font-bold text-amber-600">5% of their total funding</span> in first 30 days</p>
                 </div>
             </div>
         </div>
@@ -71,7 +71,7 @@
     <div class="mt-6 rounded-3xl border border-slate-200/70 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
         <h2 class="text-sm font-extrabold text-slate-800 dark:text-white">Recent Earnings</h2>
         @if($stats['earnings']->isEmpty())
-            <p class="mt-4 text-center text-xs text-slate-400">No earnings yet — share your link to start earning!</p>
+            <p class="mt-4 text-center text-xs text-[var(--color-body)]">No earnings yet — share your link to start earning!</p>
         @else
             <div class="mt-4 space-y-2">
                 @foreach($stats['earnings'] as $earn)
@@ -80,7 +80,7 @@
                             <p class="text-xs font-bold text-slate-800 dark:text-white">
                                 @if($earn->type === 'signup_bonus') 🎉 ₦90 Signup Bonus @else 💰 5% Monthly Bonus @endif
                             </p>
-                            <p class="text-[11px] text-slate-400">{{ $earn->description }} • {{ $earn->created_at->diffForHumans() }}</p>
+                            <p class="text-[11px] text-[var(--color-body)]">{{ $earn->description }} • {{ $earn->created_at->diffForHumans() }}</p>
                         </div>
                         <p class="text-sm font-extrabold text-green-600">+₦{{ number_format($earn->amount, 2) }}</p>
                     </div>
@@ -93,12 +93,12 @@
     <div class="mt-6 rounded-3xl border border-slate-200/70 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
         <h2 class="text-sm font-extrabold text-slate-800 dark:text-white">People You Referred ({{ $stats['total_referred'] }})</h2>
         @if($stats['referrals']->isEmpty())
-            <p class="mt-4 text-center text-xs text-slate-400">You haven't referred anyone yet</p>
+            <p class="mt-4 text-center text-xs text-[var(--color-body)]">You haven't referred anyone yet</p>
         @else
             <div class="mt-4 overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead>
-                        <tr class="border-b border-slate-100 text-[10px] uppercase text-slate-400 dark:border-slate-800">
+                        <tr class="border-b border-slate-100 text-[11px] uppercase text-[var(--color-body)] dark:border-slate-800">
                             <th class="pb-2">User</th>
                             <th class="pb-2">Joined</th>
                             <th class="pb-2">₦90 Bonus</th>
@@ -109,13 +109,13 @@
                     <tbody>
                         @foreach($stats['referrals'] as $ref)
                             <tr class="border-b border-slate-50 dark:border-slate-800/50">
-                                <td class="py-3 font-bold text-slate-700 dark:text-slate-200">{{ $ref->referred->name ?? 'User #'.$ref->referred_id }}<br><span class="text-[10px] font-normal text-slate-400">{{ $ref->referred->email ?? '' }}</span></td>
+                                <td class="py-3 font-bold text-slate-700 dark:text-slate-200">{{ $ref->referred->name ?? 'User #'.$ref->referred_id }}<br><span class="text-[11px] font-normal text-[var(--color-body)]">{{ $ref->referred->email ?? '' }}</span></td>
                                 <td class="py-3 text-slate-500">{{ $ref->created_at->format('M d, Y') }}</td>
                                 <td class="py-3">
-                                    @if($ref->signup_bonus_credited) <span class="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-bold text-green-600">Paid</span> @else <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-600">Pending funding</span> @endif
+                                    @if($ref->signup_bonus_credited) <span class="rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-bold text-green-600">Paid</span> @else <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-600">Pending funding</span> @endif
                                 </td>
                                 <td class="py-3">
-                                    @if($ref->monthly_bonus_credited) <span class="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-bold text-green-600">₦{{ number_format($ref->monthly_bonus_amount, 0) }}</span> @else <span class="text-[10px] text-slate-400">Due {{ $ref->eligible_for_monthly_at?->diffForHumans() }}</span> @endif
+                                    @if($ref->monthly_bonus_credited) <span class="rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-bold text-green-600">₦{{ number_format($ref->monthly_bonus_amount, 0) }}</span> @else <span class="text-[11px] text-[var(--color-body)]">Due {{ $ref->eligible_for_monthly_at?->diffForHumans() }}</span> @endif
                                 </td>
                                 <td class="py-3 font-bold">₦{{ number_format($ref->total_funded_first_30_days, 2) }}</td>
                             </tr>

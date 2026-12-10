@@ -6,7 +6,7 @@
 <div class="mx-auto max-w-5xl">
     <div class="mb-5">
         <h1 class="text-xl font-extrabold text-slate-800 dark:text-white">Pricing &amp; API</h1>
-        <p class="text-xs text-slate-400">Live tariffs for all SwiftSub services. Reseller API v2 with webhooks & sandbox now available.</p>
+        <p class="text-xs text-[var(--color-body)]">Live tariffs for all SwiftSub services. Reseller API v2 with webhooks & sandbox now available.</p>
         @if (auth()->user()->tier_level >= 2)
             <p class="mt-1 text-xs font-bold text-accent-500">✦ Tier {{ auth()->user()->tier_level }} pricing active — your data prices below already include your tier discount.</p>
         @endif
@@ -26,7 +26,7 @@
                     </div>
                     <div class="ss-scroll max-h-72 overflow-y-auto">
                         <table class="w-full text-left text-sm">
-                            <thead class="sticky top-0 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:bg-slate-800/80">
+                            <thead class="sticky top-0 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)] dark:bg-slate-800/80">
                                 <tr>
                                     <th class="px-5 py-2.5">Plan / Provider</th>
                                     <th class="px-5 py-2.5">Category</th>
@@ -45,12 +45,12 @@
                                     @endphp
                                     <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
                                         <td class="px-5 py-2.5 font-bold text-slate-700 dark:text-slate-200">{{ $s->name }}</td>
-                                        <td class="px-5 py-2.5 text-xs text-slate-400">
+                                        <td class="px-5 py-2.5 text-xs text-[var(--color-body)]">
                                             {{ $s->network_or_provider }}{{ $s->type_or_subcategory ? ' · '.Illuminate\Support\Str::title(str_replace('_', ' ', $s->type_or_subcategory)) : '' }}
                                         </td>
                                         <td class="ss-num px-5 py-2.5 text-right font-extrabold text-accent-500">
                                             @if ($discounted)
-                                                <span class="mr-1.5 text-xs font-normal text-slate-400 line-through">₦{{ number_format($list, 2) }}</span>
+                                                <span class="mr-1.5 text-xs font-normal text-[var(--color-body)] line-through">₦{{ number_format($list, 2) }}</span>
                                             @endif
                                             ₦{{ number_format($price, 2) }}
                                         </td>
@@ -102,14 +102,14 @@
                 <div class="flex flex-wrap items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-xs">
                     <span class="font-bold">{{ $k->name }}</span>
                     <span class="ss-num text-accent-300">{{ $k->key_prefix }}</span>
-                    <span class="rounded-full px-2 py-0.5 text-[10px] font-bold {{ $k->is_sandbox ? 'bg-amber-400/20 text-amber-300' : 'bg-accent-500/20 text-accent-300' }}">{{ $k->is_sandbox ? 'SANDBOX' : 'LIVE' }}</span>
+                    <span class="rounded-full px-2 py-0.5 text-[11px] font-bold {{ $k->is_sandbox ? 'bg-amber-400/20 text-amber-300' : 'bg-accent-500/20 text-accent-300' }}">{{ $k->is_sandbox ? 'SANDBOX' : 'LIVE' }}</span>
                     <span class="text-brand-200">
                         {{ $k->revoked_at ? 'revoked '.$k->revoked_at->format('d M Y') : 'active · last used '.($k->last_used_at?->format('d M H:i') ?? 'never') }}
                     </span>
                     @unless ($k->revoked_at)
                         <form method="POST" action="{{ route('api-keys.revoke', $k) }}" class="ml-auto">
                             @csrf
-                            <button class="rounded-lg bg-rose-500/80 px-3 py-1.5 text-[10px] font-bold hover:bg-rose-500">Revoke</button>
+                            <button class="rounded-lg bg-rose-500/80 px-3 py-1.5 text-[11px] font-bold hover:bg-rose-500">Revoke</button>
                         </form>
                     @endunless
                 </div>

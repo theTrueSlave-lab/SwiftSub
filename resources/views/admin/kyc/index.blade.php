@@ -7,7 +7,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-lg font-extrabold text-slate-800 dark:text-white">Tier Upgrade Requests</h1>
-            <p class="text-xs text-slate-400">Users submit BVN/NIN → you approve or reject. Tier granted <b>only</b> on approval (Tier 3 = reseller API access).</p>
+            <p class="text-xs text-[var(--color-body)]">Users submit BVN/NIN → you approve or reject. Tier granted <b>only</b> on approval (Tier 3 = reseller API access).</p>
         </div>
         <form method="GET" class="flex gap-2">
             <select name="status" class="rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold shadow-card dark:bg-slate-900">
@@ -30,13 +30,12 @@
     @forelse ($requests as $r)
         <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
             <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded-full px-2 py-px text-[9px] font-extrabold uppercase
-                    {{ $r->status === 'pending' ? 'bg-amber-100 text-amber-600' : ($r->status === 'approved' ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500') }}">{{ $r->status }}</span>
+                <x-ui.status-pill :status="$r->status === 'approved' ? 'successful' : ($r->status === 'rejected' ? 'failed' : 'pending')" />
                 <p class="text-sm font-extrabold text-slate-800 dark:text-white">
                     {{ $r->user?->name }} → <span class="text-accent-500">TIER {{ $r->requested_tier }}</span>
-                    <span class="text-xs font-normal text-slate-400">via {{ $r->identity_type }} ({{ $r->provider }})</span>
+                    <span class="text-xs font-normal text-[var(--color-body)]">via {{ $r->identity_type }} ({{ $r->provider }})</span>
                 </p>
-                <span class="ml-auto text-[10px] text-slate-400">#{{ $r->id }} · {{ $r->created_at->format('d M Y, H:i') }}</span>
+                <span class="ml-auto text-[11px] text-[var(--color-body)]">#{{ $r->id }} · {{ $r->created_at->format('d M Y, H:i') }}</span>
             </div>
 
             <div class="mt-2 grid gap-1 text-xs text-slate-500 sm:grid-cols-3 dark:text-slate-300">

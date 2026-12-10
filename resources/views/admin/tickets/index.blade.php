@@ -7,7 +7,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-lg font-extrabold text-slate-800 dark:text-white">Support Tickets</h1>
-            <p class="text-xs text-slate-400">Disputes &amp; enquiries — reply, then close when resolved.</p>
+            <p class="text-xs text-[var(--color-body)]">Disputes &amp; enquiries — reply, then close when resolved.</p>
         </div>
         <form method="GET" class="flex gap-2">
             <select name="status" class="rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold shadow-card dark:bg-slate-900">
@@ -29,12 +29,9 @@
     @foreach ($tickets as $t)
         <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
             <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded-full px-2 py-px text-[9px] font-extrabold uppercase
-                    {{ $t->status === 'open' ? 'bg-amber-100 text-amber-600' : ($t->status === 'answered' ? 'bg-accent-50 text-accent-600' : 'bg-slate-200 text-slate-500') }}">
-                    {{ $t->status }}
-                </span>
+                <x-ui.status-pill :status="$t->status === 'answered' ? 'successful' : ($t->status === 'closed' ? 'refunded' : 'pending')" />
                 <p class="text-sm font-extrabold text-slate-800 dark:text-white">{{ $t->subject }}</p>
-                <span class="ml-auto text-[10px] text-slate-400">#{{ $t->id }} · {{ $t->created_at->format('d M Y, H:i') }}</span>
+                <span class="ml-auto text-[11px] text-[var(--color-body)]">#{{ $t->id }} · {{ $t->created_at->format('d M Y, H:i') }}</span>
             </div>
 
             <div class="mt-2 grid gap-2 text-xs sm:grid-cols-3">

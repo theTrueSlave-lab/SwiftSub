@@ -107,6 +107,11 @@ html.dark {
         font-variant-numeric: tabular-nums;
     }
 
+    /* Alpine: hide elements until the component initialises. */
+    [x-cloak] {
+        display: none !important;
+    }
+
     /* Badges/captions never smaller than 11px. */
     .ss-badge,
     .ss-caption {

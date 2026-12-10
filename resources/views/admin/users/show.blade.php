@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="space-y-5">
-    <a href="{{ route('admin.users.index') }}" class="text-xs font-bold text-slate-400 hover:text-brand-700 dark:hover:text-white">← All users</a>
+    <a href="{{ route('admin.users.index') }}" class="text-xs font-bold text-[var(--color-body)] hover:text-brand-700 dark:hover:text-white">← All users</a>
 
     <!-- Profile + wallet -->
     <div class="grid gap-4 lg:grid-cols-3">
@@ -15,20 +15,20 @@
                 </span>
                 <div class="min-w-0 flex-1">
                     <p class="truncate text-base font-extrabold text-slate-800 dark:text-white">{{ $user->name }}</p>
-                    <p class="truncate text-xs text-slate-400">{{ $user->email }} · {{ $user->phone }}</p>
+                    <p class="truncate text-xs text-[var(--color-body)]">{{ $user->email }} · {{ $user->phone }}</p>
                     <div class="mt-1.5 flex flex-wrap items-center gap-2">
-                        <span class="rounded bg-brand-800 px-1.5 py-px text-[9px] font-extrabold text-white">TIER {{ $user->tier_level }}</span>
-                        <span class="rounded-full px-2 py-px text-[9px] font-extrabold uppercase {{ $user->is_active ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }}">{{ $user->is_active ? 'active' : 'disabled' }}</span>
+                        <span class="rounded bg-brand-800 px-1.5 py-px text-[11px] font-extrabold text-white">TIER {{ $user->tier_level }}</span>
+                        <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $user->is_active ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }}">{{ $user->is_active ? 'active' : 'disabled' }}</span>
                         @unless ($user->hasVerifiedEmail())
-                            <span class="rounded-full bg-amber-100 px-2 py-px text-[9px] font-extrabold uppercase text-amber-600">email unverified</span>
+                            <span class="rounded-full bg-amber-100 px-2 py-px text-[11px] font-extrabold uppercase text-amber-600">email unverified</span>
                         @endunless
-                        <span class="text-[10px] text-slate-400">Joined {{ $user->created_at->format('d M Y') }}</span>
+                        <span class="text-[11px] text-[var(--color-body)]">Joined {{ $user->created_at->format('d M Y') }}</span>
                     </div>
                 </div>
                 <div class="text-right">
-                    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Main wallet</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)]">Main wallet</p>
                     <p class="ss-num text-2xl font-extrabold text-accent-500">₦{{ number_format((float) ($user->wallet?->main_balance ?? 0), 2) }}</p>
-                    <p class="ss-num text-[10px] text-slate-400">Earnings ₦{{ number_format((float) ($user->wallet?->earning_balance ?? 0), 2) }} · v{{ $user->wallet?->version ?? 0 }}</p>
+                    <p class="ss-num text-[11px] text-[var(--color-body)]">Earnings ₦{{ number_format((float) ($user->wallet?->earning_balance ?? 0), 2) }} · v{{ $user->wallet?->version ?? 0 }}</p>
                 </div>
             </div>
 
@@ -62,7 +62,7 @@
         <!-- Adjust wallet -->
         <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
             <p class="text-sm font-extrabold text-slate-800 dark:text-white">Adjust wallet</p>
-            <p class="text-[11px] text-slate-400">Locks the wallet row, writes an immutable ledger entry + adjustment transaction.</p>
+            <p class="text-[11px] text-[var(--color-body)]">Locks the wallet row, writes an immutable ledger entry + adjustment transaction.</p>
             <form method="POST" action="{{ route('admin.users.wallet', $user) }}" class="mt-3 space-y-3">
                 @csrf
                 <div class="grid grid-cols-2 gap-2">
@@ -126,13 +126,13 @@
                         <span class="text-base">{{ ['deposit' => '💰', 'data' => '📶', 'airtime' => '📱', 'cable' => '📺', 'electricity' => '⚡', 'education' => '🎓', 'adjustment' => '🛠️'][$tx->service_type] ?? '🧾' }}</span>
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-bold capitalize text-slate-700 dark:text-slate-200">{{ $tx->service_type }}</p>
-                            <p class="ss-num text-[10px] text-slate-400">{{ $tx->reference }} · {{ $tx->created_at->format('d M H:i') }}</p>
+                            <p class="ss-num text-[11px] text-[var(--color-body)]">{{ $tx->reference }} · {{ $tx->created_at->format('d M H:i') }}</p>
                         </div>
                         <p class="ss-num text-xs font-extrabold text-slate-700 dark:text-slate-200">₦{{ number_format((float) $tx->amount, 2) }}</p>
-                        <span class="text-[9px] font-extrabold uppercase {{ $tx->status === 'successful' ? 'text-accent-500' : ($tx->status === 'pending' ? 'text-amber-500' : 'text-rose-500') }}">{{ $tx->status }}</span>
+                        <x-ui.status-pill :status="$tx->status" />
                     </a>
                 @empty
-                    <p class="py-8 text-center text-sm text-slate-400">No transactions.</p>
+                    <p class="py-8 text-center text-sm text-[var(--color-body)]">No transactions.</p>
                 @endforelse
             </div>
         </div>
@@ -143,20 +143,20 @@
         <p class="border-b border-slate-100 px-5 py-3.5 text-sm font-extrabold text-slate-800 dark:border-slate-800 dark:text-white">Wallet ledger (immutable)</p>
         <div class="ss-scroll overflow-x-auto">
             <table class="w-full min-w-[680px] text-left text-xs">
-                <thead class="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:bg-slate-800/80">
+                <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)] dark:bg-slate-800/80">
                     <tr><th class="px-5 py-2.5">Type</th><th class="px-5 py-2.5">Amount</th><th class="px-5 py-2.5">Before → After</th><th class="px-5 py-2.5">Description</th><th class="px-5 py-2.5">Date</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     @forelse ($ledger as $e)
                         <tr>
-                            <td class="px-5 py-2.5"><span class="rounded px-2 py-px text-[9px] font-extrabold uppercase {{ $e->type === 'credit' ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }}">{{ $e->type }}</span></td>
+                            <td class="px-5 py-2.5"><span class="rounded px-2 py-px text-[11px] font-extrabold uppercase {{ $e->type === 'credit' ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }}">{{ $e->type }}</span></td>
                             <td class="ss-num px-5 py-2.5 font-extrabold">₦{{ number_format((float) $e->amount, 2) }}</td>
-                            <td class="ss-num px-5 py-2.5 text-slate-400">₦{{ number_format((float) $e->balance_before, 2) }} → ₦{{ number_format((float) $e->balance_after, 2) }}</td>
+                            <td class="ss-num px-5 py-2.5 text-[var(--color-body)]">₦{{ number_format((float) $e->balance_before, 2) }} → ₦{{ number_format((float) $e->balance_after, 2) }}</td>
                             <td class="px-5 py-2.5 text-slate-500 dark:text-slate-300">{{ $e->description }}</td>
-                            <td class="px-5 py-2.5 text-slate-400">{{ $e->created_at->format('d M H:i') }}</td>
+                            <td class="px-5 py-2.5 text-[var(--color-body)]">{{ $e->created_at->format('d M H:i') }}</td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="px-5 py-8 text-center text-slate-400">No ledger entries.</td></tr>
+                        <tr><td colspan="5" class="px-5 py-8 text-center text-[var(--color-body)]">No ledger entries.</td></tr>
                     @endforelse
                 </tbody>
             </table>

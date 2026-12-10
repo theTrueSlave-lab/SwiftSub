@@ -70,19 +70,6 @@ class DatabaseSeeder extends Seeder
             ],
         );
 
-        // ── Monnify gateway row: visible in admin, OFF + sandbox by default —
-        //    configure keys then enable deliberately; PaymentPoint untouched. ──
-        \App\Models\PaymentGateway::updateOrCreate(
-            ['slug' => 'monnify'],
-            [
-                'name'       => 'Monnify',
-                'base_url'   => 'https://sandbox.monnify.com',
-                'priority'   => 5,
-                'is_active'  => false,
-                'is_sandbox' => true,
-            ],
-        );
-
         // ── Platform settings (WhatsApp support lines) ─────────────────
         \App\Models\Setting::updateOrCreate(['key' => 'whatsapp_numbers'], ['value' => ['07048773865']]);
         \App\Models\Setting::updateOrCreate(['key' => 'whatsapp_agent'],   ['value' => 'Bilal']);

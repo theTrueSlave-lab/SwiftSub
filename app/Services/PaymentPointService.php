@@ -397,40 +397,6 @@ class PaymentPointService
 
     /* ── Card checkout ─────────────────────────────────────────── */
 
-    public function initializeCardDeposit(User $user, float $amount): array
-    {
-        $reference = 'PP-CARD-'.strtoupper(Str::random(12));
-
-        $deposit = \App\Models\PendingDeposit::create([
-            'user_id'         => $user->id,
-            'reference'       => $reference,
-            'gateway_slug'    => 'paymentpoint',
-            'expected_amount' => Money::fromKobo(Money::toKobo($amount)),
-            'status'          => \App\Models\PendingDeposit::STATUS_PENDING,
-            'expires_at'      => now()->addMinutes(30),
-        ]);
-
-        if ($this->isSandbox()) {
-            return [route('wallet.fund.card.sandbox', ['reference' => $reference]), $deposit];
-        }
-
-        $creds = $this->credentials();
-
-        $response = $this->client($creds['base_url'])
-            ->withToken($creds['secret_key'])
-            ->withHeader('api-key', $creds['api_key'])
-            ->post('/api/v1/checkout/initiate', [
-                'reference' => $reference,
-                'amount'    => $amount,
-                'email'     => $user->email,
-                'currency'  => 'NGN',
-            ])
-            ->throw()
-            ->json();
-
-        return [(string) ($response['checkoutUrl'] ?? $response['data']['checkoutUrl'] ?? ''), $deposit];
-    }
-
     /* ── Webhook signature ─────────────────────────────────────── */
 
     /**

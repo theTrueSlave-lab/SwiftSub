@@ -10,9 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Manage payment gateways. PaymentPoint and Monnify have REAL drivers
- * (DVA provisioning, card checkout, webhook verification, disbursements);
- * PaymentPoint = PRIMARY collection, Monnify = secondary collection + disbursement for vendor auto-funding.
+ * Manage payment gateways. PaymentPoint is the sole REAL driver
+ * (DVA provisioning, webhook verification, disbursements).
  */
 class PaymentGatewayController extends Controller
 {
@@ -94,32 +93,24 @@ class PaymentGatewayController extends Controller
 
     public function test(PaymentGateway $gateway): RedirectResponse
     {
-        // Dispatch to the gateway's OWN driver — never assume PaymentPoint
-        $result = match ($gateway->slug) {
-            'monnify' => app(\App\Services\MonnifyService::class)->testConnection($gateway),
-            default   => $this->paymentPoint->testConnection(),   // paymentpoint + driver-less rows
-        };
+        // PaymentPoint is the sole payment gateway driver.
+        $result = $this->paymentPoint->testConnection();
 
         return back()->with($result['ok'] ? 'admin.success' : 'admin.error',
             "{$gateway->name} test: {$result['message']}");
     }
 
-    /** Provision dedicated virtual accounts for EVERY active driver (PaymentPoint + Monnify) */
+    /** Provision dedicated virtual accounts for the active driver (PaymentPoint). */
     public function provision(): RedirectResponse
     {
         $ppResult = $this->paymentPoint->provisionMissingVirtualAccounts();
-        $monnifyResult = app(\App\Services\MonnifyService::class)->provisionMissingVirtualAccounts();
 
-        $totalCreated = $ppResult['created'] + $monnifyResult['created'];
-        $totalFailed = $ppResult['failed'] + $monnifyResult['failed'];
-        $errors = array_merge($ppResult['errors'], $monnifyResult['errors']);
-
-        $message = "Provisioning finished — PP: {$ppResult['created']} created/{$ppResult['failed']} failed | Monnify: {$monnifyResult['created']} created/{$monnifyResult['failed']} failed | Total: {$totalCreated} created.";
-        if ($errors !== []) {
-            $message .= ' First error: '.$errors[0];
+        $message = "Provisioning finished — PaymentPoint: {$ppResult['created']} created/{$ppResult['failed']} failed.";
+        if ($ppResult['errors'] !== []) {
+            $message .= ' First error: '.$ppResult['errors'][0];
         }
 
-        return back()->with($totalFailed === 0 ? 'admin.success' : 'admin.error', $message);
+        return back()->with($ppResult['failed'] === 0 ? 'admin.success' : 'admin.error', $message);
     }
 
     public function destroy(PaymentGateway $gateway): RedirectResponse

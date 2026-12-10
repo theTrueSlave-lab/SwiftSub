@@ -20,7 +20,7 @@
                 @endforeach
             </select>
             <input name="amount" type="number" step="0.01" required placeholder="Amount" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs dark:bg-slate-800">
-            <input name="provider" placeholder="Provider (e.g. monnify, hosting)" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs dark:bg-slate-800">
+            <input name="provider" placeholder="Provider (e.g. paymentpoint, hosting)" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs dark:bg-slate-800">
             <input name="expense_date" type="date" required value="{{ now()->format('Y-m-d') }}" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs dark:bg-slate-800">
             <input name="note" placeholder="Note" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs dark:bg-slate-800">
             <div class="sm:col-span-5"><button class="rounded-xl bg-brand-800 px-6 py-2.5 text-xs font-bold text-white">Add Expense</button></div>

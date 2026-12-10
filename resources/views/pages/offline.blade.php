@@ -57,7 +57,7 @@
 </head>
 <body>
     <div class="card">
-        <img class="logo" src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub">
+        <img class="logo" src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub" width="72" height="72">
         <span class="tag">No connection</span>
         <h1>You're offline</h1>
         <p>SwiftSub can't reach the network right now, so pages can't be loaded and purchases can't be made.</p>

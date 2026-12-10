@@ -20,7 +20,7 @@ p{color:#6B7280;line-height:1.6;margin:0 0 18px}
 </head>
 <body>
 <div class="card">
-<img class="logo" src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub">
+<img class="logo" src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub" width="64" height="64">
 <h1>Download SwiftSub</h1>
 <p>SwiftSub is a PWA — you can install it instantly without Play Store. On Android Chrome, tap <b>⋮ Menu → Add to Home screen → Install</b>. iOS Safari: Share → Add to Home Screen.</p>
 <a class="btn" href="/" >← Back to Home</a>

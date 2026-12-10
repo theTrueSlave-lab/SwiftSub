@@ -84,9 +84,6 @@ class CatalogSeeder extends Seeder
         PaymentGateway::updateOrCreate(['slug' => 'paymentpoint'],
             ['name' => 'PaymentPoint', 'base_url' => 'https://api.paymentpoint.co',
                 'priority' => 10, 'is_active' => true, 'is_sandbox' => true]);
-        PaymentGateway::updateOrCreate(['slug' => 'monnify'],
-            ['name' => 'Monnify', 'base_url' => 'https://sandbox.monnify.com',
-                'priority' => 5, 'is_active' => false, 'is_sandbox' => true]);
 
         // ── Platform settings ──
         \App\Models\Setting::updateOrCreate(['key' => 'whatsapp_numbers'], ['value' => ['07048773865']]);

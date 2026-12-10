@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Model;
 class PaymentGateway extends Model
 {
     /** Slugs backed by a REAL driver service (DVA + checkout + webhook). */
-    public const DRIVER_SLUGS = ['paymentpoint', 'monnify'];
+    public const DRIVER_SLUGS = ['paymentpoint'];
 
     protected $fillable = [
         'name', 'slug', 'base_url', 'api_key', 'secret_key', 'webhook_secret',

@@ -12,7 +12,7 @@
 
 @if ($file)
     <img src="{{ asset('images/brands/'.$file) }}" alt="{{ strtoupper($brand) }} logo"
-         title="{{ $title ?? strtoupper($brand) }}" loading="lazy"
+         title="{{ $title ?? strtoupper($brand) }}" loading="lazy" width="24" height="24"
          {{ $attributes->merge(['class' => $class.' object-contain']) }}>
 @else
     <span {{ $attributes->merge(['class' => $class.' flex items-center justify-center rounded-md bg-slate-100 text-[8px] font-extrabold text-slate-400 dark:bg-slate-800']) }}

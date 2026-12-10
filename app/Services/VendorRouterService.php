@@ -17,7 +17,7 @@ use Throwable;
  * mapped provider_service_code for the requested internal Service.
  *
  * LIVE WALLET MODE (2026-09-20):
- * - All auto-funding logic REMOVED (no Monnify disbursement, no ProviderFundingAccount)
+ * - All auto-funding logic REMOVED (no gateway disbursement, no ProviderFundingAccount)
  * - After each successful purchase, vendor API response is scanned for wallet/balance
  *   (e.g. data.balance, balance, wallet, wallet_balance) and stored live.
  * - Admin → Live Balances shows current wallet per provider, updated after each sale

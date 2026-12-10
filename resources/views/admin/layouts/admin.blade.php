@@ -17,15 +17,10 @@
             } catch (e) { /* storage blocked (sandboxed preview) — light mode */ }
         })();
     </script>
-    <link rel="stylesheet" href="{{ asset('css/tailwind.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>[x-cloak]{display:none!important}</style>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
-{{-- app.js before alpine.min.js — see note in layouts/app.blade.php --}}
-<script defer src="{{ asset('js/app.js').'?v='.filemtime(public_path('js/app.js')) }}"></script>
-<script defer src="{{ asset('js/alpine.min.js') }}"></script>
-
 <div class="mx-auto flex min-h-screen w-full max-w-[1500px]">
 
     <!-- ── Admin sidebar (desktop: persistent · mobile: slide-in drawer) ── -->
@@ -39,7 +34,7 @@
     >
         <div class="flex h-full flex-col bg-white dark:bg-slate-900 lg:border-r lg:border-slate-200/70 lg:dark:border-slate-800">
             <div class="flex h-16 shrink-0 items-center gap-2.5 border-b border-slate-100 px-5 dark:border-slate-800">
-                <img src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub" class="h-9 w-9 rounded-xl object-cover">
+                <img src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub" width="36" height="36" class="h-9 w-9 rounded-xl object-cover">
                 <div class="leading-tight">
                     <p class="text-base font-extrabold text-brand-800 dark:text-white">SwiftSub</p>
                     <p class="text-[10px] font-bold uppercase tracking-widest text-accent-500">Admin Console</p>

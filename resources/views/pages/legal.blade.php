@@ -7,14 +7,13 @@
     <link rel="icon" type="image/png" href="{{ asset('images/favicon-64.png') }}">
     @include('../partials.pwa')
     <script>(function(){try{var t=localStorage.getItem('swiftsub-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
-    <link rel="stylesheet" href="{{ asset('css/tailwind.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-100 font-sans antialiased dark:bg-slate-950">
     <div class="mx-auto max-w-3xl px-4 py-8">
         <div class="mb-6 flex items-center justify-between">
             <a href="{{ route('login') }}" class="flex items-center gap-2.5">
-                <img src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub" class="h-9 w-9 rounded-xl object-cover">
+                <img src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub" width="36" height="36" class="h-9 w-9 rounded-xl object-cover">
                 <span class="text-lg font-extrabold tracking-tight text-brand-800 dark:text-white">SwiftSub</span>
             </a>
             @auth

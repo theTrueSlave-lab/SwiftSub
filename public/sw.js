@@ -13,14 +13,14 @@
    Bump VERSION when changing the pre-cached shell to invalidate.
    ═══════════════════════════════════════════════════════════════════ */
 
-const VERSION = 'swiftsub-v1';
+const VERSION = 'swiftsub-v2';
 const ASSETS_CACHE = VERSION + '-assets';
 const PAGES_CACHE = VERSION + '-pages';
 
 const APP_SHELL = [
     // NOTE: cache.addAll is all-or-nothing — every URL here must exist,
     // or the whole service worker fails to install.
-    '/',              // (guests: 302 → /login, fetch follows, stores login HTML)
+    '/',              // public landing page (guests are not redirected)
     '/login',
     '/register',
     '/forgot-password',
@@ -28,10 +28,6 @@ const APP_SHELL = [
     '/terms',
     '/privacy',
     '/manifest.webmanifest',
-    '/css/tailwind.css',
-    '/css/app.css',
-    '/js/app.js',
-    '/js/alpine.min.js',
     '/images/logo.jpeg',
     '/images/favicon-64.png',
     '/icons/icon-192.png',
@@ -91,6 +87,7 @@ self.addEventListener('fetch', (event) => {
 
     // ── Static assets: stale-while-revalidate ──
     const isStatic =
+        url.pathname.startsWith('/build/') ||   // hashed Vite assets
         url.pathname.startsWith('/css/') ||
         url.pathname.startsWith('/js/') ||
         url.pathname.startsWith('/images/') ||

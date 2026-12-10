@@ -34,7 +34,7 @@ class PwaTest extends TestCase
         $this->assertFileExists($path);
 
         $sw = (string) file_get_contents($path);
-        $this->assertStringContainsString('swiftsub-v1', $sw);
+        $this->assertStringContainsString('swiftsub-v2', $sw);
         // GET-only: the worker must never intercept POSTs (purchases, funding, webhooks)
         $this->assertStringContainsString("request.method !== 'GET'", $sw);
     }
@@ -67,8 +67,8 @@ class PwaTest extends TestCase
     {
         // everything the worker pre-caches must exist (or be a routed page)
         $staticShell = [
-            'manifest.webmanifest', 'sw.js', 'css/tailwind.css', 'css/app.css',
-            'js/app.js', 'js/alpine.min.js', 'images/logo.jpeg', 'images/favicon-64.png',
+            'manifest.webmanifest', 'sw.js', 'build/manifest.json',
+            'images/logo.jpeg', 'images/favicon-64.png',
             'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
             'icons/apple-touch-icon.png',
         ];

@@ -16,21 +16,12 @@ class DashboardController extends Controller
         $wallet = $user->wallet;
 
         // If the user has no dedicated virtual account yet (e.g. gateway keys
-        // were only just configured by an admin), try provisioning now - both PP and Monnify
+        // were only just configured by an admin), try provisioning now.
         if (! $user->primaryVirtualAccount()->exists()) {
-            try { 
-                $paymentPoint->ensureVirtualAccount($user); 
-            } catch (\Throwable $e) { 
-                \Illuminate\Support\Facades\Log::warning('Dashboard PP DVA retry failed: '.$e->getMessage(), ['user_id' => $user->id]);
-            }
-        }
-        // Also ensure Monnify VA exists as fallback
-        $hasAnyVA = $user->virtualAccounts()->exists();
-        if (!$hasAnyVA) {
             try {
-                app(\App\Services\MonnifyService::class)->ensureVirtualAccount($user);
+                $paymentPoint->ensureVirtualAccount($user);
             } catch (\Throwable $e) {
-                \Illuminate\Support\Facades\Log::warning('Dashboard Monnify DVA retry failed: '.$e->getMessage(), ['user_id' => $user->id]);
+                \Illuminate\Support\Facades\Log::warning('Dashboard PP DVA retry failed: '.$e->getMessage(), ['user_id' => $user->id]);
             }
         }
 

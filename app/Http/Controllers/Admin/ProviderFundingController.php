@@ -12,7 +12,7 @@ use Illuminate\View\View;
 /**
  * Live Provider Balances (replaces Vendor Auto-Funding)
  *
- * - No auto-funding, no ProviderFundingAccount, no Monnify disbursement
+ * - No auto-funding, no ProviderFundingAccount, no gateway disbursement
  * - Shows live wallet balance extracted from vendor API response after each purchase
  * - Balance is stored in api_providers.wallet_balance + cache provider_live_balance_{id}
  * - Manual Refresh probes /user/ endpoint (Token-VTU) or generic /balance

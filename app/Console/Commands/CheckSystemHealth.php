@@ -103,7 +103,7 @@ final class CheckSystemHealth extends Command
                 ->count();
 
             if ($stuckDeposits >= $paymentThreshold) {
-                $tracker->reportPaymentWebhookFailure('PaymentPoint/Monnify', $stuckDeposits, "{$stuckDeposits} pending_deposits stuck >10m — gateway webhooks may be failing");
+                $tracker->reportPaymentWebhookFailure('PaymentPoint', $stuckDeposits, "{$stuckDeposits} pending_deposits stuck >10m — gateway webhooks may be failing");
                 $this->warn("Payment webhooks: {$stuckDeposits} stuck deposits");
                 $issues++;
             } else {

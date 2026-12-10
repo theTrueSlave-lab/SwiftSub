@@ -79,7 +79,7 @@ class ReferralService
 
     /**
      * Credit N90 signup bonus when referred user funds first time
-     * Called from PaymentPoint/Monnify webhooks after successful funding
+     * Called from the PaymentPoint webhook after successful funding
      */
     public function creditSignupBonusIfEligible(User $referredUser, float $fundedAmount): ?ReferralEarning
     {

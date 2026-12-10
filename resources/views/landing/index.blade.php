@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
 :root{
   box-sizing:border-box;
@@ -417,8 +418,7 @@ $waFloatingMessage = $waSettings->whatsappFloatingMessage();
     </button>
 </div>
 @endif
-<script defer src="{{ asset('js/app.js') }}"></script>
-<script defer src="{{ asset('js/alpine.min.js') }}"></script>
+
 
 </body>
 </html>

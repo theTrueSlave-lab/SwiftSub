@@ -126,17 +126,11 @@ class AuthController extends Controller
             return $user;
         });
 
-        // Automated DVA provisioning on registration (KYC tier 1) - try PaymentPoint + Monnify
+        // Automated DVA provisioning on registration (KYC tier 1).
         try {
             $this->paymentPoint->ensureVirtualAccount($user);
         } catch (\Throwable $e) {
             Log::warning('PaymentPoint DVA provisioning deferred: '.$e->getMessage(), ['user_id' => $user->id, 'trace' => $e->getTraceAsString()]);
-        }
-        // Also provision Monnify as secondary rail (if active)
-        try {
-            app(\App\Services\MonnifyService::class)->ensureVirtualAccount($user);
-        } catch (\Throwable $e) {
-            Log::warning('Monnify DVA provisioning deferred: '.$e->getMessage(), ['user_id' => $user->id]);
         }
 
         // Send the verification email — never block registration on mail

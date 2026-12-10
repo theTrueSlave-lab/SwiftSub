@@ -177,7 +177,7 @@ class FinanceLedgerTest extends TestCase
             gatewayReference: 'FEE-TEST-' . uniqid(),
             amount: 1000,
             description: 'Test deposit with fee',
-            provider: 'monnify',
+            provider: 'paymentpoint',
             meta: ['fee' => 50, 'channel' => 'card']
         );
 

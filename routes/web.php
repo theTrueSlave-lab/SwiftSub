@@ -44,9 +44,6 @@ Route::get('/download/SwiftSub.apk', function () {
 Route::post('/webhook/paymentpoint', PaymentPointWebhookController::class)
     ->name('webhook.paymentpoint');
 
-Route::post('/webhook/monnify', \App\Http\Controllers\MonnifyWebhookController::class)
-    ->name('webhook.monnify');
-
 //  Guest: authentication + WebAuthn fingerprint 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->middleware('nocache')->name('login');
@@ -95,9 +92,6 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/home', fn () => redirect()->route('dashboard'))->name('home');
     Route::get('/wallet/fund', [WalletController::class, 'fund'])->middleware('verified')->name('wallet.fund');
-    Route::post('/wallet/fund/card/{gateway?}', [WalletController::class, 'fundWithCard'])->middleware('verified')->name('wallet.fund.card');
-    Route::get('/wallet/fund/card/sandbox/{reference}', [WalletController::class, 'sandboxCheckout'])
-        ->name('wallet.fund.card.sandbox');
 
     // WebAuthn fingerprint management (authenticated)
     Route::get('/profile/webauthn', [\App\Http\Controllers\WebAuthnController::class, 'index'])->name('profile.webauthn');
@@ -261,7 +255,7 @@ Route::middleware(['auth', 'active', 'admin'])
         Route::post('/tickets/{ticket}/close', [Admin\TicketController::class, 'close'])->name('tickets.close');
 
         // Finance Tracking - Ledger, Profit, Expenses, Reconciliation
-        Route::get('/finance', [Admin\FinanceController::class, 'index'])->name('finance.dashboard');
+        Route::get('/finance', [Admin\FinanceController::class, 'index'])->name('finance.index');
         Route::get('/finance/dashboard', [Admin\FinanceController::class, 'index'])->name('finance.dashboard');
 
         Route::get('/expenses', [Admin\ExpenseController::class, 'index'])->name('expenses.index');

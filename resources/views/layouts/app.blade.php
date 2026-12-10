@@ -20,24 +20,12 @@
             } catch (e) { /* storage blocked (sandboxed preview) — light mode */ }
         })();
     </script>
-    <link rel="stylesheet" href="{{ asset('css/tailwind.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>[x-cloak]{display:none!important}</style>
 
     @stack('styles')
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
-
-<!-- ══ ALPINE (defer, before app.js) ══ -->
-{{-- app.js MUST load BEFORE alpine.min.js: Alpine's CDN build self-boots via
-     queueMicrotask the moment its own script executes — if it ran first, the
-     alpine:init event fires before this app's listener exists, and no stores/
-     components ever register (stuck-open sidebar, dead toggles). --}}
-{{-- ?v=filemtime — cache-buster: the URL changes whenever app.js is replaced,
-     so every visitor (including phones holding a cached copy from before a
-     deploy) immediately downloads the new file instead of the stale one. --}}
-<script defer src="{{ asset('js/app.js').'?v='.(file_exists(public_path('js/app.js')) ? filemtime(public_path('js/app.js')) : time()) }}"></script>
-<script defer src="{{ asset('js/alpine.min.js') }}"></script>
 
 <div class="mx-auto flex min-h-screen w-full max-w-[1400px]">
 
@@ -54,7 +42,7 @@
 
             <!-- Brand -->
             <div class="flex h-16 shrink-0 items-center gap-2.5 border-b border-slate-100 px-5 dark:border-slate-800">
-                <img src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub logo"
+                <img src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub logo" width="36" height="36"
                      class="h-9 w-9 rounded-xl object-cover ring-1 ring-brand-800/10">
                 <div class="leading-tight">
                     <p class="text-lg font-extrabold tracking-tight text-brand-800 dark:text-white">SwiftSub</p>

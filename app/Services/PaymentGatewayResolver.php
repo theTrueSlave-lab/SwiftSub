@@ -19,7 +19,6 @@ class PaymentGatewayResolver
     {
         return [
             'paymentpoint' => app(PaymentPointService::class),
-            'monnify'      => app(MonnifyService::class),
         ];
     }
 
@@ -44,7 +43,7 @@ class PaymentGatewayResolver
                 'gateway' => $gateway,
                 'service' => $this->service($gateway->slug),
                 'va'      => VirtualAccount::where('user_id', $user->id)
-                    ->where('provider', $gateway->slug === 'monnify' ? 'monnify' : 'paymentpoint')
+                    ->where('provider', 'paymentpoint')
                     ->latest()
                     ->first(),
             ])

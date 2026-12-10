@@ -16,13 +16,13 @@
             } catch (e) {}
         })();
     </script>
-    <link rel="stylesheet" href="{{ asset('css/tailwind.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-100 font-sans antialiased dark:bg-slate-950">
     <div class="flex min-h-screen items-center justify-center p-4">
         <div class="w-full max-w-sm">
             <div class="mb-6 flex flex-col items-center gap-3">
-                <img src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub" class="h-16 w-16 rounded-2xl object-cover shadow-float">
+                <img src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub" width="64" height="64" class="h-16 w-16 rounded-2xl object-cover shadow-float">
                 <div class="text-center">
                     <p class="text-2xl font-extrabold tracking-tight text-brand-800 dark:text-white">SwiftSub</p>
                     <p class="text-xs font-semibold text-accent-500">Data · Airtime · Bills · Pins</p>

@@ -7,14 +7,13 @@
     <meta name="description" content="SwiftSub API v2 for B2B resellers: purchase data, airtime, cable, electricity, education pins programmatically with webhooks, sandbox test mode, and HMAC signatures.">
     <link rel="canonical" href="{{ url('/api-docs') }}">
     <meta name="theme-color" content="#142464">
-    <link rel="stylesheet" href="{{ asset('css/tailwind.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('partials.pwa')
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
 <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="/" class="flex items-center gap-2"><img src="{{ asset('images/logo.jpeg') }}" class="h-8 w-8 rounded-xl"><span class="font-extrabold text-brand-800">SwiftSub API v2</span></a>
+        <a href="/" class="flex items-center gap-2"><img src="{{ asset('images/logo.jpeg') }}" alt="SwiftSub" width="32" height="32" class="h-8 w-8 rounded-xl"><span class="font-extrabold text-brand-800">SwiftSub API v2</span></a>
         <div class="flex gap-2"><a href="{{ route('pricing') }}" class="rounded-xl bg-brand-800 px-4 py-2 text-xs font-bold text-white">Get API Key</a><a href="/" class="rounded-xl border px-4 py-2 text-xs font-bold">← Home</a></div>
     </div>
 </header>

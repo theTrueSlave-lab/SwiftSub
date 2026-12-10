@@ -644,9 +644,7 @@ class VendorRouterService
                 $endpoint = '/cabletv/verify/';
             }
 
-            $response = Http::baseUrl(rtrim($apiProvider->base_url, '/'))
-                ->timeout(20)
-                ->acceptJson()
+            $response = $this->httpClient($apiProvider->base_url, 20)
                 ->withToken($apiProvider->api_key, 'Token')
                 ->get($endpoint, $query);
 
@@ -719,7 +717,7 @@ class VendorRouterService
         if ($provider->driver === ApiProvider::DRIVER_AFRISUB) {
             // ✅ Verified balance endpoint: GET /api/user/ with Token auth
             try {
-                $res = Http::baseUrl(rtrim($provider->base_url, '/'))->timeout(12)
+                $res = $this->httpClient($provider->base_url, 12)
                     ->withHeaders(['Authorization' => 'Token ' . $provider->api_key, 'Accept' => 'application/json'])
                     ->get('/api/user/');
                 if ($res->successful()) {
@@ -733,7 +731,7 @@ class VendorRouterService
                     return ['ok' => true, 'message' => 'Afrisub token valid (GET /api/user/ returned 200, but no balance key — will capture from purchase response). Keys: '.implode(', ', array_keys($body))];
                 }
                 // If /api/user/ fails, fallback to old POST /api/data probe for key validation
-                $res2 = Http::baseUrl(rtrim($provider->base_url, '/'))->timeout(15)->acceptJson()
+                $res2 = $this->httpClient($provider->base_url, 15)
                     ->post('/api/data', ['apikey' => $provider->api_key, 'network' => 'MTN', 'plan' => '0', 'phone' => '08000000000']);
                 $body2 = (array) $res2->json();
                 $msg = strtolower((string) ($body2['message'] ?? ''));
@@ -1050,7 +1048,7 @@ class VendorRouterService
         $quantity = max(1, min(5, (int) ($payload['quantity'] ?? $payload['recipient']['quantity'] ?? 1)));
 
         try {
-            $response = Http::baseUrl($host)->timeout(25)->acceptJson()
+            $response = $this->httpClient($host, 25)
                 ->withToken($key, 'Token')
                 ->post($endpoint, ['exam_name' => $exam, 'quantity' => $quantity]);
             $bodyText = $response->body();
@@ -1355,9 +1353,7 @@ class VendorRouterService
         }
 
         try {
-            $response = Http::baseUrl(rtrim($provider->base_url, '/'))
-                ->timeout(25)
-                ->acceptJson()
+            $response = $this->httpClient($provider->base_url, 25)
                 ->withToken($provider->api_key, 'Token')
                 ->post($endpoint, $body);
             $raw = (array) $response->json();
@@ -1387,9 +1383,7 @@ class VendorRouterService
     private function postAfrisub(ApiProvider $provider, string $endpoint, array $body): array
     {
         try {
-            $response = Http::baseUrl(rtrim($provider->base_url, '/'))
-                ->timeout(25)
-                ->acceptJson()
+            $response = $this->httpClient($provider->base_url, 25)
                 ->withToken($provider->api_key, 'Token')
                 ->post($endpoint, $body);
             $raw = (array) $response->json();
@@ -1431,8 +1425,7 @@ class VendorRouterService
 
     private function bilaldasubClient(ApiProvider $provider, int $timeout = 25): PendingRequest
     {
-        return Http::baseUrl(rtrim($provider->base_url, '/'))
-            ->timeout($timeout)
+        return $this->httpClient($provider->base_url, $timeout)
             ->withHeaders([
                 'Authorization' => 'Token '.$provider->api_key,
                 'Content-Type'  => 'application/json',
@@ -1467,8 +1460,7 @@ class VendorRouterService
 
     private function tokenVtuClient(ApiProvider $provider, int $timeout = 25): PendingRequest
     {
-        return Http::baseUrl(rtrim($provider->base_url, '/'))
-            ->timeout($timeout)
+        return $this->httpClient($provider->base_url, $timeout)
             ->withHeaders([
                 'Authorization' => 'Token '.$provider->api_key,
                 'Content-Type'  => 'application/json',
@@ -1521,8 +1513,7 @@ class VendorRouterService
 
     private function client(ApiProvider $provider, int $timeout = 20): PendingRequest
     {
-        $http = Http::baseUrl(rtrim($provider->base_url, '/'))
-            ->timeout($timeout)
+        $http = $this->httpClient($provider->base_url, $timeout)
             ->withHeaders([
                 'Authorization' => 'Bearer '.$provider->api_key,
                 'X-Secret-Key'  => $provider->secret_key,
@@ -1541,6 +1532,25 @@ class VendorRouterService
         $last  = ['OKONKWO', 'ADEBAYO', 'BELLO', 'EZE', 'OGUNLEYE', 'DANJUMA', 'NWOSU', 'LAWAL'];
 
         return $first[crc32($seed) % count($first)].' '.$last[crc32(strrev($seed)) % count($last)];
+    }
+
+    /**
+     * Guarded outbound client: HTTPS only, explicit timeouts, never follows
+     * redirects (a 3xx could bounce credentials to another host).
+     */
+    private function httpClient(string $baseUrl, int $timeout = 20): PendingRequest
+    {
+        $baseUrl = rtrim(trim($baseUrl), '/');
+
+        if (! str_starts_with(strtolower($baseUrl), 'https://')) {
+            throw new VendorGatewayException('Refusing a non-HTTPS vendor URL: '.(parse_url($baseUrl, PHP_URL_HOST) ?: $baseUrl));
+        }
+
+        return Http::baseUrl($baseUrl)
+            ->timeout($timeout)
+            ->connectTimeout(5)
+            ->withoutRedirecting()
+            ->acceptJson();
     }
 
     /**

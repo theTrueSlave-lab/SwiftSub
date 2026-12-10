@@ -19,8 +19,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Trust the e2b/edge proxy chain
-        $middleware->trustProxies(at: '*');
+        // Only trust proxies you actually operate. Trusting '*' lets any
+        // client spoof X-Forwarded-For (bypassing IP throttles and poisoning
+        // audit logs). Set the real proxy IPs/CIDRs in TRUSTED_PROXIES
+        // (comma-separated); empty means trust none.
+        $trustedProxies = array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('TRUSTED_PROXIES', ''))
+        )));
+
+        $middleware->trustProxies(at: $trustedProxies);
 
         $middleware->validateCsrfTokens(except: [
             'webhook/paymentpoint',

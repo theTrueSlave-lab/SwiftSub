@@ -161,6 +161,12 @@
 
         <form method="POST" action="{{ route('profile.pin') }}" class="mt-4 grid gap-4 sm:grid-cols-3">
             @csrf
+            <div class="sm:col-span-3">
+                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Account Password</label>
+                <input type="password" name="current_password" autocomplete="current-password" required
+                       class="mt-1.5 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
+                @error('current_password') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+            </div>
             <div>
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Current PIN</label>
                 <input type="password" name="current_pin" maxlength="4" inputmode="numeric" autocomplete="current-password" required

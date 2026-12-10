@@ -57,7 +57,7 @@ class ApiProviderController extends Controller
             'name'       => ['required', 'string', 'max:120'],
             'slug'       => ['required', 'string', 'max:60', 'alpha_dash', 'unique:api_providers,slug'],
             'driver'     => ['nullable', 'in:'.implode(',', array_keys(ApiProvider::DRIVERS))],
-            'base_url'   => ['required', 'url', 'max:190'],
+            'base_url'   => ['required', 'url', 'max:190', 'starts_with:https://'],
             'api_key'    => ['required', 'string', 'max:500'],
             'secret_key' => ['nullable', 'string', 'max:500'],
             'priority'   => ['required', 'integer', 'min:0', 'max:999'],
@@ -115,7 +115,7 @@ class ApiProviderController extends Controller
         $validated = $request->validate([
             'name'       => ['required', 'string', 'max:120'],
             'driver'     => ['nullable', 'in:'.implode(',', array_keys(ApiProvider::DRIVERS))],
-            'base_url'   => ['required', 'url', 'max:190'],
+            'base_url'   => ['required', 'url', 'max:190', 'starts_with:https://'],
             'api_key'    => ['nullable', 'string', 'max:500'],
             'secret_key' => ['nullable', 'string', 'max:500'],
             'priority'   => ['required', 'integer', 'min:0', 'max:999'],
@@ -582,7 +582,7 @@ class ApiProviderController extends Controller
     public function applyPricing(Request $request, ApiProvider $provider): RedirectResponse
     {
         $validated = $request->validate([
-            'markup_percent' => ['required', 'numeric', 'min:-100', 'max:1000'],
+            'markup_percent' => ['required', 'numeric', 'min:0', 'max:1000'],
             'markup_base' => ['nullable', 'in:vendor_cost,cost_price'],
             'markup_round' => ['nullable', 'in:none,5,10'],
             'apply_to' => ['nullable', 'in:all,active_only'],

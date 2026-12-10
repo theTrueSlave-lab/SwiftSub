@@ -205,6 +205,12 @@ class ServiceController extends Controller
             'description'   => ['nullable', 'string', 'max:255'],
         ]);
 
+        if ((float) $validated['selling_price'] < (float) $validated['cost_price']) {
+            return back()->withInput()->withErrors([
+                'selling_price' => 'Selling price cannot be below the cost price (loss-making plan).',
+            ]);
+        }
+
         $validated['is_social'] = $request->has('is_social') ? (bool)$request->input('is_social') : $service->is_social;
 
         if ($validated['is_social'] && empty($validated['social_label'])) {
@@ -259,6 +265,12 @@ class ServiceController extends Controller
             'social_label'          => ['nullable', 'string', 'max:80'],
             'social_badge'          => ['nullable', 'string', 'max:30'],
         ]);
+
+        if ((float) $validated['selling_price'] < (float) $validated['cost_price']) {
+            return back()->withInput()->withErrors([
+                'selling_price' => 'Selling price cannot be below the cost price (loss-making plan).',
+            ]);
+        }
 
         $subcategory = isset($validated['type_or_subcategory'])
             ? strtoupper($validated['type_or_subcategory'])
@@ -446,6 +458,7 @@ class ServiceController extends Controller
         $ids = $validated['bulk_ids'];
         $services = Service::whereIn('id', $ids)->get();
         $updated = 0;
+        $skippedLoss = 0;
 
         foreach ($services as $service) {
             $changes = [];
@@ -473,7 +486,15 @@ class ServiceController extends Controller
                 elseif ($sellAction === 'sub') $new = max(0, $current - (float) $sellVal);
                 elseif ($sellAction === 'percent_add') $new = $current * (1 + (float)$sellVal/100);
                 elseif ($sellAction === 'percent_sub') $new = $current * (1 - (float)$sellVal/100);
-                $changes['selling_price'] = round($new, 2);
+
+                // Never apply a loss-making price: compare against the cost
+                // after this same bulk operation (cost may be changed above).
+                $effectiveCost = (float) ($changes['cost_price'] ?? $service->cost_price);
+                if ($new >= $effectiveCost) {
+                    $changes['selling_price'] = round($new, 2);
+                } else {
+                    $skippedLoss++;
+                }
             }
 
             if (array_key_exists('bulk_description', $validated) && $validated['bulk_description'] !== null && $validated['bulk_description'] !== '') {
@@ -534,7 +555,12 @@ class ServiceController extends Controller
             }
         }
 
-        return back()->with('admin.success', 'Bulk updated '.$updated.' field(s) across '.count($services).' services.');
+        $msg = 'Bulk updated '.$updated.' field(s) across '.count($services).' services.';
+        if ($skippedLoss > 0) {
+            $msg .= " {$skippedLoss} selling price(s) skipped: would have been below cost.";
+        }
+
+        return back()->with('admin.success', $msg);
     }
 
     public function bulkDelete(Request $request): RedirectResponse

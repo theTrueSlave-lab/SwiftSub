@@ -44,6 +44,15 @@ class WebhookController extends Controller
             'events.*' => ['string', 'in:transaction.successful,transaction.failed,transaction.ineligible,transaction.provider_balance_low,*'],
         ]);
 
+        // SSRF guard: HTTPS only and must not point at private/loopback/
+        // link-local/metadata addresses. Re-checked again at dispatch time.
+        if (! \App\Support\OutboundUrlGuard::isSafe($validated['url'], failClosedOnDnsError: false)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Webhook URL must be HTTPS and must not target a private, loopback, link-local or metadata address.',
+            ], 422);
+        }
+
         // Limit: max 3 endpoints per user
         $count = WebhookEndpoint::where('user_id', $request->user()->id)->count();
         if ($count >= 3) {

@@ -26,11 +26,12 @@ class DatabaseSeeder extends Seeder
                     'phone'           => '08031234567',
                     'password'        => Hash::make('password'),
                     'transaction_pin' => Hash::make('1234'),
-                    'tier_level'      => 1,
                     'is_active'       => true,
                     'email_verified_at' => now(), // seeded demo account ships verified
                 ],
             );
+            // tier_level/is_admin are deliberately not mass-assignable.
+            $demo->forceFill(['tier_level' => 1])->save();
 
             Wallet::firstOrCreate(['user_id' => $demo->id]);
 
@@ -42,19 +43,18 @@ class DatabaseSeeder extends Seeder
             }
 
             // Admin account
-            User::updateOrCreate(
+            $admin = User::updateOrCreate(
                 ['email' => 'admin@swiftsub.ng'],
                 [
                     'name'            => 'SwiftSub Admin',
                     'phone'           => '07048773865',
                     'password'        => Hash::make('admin123'),
                     'transaction_pin' => Hash::make('1234'),
-                    'tier_level'      => 3,
                     'is_active'       => true,
-                    'is_admin'        => true,
                     'email_verified_at' => now(), // seeded admin ships verified
                 ],
             );
+            $admin->forceFill(['tier_level' => 3, 'is_admin' => true])->save();
         }
 
         // ── PaymentPoint gateway row (sandbox until live keys are added

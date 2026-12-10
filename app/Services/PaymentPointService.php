@@ -535,9 +535,17 @@ class PaymentPointService
 
     private function client(string $baseUrl): PendingRequest
     {
+        $baseUrl = rtrim(trim($baseUrl), '/');
+
+        // Never send API credentials over cleartext or follow redirects.
+        if (! str_starts_with(strtolower($baseUrl), 'https://')) {
+            throw new RuntimeException('PaymentPoint base URL must be HTTPS.');
+        }
+
         return Http::baseUrl($baseUrl)
             ->timeout((int) config('paymentpoint.timeouts.request', 20))
             ->connectTimeout((int) config('paymentpoint.timeouts.connect', 5))
+            ->withoutRedirecting()
             ->acceptJson();
     }
 

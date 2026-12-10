@@ -28,8 +28,10 @@ class FinanceService
             return null;
         }
 
-        // Idempotency: same reference should not create duplicate expense
-        if (Expense::where('reference', $reference)->where('category', Expense::CATEGORY_GATEWAY_FEE)->exists()) {
+        // Idempotency: same reference should not create duplicate expense.
+        // The stored row is "{reference}-FEE" (see create below), so the
+        // lookup must use the SAME suffixed key.
+        if (Expense::where('reference', $reference.'-FEE')->where('category', Expense::CATEGORY_GATEWAY_FEE)->exists()) {
             return null;
         }
 

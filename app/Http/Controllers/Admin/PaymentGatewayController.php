@@ -33,7 +33,7 @@ class PaymentGatewayController extends Controller
         $validated = $request->validate([
             'name'           => ['required', 'string', 'max:120'],
             'slug'           => ['required', 'string', 'max:60', 'alpha_dash', 'unique:payment_gateways,slug'],
-            'base_url'       => ['required', 'url', 'max:190'],
+            'base_url'       => ['required', 'url', 'max:190', 'starts_with:https://'],
             'api_key'        => ['nullable', 'string', 'max:500'],
             'secret_key'     => ['nullable', 'string', 'max:500'],
             'webhook_secret' => ['nullable', 'string', 'max:500'],
@@ -54,7 +54,7 @@ class PaymentGatewayController extends Controller
 
         $validated = $request->validate([
             'name'           => ['required', 'string', 'max:120'],
-            'base_url'       => ['required', 'url', 'max:190'],
+            'base_url'       => ['required', 'url', 'max:190', 'starts_with:https://'],
             'api_key'        => ['nullable', 'string', 'max:500'],
             'secret_key'     => ['nullable', 'string', 'max:500'],
             'webhook_secret' => ['nullable', 'string', 'max:500'],

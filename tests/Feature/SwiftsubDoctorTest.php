@@ -67,16 +67,16 @@ class SwiftsubDoctorTest extends TestCase
 
     public function test_doctor_flags_default_admin_credentials(): void
     {
-        \App\Models\User::create([
+        $admin = \App\Models\User::create([
             'name'            => 'SwiftSub Admin',
             'email'           => 'admin@swiftsub.ng',
             'phone'           => '07048773865',
             'password'        => 'admin123',
             'transaction_pin' => '1234',
-            'tier_level'      => 3,
             'is_active'       => true,
-            'is_admin'        => true,
         ]);
+        // Privileged attributes are not mass-assignable.
+        $admin->forceFill(['tier_level' => 3, 'is_admin' => true])->save();
 
         $this->artisan('swiftsub:doctor')
             ->expectsOutputToContain('Default admin credential')

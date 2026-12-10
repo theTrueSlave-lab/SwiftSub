@@ -34,10 +34,11 @@ class NetworkValidatorAndBeneficiaryTest extends TestCase
             'phone'            => '08030000001',
             'password'         => 'password123',
             'transaction_pin'  => '1234',
-            'tier_level'       => 3,
             'is_active'        => true,
             'email_verified_at' => now(),
         ]);
+        // Privileged attributes are not mass-assignable.
+        $this->user->forceFill(['tier_level' => 3])->save();
 
         // Purchases that pass validation need balance; the PIN middleware
         // requires transaction_pin on every purchase POST.

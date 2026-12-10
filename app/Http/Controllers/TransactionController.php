@@ -55,7 +55,8 @@ class TransactionController extends Controller
 
         return response()->streamDownload(function () use ($query) {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['Reference', 'Date', 'Service', 'Provider', 'Amount', 'Total Debited', 'Status', 'Profit (admin)']);
+            // Customer-facing export: never include margin/profit fields.
+            fputcsv($handle, ['Reference', 'Date', 'Service', 'Provider', 'Amount', 'Total Debited', 'Status']);
 
             $query->chunkById(500, function ($chunk) use ($handle) {
                 foreach ($chunk as $tx) {
@@ -67,7 +68,6 @@ class TransactionController extends Controller
                         $tx->amount,
                         $tx->total_debited,
                         $tx->status,
-                        $tx->profit ?? '',
                     ]);
                 }
             });

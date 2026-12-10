@@ -46,6 +46,23 @@ class SendWebhookJob implements ShouldQueue
             return;
         }
 
+        // Re-validate immediately before dispatch (DNS may have changed since
+        // registration - rebinding to an internal address must be blocked).
+        if (! \App\Support\OutboundUrlGuard::isSafe((string) $endpoint->url, failClosedOnDnsError: true)) {
+            $delivery->forceFill([
+                'status' => WebhookDelivery::STATUS_FAILED,
+                'response_body' => 'Blocked by SSRF guard: webhook URL is not a safe public HTTPS endpoint.',
+            ])->save();
+            $endpoint->markFailure();
+
+            Log::warning('SendWebhookJob blocked an unsafe webhook URL', [
+                'endpoint' => $endpoint->id,
+                'delivery' => $delivery->id,
+            ]);
+
+            return;
+        }
+
         $payload = $delivery->payload;
         $secret = $endpoint->secret;
         $signature = WebhookDispatcher::signPayload($payload, $secret);
@@ -59,6 +76,8 @@ class SendWebhookJob implements ShouldQueue
             ])->save();
 
             $response = Http::timeout($timeout)
+                ->connectTimeout(5)
+                ->withoutRedirecting()
                 ->withHeaders([
                     'X-SwiftSub-Signature' => $signature,
                     'X-SwiftSub-Event' => $delivery->event,

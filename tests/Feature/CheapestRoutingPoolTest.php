@@ -40,9 +40,11 @@ class CheapestRoutingPoolTest extends TestCase
 
         $this->admin = User::create([
             'name' => 'Admin', 'email' => 'admin@pool.ng', 'phone' => '08030000002',
-            'password' => 'password123', 'transaction_pin' => '1234', 'tier_level' => 3,
-            'is_active' => true, 'is_admin' => true, 'email_verified_at' => now(),
+            'password' => 'password123', 'transaction_pin' => '1234',
+            'is_active' => true, 'email_verified_at' => now(),
         ]);
+        // Privileged attributes are not mass-assignable.
+        $this->admin->forceFill(['tier_level' => 3, 'is_admin' => true])->save();
 
         $this->alrahuz = ApiProvider::create([
             'name' => 'Alrahuz', 'slug' => 'alrahuz', 'driver' => 'alrahuz',

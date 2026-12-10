@@ -83,7 +83,17 @@ class WebAuthnController extends Controller
 
         if ($result['success']) {
             $user = $result['user'];
-            
+
+            // Same trust gates as password login: never authenticate a
+            // deactivated account, and require a verified email.
+            if (! $user->is_active) {
+                return response()->json(['success' => false, 'message' => 'This account has been deactivated. Contact support.'], 403);
+            }
+
+            if (! $user->hasVerifiedEmail()) {
+                return response()->json(['success' => false, 'message' => 'Verify your email address before signing in.'], 403);
+            }
+
             // Log the user in - no last_login_at column, just login
             Auth::login($user, $request->boolean('remember', true));
             $request->session()->regenerate();

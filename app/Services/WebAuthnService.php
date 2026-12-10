@@ -175,17 +175,12 @@ class WebAuthnService
                 return ['success' => false, 'message' => 'Challenge mismatch'];
             }
 
-            // Verify origin
-            $origin = $clientData['origin'] ?? '';
-            if (!str_contains($origin, $this->rpId) && $origin !== $this->origin) {
-                // Allow any subdomain of rpId
-                $parsedOrigin = parse_url($origin, PHP_URL_HOST) ?: $origin;
-                if ($parsedOrigin !== $this->rpId && !str_ends_with($parsedOrigin, '.'.$this->rpId)) {
-                    // For local testing, allow localhost
-                    if (!str_contains($origin, 'localhost') && !str_contains($origin, '127.0.0.1')) {
-                        return ['success' => false, 'message' => 'Origin mismatch: '.$origin];
-                    }
-                }
+            // Exact origin check: the browser-reported host must equal the
+            // RP ID exactly - no subdomain wildcard, no loose substring match.
+            $origin = (string) ($clientData['origin'] ?? '');
+            $originHost = (string) (parse_url($origin, PHP_URL_HOST) ?: '');
+            if ($originHost === '' || strcasecmp($originHost, $this->rpId) !== 0) {
+                return ['success' => false, 'message' => 'Origin mismatch'];
             }
 
             // Parse attestationObject (CBOR)
@@ -296,12 +291,11 @@ class WebAuthnService
                 return ['success' => false, 'message' => 'Challenge mismatch'];
             }
 
-            $origin = $clientData['origin'] ?? '';
-            $parsedOrigin = parse_url($origin, PHP_URL_HOST) ?: $origin;
-            if ($parsedOrigin !== $this->rpId && !str_ends_with($parsedOrigin, '.'.$this->rpId)) {
-                if (!str_contains($origin, 'localhost') && !str_contains($origin, '127.0.0.1')) {
-                    return ['success' => false, 'message' => 'Origin mismatch'];
-                }
+            // Exact origin match (see verifyRegistration).
+            $origin = (string) ($clientData['origin'] ?? '');
+            $originHost = (string) (parse_url($origin, PHP_URL_HOST) ?: '');
+            if ($originHost === '' || strcasecmp($originHost, $this->rpId) !== 0) {
+                return ['success' => false, 'message' => 'Origin mismatch'];
             }
 
             $authenticatorData = $this->base64UrlDecode($data['response']['authenticatorData'] ?? '');
@@ -340,11 +334,16 @@ class WebAuthnService
                 return ['success' => false, 'message' => 'Signature verification failed'];
             }
 
-            // Update counter (prevent replay)
-            $signCount = unpack('N', substr($authenticatorData, 33, 4))[1] ?? 0;
-            if ($signCount > 0 && $signCount <= $credential->counter) {
-                // Possible cloned authenticator - log but allow for now (some platform auths don't increment)
-                Log::warning('WebAuthn counter not increasing', ['credential_id' => $credentialId, 'old' => $credential->counter, 'new' => $signCount]);
+            // Reject counter regression (possible cloned authenticator).
+            // Platforms that always report 0 are still accepted.
+            $signCount = 0;
+            if (strlen($authenticatorData) >= 37) {
+                $signCount = (int) (unpack('N', substr($authenticatorData, 33, 4))[1] ?? 0);
+            }
+            if ($signCount > 0 && $signCount <= (int) $credential->counter) {
+                Log::warning('WebAuthn counter regression - possible cloned authenticator', ['credential_id' => $credentialId, 'old' => $credential->counter, 'new' => $signCount]);
+
+                return ['success' => false, 'message' => 'Authenticator counter did not increase - possible cloned credential. Re-register this device.'];
             }
             $credential->update(['counter' => $signCount]);
 

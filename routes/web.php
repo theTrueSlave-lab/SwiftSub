@@ -55,11 +55,11 @@ Route::middleware('guest')->group(function (): void {
         ->name('login.attempt');
 
     Route::get('/register', [AuthController::class, 'showRegister'])->middleware('nocache')->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->name('register.attempt');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.attempt');
 
     // WebAuthn fingerprint login (no auth needed, uses credentialId)
-    Route::post('/webauthn/login/options', [\App\Http\Controllers\WebAuthnController::class, 'loginOptions'])->name('webauthn.login.options');
-    Route::post('/webauthn/login/verify', [\App\Http\Controllers\WebAuthnController::class, 'loginVerify'])->name('webauthn.login.verify');
+    Route::post('/webauthn/login/options', [\App\Http\Controllers\WebAuthnController::class, 'loginOptions'])->middleware('throttle:10,1')->name('webauthn.login.options');
+    Route::post('/webauthn/login/verify', [\App\Http\Controllers\WebAuthnController::class, 'loginVerify'])->middleware('throttle:10,1')->name('webauthn.login.verify');
 });
 
 //  Password reset (manual, throttled like verification.send) 
@@ -101,8 +101,8 @@ Route::middleware(['auth', 'active'])->group(function (): void {
 
     // WebAuthn fingerprint management (authenticated)
     Route::get('/profile/webauthn', [\App\Http\Controllers\WebAuthnController::class, 'index'])->name('profile.webauthn');
-    Route::post('/webauthn/register/options', [\App\Http\Controllers\WebAuthnController::class, 'registerOptions'])->name('webauthn.register.options');
-    Route::post('/webauthn/register/verify', [\App\Http\Controllers\WebAuthnController::class, 'registerVerify'])->name('webauthn.register.verify');
+    Route::post('/webauthn/register/options', [\App\Http\Controllers\WebAuthnController::class, 'registerOptions'])->middleware('throttle:20,1')->name('webauthn.register.options');
+    Route::post('/webauthn/register/verify', [\App\Http\Controllers\WebAuthnController::class, 'registerVerify'])->middleware('throttle:20,1')->name('webauthn.register.verify');
     Route::delete('/webauthn/{credential}', [\App\Http\Controllers\WebAuthnController::class, 'destroy'])->name('webauthn.destroy');
 
     // PAY & RECHARGE (purchase POSTs guarded by ProtectPinAttempts)
@@ -116,12 +116,12 @@ Route::middleware(['auth', 'active'])->group(function (): void {
             ->middleware(['protect.pin', 'verified'])->name('airtime.purchase');
 
         Route::get('/electricity', [ElectricityController::class, 'index'])->name('electricity.index');
-        Route::get('/electricity/verify-meter', [ElectricityController::class, 'verifyMeter'])->name('electricity.verify');
+        Route::get('/electricity/verify-meter', [ElectricityController::class, 'verifyMeter'])->middleware('throttle:20,1')->name('electricity.verify');
         Route::post('/electricity/purchase', [ElectricityController::class, 'purchase'])
             ->middleware(['protect.pin', 'verified'])->name('electricity.purchase');
 
         Route::get('/cable', [CableController::class, 'index'])->name('cable.index');
-        Route::get('/cable/verify-iuc', [CableController::class, 'verifyIuc'])->name('cable.verify');
+        Route::get('/cable/verify-iuc', [CableController::class, 'verifyIuc'])->middleware('throttle:20,1')->name('cable.verify');
         Route::post('/cable/purchase', [CableController::class, 'purchase'])
             ->middleware(['protect.pin', 'verified'])->name('cable.purchase');
 
@@ -144,7 +144,7 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/verify-tier', [PagesController::class, 'upgradeTier'])->name('verify-tier.upgrade');
     Route::get('/referral', [\App\Http\Controllers\ReferralController::class, 'index'])->name('referral');
     Route::get('/profile', [PagesController::class, 'profile'])->name('profile');
-    Route::post('/profile/pin', [PagesController::class, 'updatePin'])->name('profile.pin');
+    Route::post('/profile/pin', [PagesController::class, 'updatePin'])->middleware('throttle:6,1')->name('profile.pin');
     Route::post('/profile', [PagesController::class, 'updateProfile'])->name('profile.update');
     Route::post('/profile/email', [PagesController::class, 'updateEmail'])->name('profile.email');
     Route::post('/profile/password', [PagesController::class, 'updatePassword'])->name('profile.password');

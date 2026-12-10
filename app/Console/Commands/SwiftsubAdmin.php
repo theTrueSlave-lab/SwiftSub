@@ -42,11 +42,12 @@ class SwiftsubAdmin extends Command
             'phone'             => $phone,
             'password'          => $password,   // hashed cast
             'transaction_pin'   => $pin,        // hashed cast
-            'tier_level'        => 3,
             'is_active'         => true,
-            'is_admin'          => true,
             'email_verified_at' => now(),
         ]);
+
+        // Privileged attributes are intentionally NOT mass-assignable.
+        $user->forceFill(['tier_level' => 3, 'is_admin' => true])->save();
 
         $this->info("Admin #{$user->id} created — {$user->email} (wallet: ".($user->wallet ? 'auto-created ✓' : 'MISSING').')');
         $this->line('Next: log in → Admin → Settings → Authorized personnel → add '.$email);

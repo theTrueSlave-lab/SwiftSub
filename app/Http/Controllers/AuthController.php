@@ -104,7 +104,6 @@ class AuthController extends Controller
                 'phone'           => $validated['phone'],
                 'password'        => $validated['password'],
                 'transaction_pin' => $validated['transaction_pin'],
-                'tier_level'      => 1,
                 'is_active'       => true,
             ]);
 

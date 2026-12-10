@@ -46,20 +46,22 @@ class PaymentGateway extends Model
     }
 
     /**
-     * Encrypted-column resilience: values written by query-builder (bypassing
-     * Eloquent casts) would throw DecryptException on read and take the whole
-     * gateway row down. Fall back to the raw stored value in that case.
+     * Encrypted-column resilience: a value that cannot be decrypted (tampered
+     * ciphertext, changed APP_KEY) must NEVER be handed back as-is and used
+     * as a credential. Treat it as unset (null) so the gateway is considered
+     * not configured instead of sending ciphertext to the provider.
      */
-    private function decryptSafe(string $value): string
+    private function decryptSafe(string $value): ?string
     {
-        if ($value === '' || $value === null) {
+        if ($value === '') {
             return '';
         }
 
         try {
             return (string) \Illuminate\Support\Facades\Crypt::decryptString($value);
         } catch (\Throwable) {
-            return $value; // already plaintext (raw-written) — use as-is
+            \Illuminate\Support\Facades\Log::warning('PaymentGateway credential could not be decrypted (tampered value or APP_KEY changed) — treated as unset.');
+            return null;
         }
     }
 
@@ -80,17 +82,17 @@ class PaymentGateway extends Model
 
     public function getApiKeyAttribute(): ?string
     {
-        return $this->decryptSafe((string) $this->attributes['api_key']);
+        return $this->decryptSafe((string) ($this->attributes['api_key'] ?? ''));
     }
 
     public function getSecretKeyAttribute(): ?string
     {
-        return $this->decryptSafe((string) $this->attributes['secret_key']);
+        return $this->decryptSafe((string) ($this->attributes['secret_key'] ?? ''));
     }
 
     public function getWebhookSecretAttribute(): ?string
     {
-        return $this->decryptSafe((string) $this->attributes['webhook_secret']);
+        return $this->decryptSafe((string) ($this->attributes['webhook_secret'] ?? ''));
     }
 
     /** True when this row can make live calls. */

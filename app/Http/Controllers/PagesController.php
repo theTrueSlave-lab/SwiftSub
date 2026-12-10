@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Service;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
@@ -159,18 +161,49 @@ class PagesController extends Controller
 
     public function updatePin(Request $request): RedirectResponse
     {
-        $request->validate([
-            'current_pin' => ['required', 'digits:4'],
-            'transaction_pin' => ['required', 'digits:4', 'confirmed'],
+        $user = $request->user();
+
+        $validated = $request->validate([
+            // Account password required too: a hijacked session alone must
+            // not be able to rotate the transaction PIN.
+            'current_password' => ['required', 'current_password:web'],
+            'current_pin'      => ['required', 'digits:4'],
+            'transaction_pin'  => ['required', 'digits:4', 'confirmed'],
         ]);
 
-        if (! \Illuminate\Support\Facades\Hash::check($request->input('current_pin'), (string) $request->user()->transaction_pin)) {
-            return back()->withErrors(['current_pin' => 'Current PIN is incorrect.']);
+        // Same lockout keys as ProtectPinAttempts, so admin unlock covers
+        // this path too and a 4-digit PIN cannot be brute-forced here.
+        $lockKey = "pin.locked.{$user->id}";
+        $attemptKey = "pin.attempts.{$user->id}";
+
+        if (Cache::has($lockKey)) {
+            $seconds = (int) Cache::get($lockKey) - now()->timestamp;
+
+            return back()->withErrors(['current_pin' => sprintf(
+                'Too many incorrect PIN attempts. Try again in %d minute(s).',
+                max(1, (int) ceil($seconds / 60))
+            )]);
         }
 
-        $request->user()->forceFill([
-            'transaction_pin' => $request->input('transaction_pin'),
-        ])->save();
+        if (! Hash::check((string) $request->input('current_pin'), (string) $user->transaction_pin)) {
+            $attempts = (int) Cache::get($attemptKey, 0) + 1;
+
+            if ($attempts >= 3) {
+                Cache::put($lockKey, now()->addMinutes(15)->timestamp, now()->addMinutes(15));
+                Cache::forget($attemptKey);
+
+                return back()->withErrors(['current_pin' => 'Too many incorrect PIN attempts. PIN changes are locked for 15 minutes.']);
+            }
+
+            Cache::put($attemptKey, $attempts, now()->addMinutes(15));
+
+            return back()->withErrors(['current_pin' => 'Current PIN is incorrect. '.(3 - $attempts).' attempt(s) remaining.']);
+        }
+
+        Cache::forget($attemptKey);
+        Cache::forget($lockKey);
+
+        $user->forceFill(['transaction_pin' => $validated['transaction_pin']])->save();
 
         return back()->with('purchase.success', 'Transaction PIN updated successfully.');
     }

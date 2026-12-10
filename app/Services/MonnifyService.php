@@ -513,7 +513,18 @@ class MonnifyService
 
     private function client(string $baseUrl): PendingRequest
     {
-        return Http::baseUrl($baseUrl)->timeout(20)->connectTimeout(5)->acceptJson();
+        $baseUrl = rtrim(trim($baseUrl), '/');
+
+        // Never send API credentials over cleartext or follow redirects.
+        if (! str_starts_with(strtolower($baseUrl), 'https://')) {
+            throw new RuntimeException('Monnify base URL must be HTTPS.');
+        }
+
+        return Http::baseUrl($baseUrl)
+            ->timeout(20)
+            ->connectTimeout(5)
+            ->withoutRedirecting()
+            ->acceptJson();
     }
 
     private function authedClient(string $baseUrl): PendingRequest

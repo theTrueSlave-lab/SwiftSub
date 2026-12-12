@@ -416,12 +416,12 @@ class PaymentPointService
 
     /**
      * PaymentPoint sends header `PaymentPoint-Signature: <hmac>` where hmac is
-     * HMAC of the raw body. We accept SHA256 and SHA512, but ONLY against the
-     * DEDICATED webhook secret (gateway row `webhook_secret` or
-     * PAYMENTPOINT_WEBHOOK_SECRET). The live API `secret_key`/`api_key` must
-     * never double as the webhook HMAC key: a leaked API credential would
-     * otherwise allow forged deposit webhooks. Empty/placeholder/URL-like
-     * secret values are rejected outright.
+     * HMAC of the raw body. We accept SHA256 and SHA512 against the merchant's
+     * API `secret_key` (gateway row or PAYMENTPOINT_SECRET_KEY) and/or the
+     * dedicated `webhook_secret` (gateway row or PAYMENTPOINT_WEBHOOK_SECRET),
+     * since live webhooks may be signed with either. Empty, placeholder and
+     * URL-like secret values are rejected outright, so an unset or shipped
+     * default value can never verify a webhook.
      */
     public function verifyWebhookSignature(string $rawBody, ?string $signatureHeader): bool
     {
@@ -435,6 +435,8 @@ class PaymentPointService
         $provided = strtolower($provided);
 
         $candidates = array_values(array_filter([
+            $this->gateway()?->secret_key,
+            config('paymentpoint.secret_key'),
             $this->gateway()?->webhook_secret,
             config('paymentpoint.webhook_secret'),
         ], fn ($s) => $this->isUsableWebhookSecret($s)));

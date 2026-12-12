@@ -9,8 +9,7 @@ use Tests\TestCase;
 
 /**
  * PaymentPoint webhook HMAC hardening:
- *  - only the DEDICATED webhook secret may verify a webhook
- *  - the live API secret_key is NOT a webhook key
+ *  - the API secret_key and the dedicated webhook secret may both verify
  *  - empty / placeholder / URL-like secrets never verify
  */
 class PaymentPointWebhookSignatureTest extends TestCase
@@ -39,7 +38,7 @@ class PaymentPointWebhookSignatureTest extends TestCase
         $svc = app(PaymentPointService::class);
 
         foreach (['generate-32-plus-random-bytes', '', 'https://example.com/webhook-secret'] as $bad) {
-            config(['paymentpoint.webhook_secret' => $bad]);
+            config(['paymentpoint.webhook_secret' => $bad, 'paymentpoint.secret_key' => $bad]);
             $this->assertFalse(
                 $svc->verifyWebhookSignature($body, $this->signature($body, $bad)),
                 "Secret '{$bad}' must never verify a webhook.",
@@ -47,7 +46,7 @@ class PaymentPointWebhookSignatureTest extends TestCase
         }
     }
 
-    public function test_live_api_secret_key_cannot_verify_webhooks(): void
+    public function test_api_secret_key_and_dedicated_webhook_secret_verify_webhooks(): void
     {
         $body = '{"event":"transfer.received"}';
 
@@ -56,18 +55,23 @@ class PaymentPointWebhookSignatureTest extends TestCase
             'secret_key'     => 'sk_live_api_secret',
         ])->save();
 
-        config(['paymentpoint.webhook_secret' => null]);
+        config(['paymentpoint.webhook_secret' => null, 'paymentpoint.secret_key' => null]);
 
         $svc = app(PaymentPointService::class);
 
-        $this->assertFalse(
+        $this->assertTrue(
             $svc->verifyWebhookSignature($body, $this->signature($body, 'sk_live_api_secret')),
-            'The API secret_key must not double as the webhook HMAC key.',
+            'The API secret_key must verify live webhooks.',
         );
 
         $this->assertTrue(
             $svc->verifyWebhookSignature($body, $this->signature($body, 'whsec_dedicated_123')),
             'The dedicated webhook secret must verify.',
+        );
+
+        $this->assertFalse(
+            $svc->verifyWebhookSignature($body, $this->signature($body, 'sk_forged_secret')),
+            'A secret that is not configured must never verify.',
         );
     }
 }

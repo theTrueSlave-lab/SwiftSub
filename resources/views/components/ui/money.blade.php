@@ -6,7 +6,8 @@
 
 @php
     $value = is_numeric($amount) ? (float) $amount : 0.0;
-    $formatted = number_format($value, (int) $decimals, '.', ',');
+    $negative = $value < 0;
+    $formatted = number_format(abs($value), (int) $decimals, '.', ',');
 @endphp
 
-<span {{ $attributes->merge(['class' => 'ss-num whitespace-nowrap tabular-nums']) }} data-money>{{ $value < 0 ? '-' : '' }}{{ $prefix }}{{ ltrim($formatted, '-') }}</span>
+<span {{ $attributes->merge(['class' => 'ss-money ss-num tabular-nums whitespace-nowrap '.($negative ? 'ss-money-negative' : '')]) }} data-money>{{ $negative ? '-' : '' }}{{ $prefix }}{{ $formatted }}</span>

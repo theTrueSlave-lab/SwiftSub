@@ -12,17 +12,23 @@
 
 @php
     $inputId = $id ?? 'field-'.$name;
-    $error = $error ?? ($errors->has($name) ? $errors->first($name) : null);
+    $errorMessage = $error ?? (isset($errors) && $errors->has($name) ? $errors->first($name) : null);
+    $hintMessage = $hint;
+    $describedBy = match (true) {
+        (string) $errorMessage !== '' => $inputId.'-error',
+        (string) $hintMessage !== '' => $inputId.'-hint',
+        default => null,
+    };
 @endphp
 
 <div class="w-full">
-    @if ($label)
-        <label for="{{ $inputId }}" class="mb-1.5 block text-xs font-bold text-[var(--color-ink)]">{{ $label }}</label>
+    @if ((string) $label !== '')
+        <label for="{{ $inputId }}" class="ss-label">{{ $label }}</label>
     @endif
 
     <div class="relative flex items-center">
         @if ($prefix)
-            <span class="pointer-events-none absolute left-3 text-sm text-[var(--color-body)]">{{ $prefix }}</span>
+            <span class="pointer-events-none absolute left-3 text-sm text-[var(--ss-muted)]" aria-hidden="true">{{ $prefix }}</span>
         @endif
 
         <input
@@ -30,18 +36,23 @@
             name="{{ $name }}"
             type="{{ $type }}"
             value="{{ old($name, $value) }}"
-            @if ($error) aria-invalid="true" aria-describedby="{{ $inputId }}-error" @endif
-            {{ $attributes->except('class')->merge(['class' => 'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] placeholder:text-slate-500 focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 '.($prefix ? 'pl-10 ' : '').($suffix ? 'pr-12 ' : '').($error ? 'border-[var(--color-danger)] ' : '')]) }}
+            @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+            @if ((string) $errorMessage !== '') aria-invalid="true" @endif
+            {{ $attributes->merge([
+                'class' => 'ss-control text-base '.
+                    ($prefix ? 'pl-10 ' : '').
+                    ($suffix ? 'pr-12 ' : ''),
+            ]) }}
         >
 
         @if ($suffix)
-            <span class="pointer-events-none absolute right-3 text-sm text-[var(--color-body)]">{{ $suffix }}</span>
+            <span class="pointer-events-none absolute right-3 text-sm text-[var(--ss-muted)]" aria-hidden="true">{{ $suffix }}</span>
         @endif
     </div>
 
-    @if ($error)
-        <p id="{{ $inputId }}-error" class="mt-1 text-xs font-semibold text-[var(--color-danger)]">{{ $error }}</p>
-    @elseif ($hint)
-        <p class="mt-1 text-xs text-[var(--color-body)]">{{ $hint }}</p>
+    @if ((string) $errorMessage !== '')
+        <p id="{{ $inputId }}-error" class="ss-error">{{ $errorMessage }}</p>
+    @elseif ((string) $hintMessage !== '')
+        <p id="{{ $inputId }}-hint" class="ss-hint">{{ $hintMessage }}</p>
     @endif
 </div>

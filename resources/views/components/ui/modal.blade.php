@@ -5,13 +5,14 @@
         <button @click="$dispatch('ui-modal-open', 'confirm-pin')">Open</button>
 
     Provides: role="dialog", aria-modal, aria-labelledby, Escape close,
-    backdrop click close, initial focus and a keyboard focus trap.
+    backdrop click close, body scroll lock, initial focus ($nextTick) and a
+    keyboard focus trap that restores focus to the trigger on close.
     Requires the `uiModal` Alpine component (resources/js/app.js).
 --}}
 @props([
     'name' => 'modal',
     'title' => null,
-    'maxWidth' => 'max-w-md',
+    'maxWidth' => null,
 ])
 
 <div
@@ -20,7 +21,7 @@
     x-cloak
     @keydown.escape.window="close()"
     @ui-modal-open.window="if ($event.detail === '{{ $name }}') show()"
-    class="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 p-4 backdrop-blur-sm sm:items-center"
+    class="ss-modal-backdrop"
 >
     <div
         x-ref="panel"
@@ -32,10 +33,10 @@
         aria-modal="true"
         @if ($title) aria-labelledby="{{ $name }}-title" @endif
         tabindex="-1"
-        class="w-full {{ $maxWidth }} rounded-3xl bg-[var(--color-surface)] p-6 shadow-float outline-none"
+        {{ $attributes->merge(['class' => 'ss-modal-panel '.($maxWidth ?? '')]) }}
     >
         @if ($title)
-            <h2 id="{{ $name }}-title" class="text-base font-extrabold text-[var(--color-ink)]">{{ $title }}</h2>
+            <h2 id="{{ $name }}-title" class="text-base font-extrabold text-[var(--ss-ink)]">{{ $title }}</h2>
         @endif
 
         {{ $slot }}

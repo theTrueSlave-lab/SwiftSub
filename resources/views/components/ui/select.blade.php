@@ -3,28 +3,38 @@
     'label' => null,
     'id' => null,
     'error' => null,
+    'hint' => null,
 ])
 
 @php
     $selectId = $id ?? 'field-'.$name;
-    $error = $error ?? ($errors->has($name) ? $errors->first($name) : null);
+    $errorMessage = $error ?? (isset($errors) && $errors->has($name) ? $errors->first($name) : null);
+    $hintMessage = $hint;
+    $describedBy = match (true) {
+        (string) $errorMessage !== '' => $selectId.'-error',
+        (string) $hintMessage !== '' => $selectId.'-hint',
+        default => null,
+    };
 @endphp
 
 <div class="w-full">
-    @if ($label)
-        <label for="{{ $selectId }}" class="mb-1.5 block text-xs font-bold text-[var(--color-ink)]">{{ $label }}</label>
+    @if ((string) $label !== '')
+        <label for="{{ $selectId }}" class="ss-label">{{ $label }}</label>
     @endif
 
     <select
         id="{{ $selectId }}"
         name="{{ $name }}"
-        @if ($error) aria-invalid="true" aria-describedby="{{ $selectId }}-error" @endif
-        {{ $attributes->merge(['class' => 'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-base text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 '.($error ? 'border-[var(--color-danger)]' : '')]) }}
+        @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+        @if ((string) $errorMessage !== '') aria-invalid="true" @endif
+        {{ $attributes->merge(['class' => 'ss-control text-base']) }}
     >
         {{ $slot }}
     </select>
 
-    @if ($error)
-        <p id="{{ $selectId }}-error" class="mt-1 text-xs font-semibold text-[var(--color-danger)]">{{ $error }}</p>
+    @if ((string) $errorMessage !== '')
+        <p id="{{ $selectId }}-error" class="ss-error">{{ $errorMessage }}</p>
+    @elseif ((string) $hintMessage !== '')
+        <p id="{{ $selectId }}-hint" class="ss-hint">{{ $hintMessage }}</p>
     @endif
 </div>

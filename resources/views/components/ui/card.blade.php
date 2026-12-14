@@ -1,18 +1,31 @@
 @props([
     'padding' => 'p-5',
+    'variant' => 'default',
 ])
 
-<div {{ $attributes->merge(['class' => 'rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-card '.$padding]) }}>
+@php
+    $variants = [
+        'default'     => '',
+        'interactive' => 'ss-card-interactive',
+        'danger'      => 'ss-card-danger',
+        'flat'        => 'ss-card-flat',
+    ];
+    $variantClass = $variants[$variant] ?? '';
+@endphp
+
+<div {{ $attributes->merge(['class' => 'ss-card '.$variantClass]) }}>
     @isset($header)
-        <div class="mb-4 flex items-center justify-between gap-3">
+        <div class="ss-card-header {{ $variant === 'danger' ? 'ss-card-header-danger' : '' }}">
             {{ $header }}
         </div>
     @endisset
 
-    {{ $slot }}
+    <div class="{{ $padding }}">
+        {{ $slot }}
+    </div>
 
     @isset($footer)
-        <div class="mt-4">
+        <div class="ss-card-footer">
             {{ $footer }}
         </div>
     @endisset

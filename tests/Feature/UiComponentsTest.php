@@ -28,11 +28,12 @@ class UiComponentsTest extends TestCase
         }
 
         $processing = Blade::render("<x-ui.status-pill status='processing' />");
-        $this->assertStringContainsString('animate-pulse', $processing);
-        $this->assertStringNotContainsString('rose-700', $processing, 'processing must never use failed styling');
+        $this->assertStringContainsString('ss-pulse', $processing);
+        $this->assertStringContainsString('ss-pill-warning', $processing);
+        $this->assertStringNotContainsString('ss-pill-danger', $processing, 'processing must never use failed styling');
 
         $failed = Blade::render("<x-ui.status-pill status='failed' />");
-        $this->assertStringContainsString('rose-700', $failed);
+        $this->assertStringContainsString('ss-pill-danger', $failed);
     }
 
     public function test_money_component_formats_naira_with_tabular_numerals(): void
@@ -48,10 +49,10 @@ class UiComponentsTest extends TestCase
     {
         $html = Blade::render('<x-ui.button loading>Pay</x-ui.button>');
 
-        $this->assertStringContainsString('min-h-[44px]', $html);
+        $this->assertStringContainsString('ss-btn', $html);
         $this->assertStringContainsString('aria-busy="true"', $html);
         $this->assertStringContainsString('disabled', $html);
-        $this->assertStringContainsString('animate-spin', $html);
+        $this->assertStringContainsString('ss-spinner', $html);
     }
 
     public function test_input_component_associates_label_and_error(): void

@@ -50,7 +50,7 @@ class TransactionStatusUiTest extends TestCase
         $response->assertOk()
             ->assertSee('PROC-UI-1')
             ->assertSee('Processing')
-            ->assertSee('bg-amber-100', escape: false)          // amber pill
+            ->assertSee('ss-pill-warning', escape: false)       // warning pill
             ->assertSee('Confirming with network/provider')
             ->assertSee('funds are safely held, not lost')
             ->assertSee('Do not re-purchase')

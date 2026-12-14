@@ -168,7 +168,18 @@
     --ss-success: var(--ss-primary);
     --ss-focus: #126e3c;
     --ss-focus-offset: #ffffff;
-    --ss-whatsapp: #25D366;
+    --ss-whatsapp: #25D366; /* brand exception: WhatsApp entry point only */
+
+    /* Code surfaces (API docs, curl/JSON snippets). Always dark, in both
+       modes, like a terminal: the panel is the same surface in Light and
+       Dark, so its inks are proven against --ss-code-bg only. */
+    --ss-code-bg: #090f33;        /* brand-950 */
+    --ss-code-fg: #e2e8f0;        /* 8.48:1 on code-bg */
+    --ss-code-key: #93c5fd;       /* 5.94:1 */
+    --ss-code-string: #86efac;    /* 7.50:1 */
+    --ss-code-method: #fcd34d;    /* 7.31:1 */
+    --ss-code-comment: #a5b4c8;   /* 5.15:1 */
+    --ss-code-prompt: #c4b5fd;    /* 5.82:1 */
 
     /* Data-category palette (admin mappings/charts only) */
     --ss-cat-1-fg: #126e3c; --ss-cat-1-bg: #e9faf0;
@@ -809,6 +820,31 @@ html.dark {
     .ss-cat-4 { background-color: var(--ss-cat-4-bg); color: var(--ss-cat-4-fg); }
     .ss-cat-5 { background-color: var(--ss-cat-5-bg); color: var(--ss-cat-5-fg); }
     .ss-cat-6 { background-color: var(--ss-cat-6-bg); color: var(--ss-cat-6-fg); }
+
+    /* ── Code block (API docs, snippets) ───────────────────── */
+    /* Same dark terminal surface in Light and Dark: the panel carries its
+       own ink, so no mode swap is needed and no `dark:` override exists. */
+    .ss-code {
+        max-width: 100%;
+        overflow-x: auto;
+        padding: var(--ss-space-4);
+        border-radius: var(--ss-radius-md);
+        background-color: var(--ss-code-bg);
+        color: var(--ss-code-fg);
+        font-family: var(--ss-font-mono);
+        font-size: var(--ss-text-mono);
+        line-height: 1.65;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+    .ss-code:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
+    .ss-code-key { color: var(--ss-code-key); }
+    .ss-code-string { color: var(--ss-code-string); }
+    .ss-code-method { color: var(--ss-code-method); }
+    .ss-code-comment { color: var(--ss-code-comment); }
+    .ss-code-prompt { color: var(--ss-code-prompt); }
 
     /* ── Money ─────────────────────────────────────────────── */
     .ss-money { font-variant-numeric: tabular-nums; white-space: nowrap; }

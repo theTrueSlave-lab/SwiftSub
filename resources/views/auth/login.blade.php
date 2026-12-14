@@ -4,9 +4,9 @@
 @section('subtitle', 'Data · Airtime · Bills · Pins')
 
 @section('content')
-<div class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-card">
-    <p class="text-sm font-extrabold text-[var(--color-ink)]">Welcome back</p>
-    <p class="mt-0.5 text-xs text-[var(--color-body)]">Log in to continue to your wallet.</p>
+<x-ui.card padding="p-6">
+    <p class="text-sm font-extrabold text-[var(--ss-ink)]">Welcome back</p>
+    <p class="mt-0.5 text-xs text-[var(--ss-body)]">Log in to continue to your wallet.</p>
 
     <form method="POST" action="{{ route('login.attempt') }}" class="mt-5 space-y-4">
         @csrf
@@ -18,13 +18,11 @@
             <x-ui.input name="password" type="password" label="Password"
                         required autocomplete="current-password" />
             <div class="text-right">
-                <a href="{{ route('password.request') }}" class="text-[11px] font-bold text-[var(--color-primary)] hover:underline">Forgot password?</a>
+                <a href="{{ route('password.request') }}" class="inline-flex min-h-[44px] items-center text-xs font-bold text-[var(--ss-primary-ink)] hover:underline">Forgot password?</a>
             </div>
         </div>
 
-        <label class="flex min-h-[44px] items-center gap-2 text-xs font-semibold text-[var(--color-body)]">
-            <input type="checkbox" name="remember" class="h-4 w-4 rounded accent-[#1fa55a]"> Remember me
-        </label>
+        <x-ui.checkbox name="remember" label="Remember me" />
 
         <x-ui.button type="submit" class="w-full">Log in</x-ui.button>
     </form>
@@ -32,13 +30,13 @@
     <!-- Fingerprint login - passwordless -->
     <div class="mt-5">
         <div class="relative">
-            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[var(--color-border)]"></div></div>
-            <div class="relative flex justify-center text-[11px] uppercase"><span class="bg-[var(--color-surface)] px-2 text-[var(--color-body)]">Or quick login</span></div>
+            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[var(--ss-border)]"></div></div>
+            <div class="relative flex justify-center text-[11px] uppercase"><span class="bg-[var(--ss-surface)] px-2 text-[var(--ss-muted)]">Or quick login</span></div>
         </div>
 
         <button type="button" id="webauthn-login-btn"
-                class="tap-target mt-4 flex w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-brand-800/20 bg-gradient-to-br from-slate-50 to-white py-4 text-sm font-bold text-slate-700 shadow-sm transition-all hover:border-brand-800/40 hover:from-brand-50 hover:to-white active:scale-[0.98] dark:border-slate-700 dark:from-slate-800 dark:to-slate-900 dark:text-slate-200">
-            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-brand-800 text-white shadow-float" aria-hidden="true">
+                class="mt-4 flex min-h-[44px] w-full flex-col items-center justify-center gap-2 rounded-[var(--ss-radius-lg)] border border-[var(--ss-border-control)] bg-[var(--ss-surface)] py-4 text-sm font-bold text-[var(--ss-ink)] transition-colors hover:border-[var(--ss-primary)] hover:bg-[var(--ss-primary-soft)] active:scale-[0.98]">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--ss-brand)] text-[var(--ss-on-brand)] shadow-float" aria-hidden="true">
                 <svg viewBox="0 0 100 100" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M56.00 55.50A3.5 4.5 0 1 1 54.25 56.10"/>
                     <path d="M51.58 69.34A10 11 0 1 1 63.66 53.50"/>
@@ -60,19 +58,19 @@
                 </svg>
             </span>
             <span id="webauthn-login-label">Login with Fingerprint</span>
-            <span class="text-[11px] font-normal text-[var(--color-body)]">No email needed - just tap</span>
+            <span class="text-[11px] font-normal text-[var(--ss-muted)]">No email needed - just tap</span>
         </button>
 
         <p id="webauthn-login-status" role="status" aria-live="polite"
-           class="mt-3 min-h-[18px] text-center text-xs font-bold text-slate-600 dark:text-slate-300"></p>
-        <p id="webauthn-hint" class="text-center text-[11px] text-slate-500 dark:text-slate-400"></p>
+           class="mt-3 min-h-[18px] text-center text-xs font-bold text-[var(--ss-body)]"></p>
+        <p id="webauthn-hint" class="text-center text-[11px] text-[var(--ss-muted)]"></p>
     </div>
 
-    <p class="mt-4 text-center text-xs text-[var(--color-body)]">
+    <p class="mt-4 text-center text-xs text-[var(--ss-body)]">
         New to SwiftSub?
-        <a href="{{ route('register') }}" class="font-bold text-[var(--color-primary)] hover:underline">Create an account</a>
+        <a href="{{ route('register') }}" class="inline-flex min-h-[44px] items-center font-bold text-[var(--ss-primary-ink)] hover:underline">Create an account</a>
     </p>
-</div>
+</x-ui.card>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -81,11 +79,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const label = document.getElementById('webauthn-login-label');
     const emailInput = document.getElementById('email-input');
 
+    // Tones map to the semantic status tokens (never Tailwind palettes).
+    const TONES = {
+        error: 'text-[var(--ss-danger-ink)]',
+        ok: 'text-[var(--ss-primary-ink)]',
+        info: 'text-[var(--ss-body)]',
+    };
     const setStatus = (message, tone) => {
         if (!status) return;
         status.textContent = message;
-        status.className = 'mt-3 min-h-[18px] text-center text-xs font-bold ' +
-            (tone === 'error' ? 'text-rose-600' : tone === 'ok' ? 'text-emerald-600' : 'text-slate-600 dark:text-slate-300');
+        status.className = 'mt-3 min-h-[18px] text-center text-xs font-bold ' + (TONES[tone] || TONES.info);
     };
 
     if (emailInput) {

@@ -9,8 +9,8 @@
     @csrf
 
     {{-- 1 · Account details --}}
-    <section class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-card">
-        <p class="text-sm font-extrabold text-[var(--color-ink)]">1 · Account Details</p>
+    <section class="ss-card p-5">
+        <p class="text-sm font-extrabold text-[var(--ss-ink)]">1 · Account Details</p>
 
         <div class="mt-4 space-y-4">
             <x-ui.input name="name" label="Full name" required autocomplete="name" />
@@ -20,9 +20,9 @@
     </section>
 
     {{-- 2 · Security --}}
-    <section class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-card">
-        <p class="text-sm font-extrabold text-[var(--color-ink)]">2 · Security &amp; 4-Digit Transaction PIN</p>
-        <p class="mt-1 text-xs text-[var(--color-body)]">The PIN authorises every purchase. Never share it.</p>
+    <section class="ss-card p-5">
+        <p class="text-sm font-extrabold text-[var(--ss-ink)]">2 · Security &amp; 4-Digit Transaction PIN</p>
+        <p class="mt-1 text-xs text-[var(--ss-body)]">The PIN authorises every purchase. Never share it.</p>
 
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
             <x-ui.input name="password" type="password" label="Password" required autocomplete="new-password" hint="At least 8 characters." />
@@ -39,31 +39,32 @@
     </section>
 
     {{-- 3 · Referral --}}
-    <section class="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-card">
-        <p class="text-sm font-extrabold text-[var(--color-ink)]">3 · Referral Code <span class="font-bold text-[var(--color-body)]">(optional)</span></p>
+    <section class="ss-card p-5">
+        <p class="text-sm font-extrabold text-[var(--ss-ink)]">3 · Referral Code <span class="font-bold text-[var(--ss-muted)]">(optional)</span></p>
 
         <div class="mt-4">
             <x-ui.input name="referral_code" label="Referral code" :value="$referral_code ?? null"
                         placeholder="Enter referral code if you have one" maxlength="20" />
             @if(!empty($referral_code))
-                <p class="mt-1 text-[11px] font-bold text-green-600">✓ Referral code applied: {{ $referral_code }}</p>
+                <p class="mt-1 text-[11px] font-bold text-[var(--ss-primary-ink)]">✓ Referral code applied: {{ $referral_code }}</p>
             @endif
         </div>
     </section>
 
     <div>
-        <label class="flex items-start gap-2 text-xs text-[var(--color-body)]">
-            <input type="checkbox" name="terms" required class="mt-0.5 h-4 w-4 rounded accent-[#1fa55a]">
-            <span>I agree to the <a href="{{ route('terms') }}" class="font-bold text-[var(--color-primary)] underline">Terms of Service</a> &amp; <a href="{{ route('privacy') }}" class="font-bold text-[var(--color-primary)] underline">Privacy Policy</a>, and to KYC identity verification.</span>
-        </label>
-        @error('terms') <p class="mt-1 text-xs font-semibold text-rose-500">{{ $message }}</p> @enderror
+        <x-ui.checkbox name="terms" required>
+            <span>I agree to the <a href="{{ route('terms') }}" class="font-bold text-[var(--ss-primary-ink)] underline">Terms of Service</a> &amp; <a href="{{ route('privacy') }}" class="font-bold text-[var(--ss-primary-ink)] underline">Privacy Policy</a>, and to KYC identity verification.</span>
+        </x-ui.checkbox>
+        @error('terms')
+            <p class="ss-error" role="alert">{{ $message }}</p>
+        @enderror
     </div>
 
     <x-ui.button type="submit" class="w-full">Create account · get my funding account</x-ui.button>
 </form>
 
-<p class="mt-4 text-center text-xs text-[var(--color-body)]">
+<p class="mt-4 text-center text-xs text-[var(--ss-body)]">
     Already registered?
-    <a href="{{ route('login') }}" class="font-bold text-[var(--color-primary)] hover:underline">Log in</a>
+    <a href="{{ route('login') }}" class="inline-flex min-h-[44px] items-center font-bold text-[var(--ss-primary-ink)] hover:underline">Log in</a>
 </p>
 @endsection

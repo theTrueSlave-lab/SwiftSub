@@ -35,9 +35,9 @@
         </div>
 
         <button type="button" id="webauthn-login-btn"
-                class="mt-4 flex min-h-[44px] w-full flex-col items-center justify-center gap-2 rounded-[var(--ss-radius-lg)] border border-[var(--ss-border-control)] bg-[var(--ss-surface)] py-4 text-sm font-bold text-[var(--ss-ink)] transition-colors hover:border-[var(--ss-primary)] hover:bg-[var(--ss-primary-soft)] active:scale-[0.98]">
-            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--ss-brand)] text-[var(--ss-on-brand)] shadow-float" aria-hidden="true">
-                <svg viewBox="0 0 100 100" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                class="mt-4 flex min-h-[56px] w-full items-center gap-2.5 rounded-[var(--ss-radius-md)] border border-[var(--ss-border-control)] bg-[var(--ss-surface)] px-4 py-2.5 text-left transition hover:bg-[var(--ss-surface-2)] active:scale-[0.99] disabled:cursor-progress sm:gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--ss-brand)] text-[var(--ss-on-brand)]" aria-hidden="true">
+                <svg viewBox="0 0 100 100" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M56.00 55.50A3.5 4.5 0 1 1 54.25 56.10"/>
                     <path d="M51.58 69.34A10 11 0 1 1 63.66 53.50"/>
                     <path d="M44.25 73.56A17 19 0 1 1 70.74 61.30"/>
@@ -57,13 +57,18 @@
                     <path d="M72.43 82.64A38 40 0 0 1 35.00 89.59"/>
                 </svg>
             </span>
-            <span id="webauthn-login-label">Login with Fingerprint</span>
-            <span class="text-[11px] font-normal text-[var(--ss-muted)]">No email needed - just tap</span>
+            <span class="min-w-0 flex-1">
+                <span id="webauthn-login-label" class="block whitespace-nowrap text-sm font-bold leading-tight tracking-tight text-[var(--ss-ink)]">Login with Fingerprint</span>
+                <span id="webauthn-hint" class="mt-0.5 block whitespace-nowrap text-xs tracking-tight text-[var(--ss-muted)]">
+                    <span id="webauthn-login-status" role="status" aria-live="polite" aria-atomic="true">No email needed — tap to verify</span>
+                </span>
+            </span>
+            <svg class="h-4 w-4 shrink-0 text-[var(--ss-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
         </button>
 
-        <p id="webauthn-login-status" role="status" aria-live="polite"
-           class="mt-3 min-h-[18px] text-center text-xs font-bold text-[var(--ss-body)]"></p>
-        <p id="webauthn-hint" class="text-center text-[11px] text-[var(--ss-muted)]"></p>
+        <p id="webauthn-login-error" role="alert" class="mt-2 hidden rounded-[var(--ss-radius-sm)] bg-[var(--ss-danger-soft)] px-3 py-2 text-xs font-semibold text-[var(--ss-danger-ink)]"></p>
     </div>
 
     <p class="mt-4 text-center text-xs text-[var(--ss-body)]">
@@ -77,18 +82,29 @@ document.addEventListener('DOMContentLoaded', function () {
     const btn = document.getElementById('webauthn-login-btn');
     const status = document.getElementById('webauthn-login-status');
     const label = document.getElementById('webauthn-login-label');
+    const errorBox = document.getElementById('webauthn-login-error');
     const emailInput = document.getElementById('email-input');
 
     // Tones map to the semantic status tokens (never Tailwind palettes).
     const TONES = {
         error: 'text-[var(--ss-danger-ink)]',
         ok: 'text-[var(--ss-primary-ink)]',
-        info: 'text-[var(--ss-body)]',
+        info: 'text-[var(--ss-muted)]',
     };
     const setStatus = (message, tone) => {
         if (!status) return;
         status.textContent = message;
-        status.className = 'mt-3 min-h-[18px] text-center text-xs font-bold ' + (TONES[tone] || TONES.info);
+        status.className = TONES[tone] || TONES.info;
+    };
+    const clearError = () => {
+        if (!errorBox) return;
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+    };
+    const showError = (message) => {
+        if (!errorBox) return;
+        errorBox.textContent = message;
+        errorBox.classList.remove('hidden');
     };
 
     if (emailInput) {
@@ -102,6 +118,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (btn) {
         btn.addEventListener('click', async function () {
             const email = emailInput ? emailInput.value.trim() : '';
+            clearError();
             btn.disabled = true;
             if (label) label.textContent = 'Waiting for fingerprint…';
             try {
@@ -109,19 +126,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 setStatus('Verified! Redirecting…', 'ok');
                 window.location.href = result.redirect || '/dashboard';
             } catch (e) {
-                setStatus(window.SwiftSubWebAuthn.friendlyError(e), 'error');
+                const message = window.SwiftSubWebAuthn?.friendlyError?.(e)
+                    || 'Something went wrong. Please try again.';
+                setStatus('Tap to try again', 'info');
+                showError(message);
                 btn.disabled = false;
                 if (label) label.textContent = 'Login with Fingerprint';
             }
-        });
-    }
-
-    if (window.SwiftSubWebAuthn) {
-        window.SwiftSubWebAuthn.isPlatformAuthenticatorAvailable().then((available) => {
-            const hint = document.getElementById('webauthn-hint');
-            if (hint) hint.textContent = available
-                ? 'Fingerprint available on this device'
-                : 'Use Android Chrome or iPhone Safari for fingerprint login';
         });
     }
 });

@@ -2,7 +2,7 @@
 {{-- Login alert — uses Laravel's built-in markdown mail components --}}
 
 <x-slot:header>
-    <h2 style="margin:0; color:#0f9d58; font-weight:800;">Swift<span style="color:#142464;">Sub</span></h2>
+    <h2 style="margin:0; color:{{ config('design.primary') }}; font-weight:800;">Swift<span style="color:{{ config('design.brand') }};">Sub</span></h2>
 </x-slot:header>
 
 ## New sign-in to your account

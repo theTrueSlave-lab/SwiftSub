@@ -1,15 +1,16 @@
+<?php $c = config('design'); ?>
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
     <title>SwiftSub Statement</title>
     <style>
-        body { font-family: sans-serif; font-size: 11px; color: #1e293b; }
+        body { font-family: sans-serif; font-size: 11px; color: {{ $c['ink'] }}; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th { background: #0f172a; color: #fff; padding: 6px; text-align: left; font-size: 10px; text-transform: uppercase; }
-        td { padding: 6px; border-bottom: 1px solid #e2e8f0; }
+        th { background: {{ $c['ink'] }}; color: {{ $c['surface'] }}; padding: 6px; text-align: left; font-size: 11px; text-transform: uppercase; }
+        td { padding: 6px; border-bottom: 1px solid {{ $c['border'] }}; }
         .header { text-align: center; margin-bottom: 20px; }
-        .summary { margin-top: 15px; padding: 10px; background: #f1f5f9; border-radius: 8px; }
+        .summary { margin-top: 15px; padding: 10px; background: {{ $c['canvas'] }}; border-radius: 8px; }
     </style>
 </head>
 <body>
@@ -43,6 +44,6 @@
         </tbody>
     </table>
 
-    <p style="margin-top:20px; text-align:center; font-size:9px; color:#94a3b8;">SwiftSub — This is a computer generated statement</p>
+    <p style="margin-top:20px; text-align:center; font-size:11px; color:{{ $c['muted'] }};">SwiftSub — This is a computer generated statement</p>
 </body>
 </html>

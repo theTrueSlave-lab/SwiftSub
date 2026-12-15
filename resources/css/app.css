@@ -20,50 +20,12 @@
    Views may use semantic tokens or component classes; never raw hex,
    Tailwind palette utilities or `dark:` colour overrides.
 
-   `@theme` keeps the legacy `--color-*` names alive for unmigrated
-   pages. They alias the `--ss-*` layer, so light/dark still resolves
-   from one source of truth.
+   `@theme` exposes only fonts and shadows; colours live in the
+   `--ss-*` layer so light/dark resolves from one source of truth.
    ───────────────────────────────────────────────────────────── */
 @theme {
     --font-sans: var(--ss-font-sans);
     --font-mono: var(--ss-font-mono);
-
-    /* Legacy semantic aliases (Stage A compatibility shims). */
-    --color-surface: var(--ss-surface);
-    --color-surface-muted: var(--ss-canvas);
-    --color-ink: var(--ss-ink);
-    --color-body: var(--ss-body);
-    --color-border: var(--ss-border);
-    --color-primary: var(--ss-primary);
-    --color-trust: var(--ss-trust);
-    --color-warning: var(--ss-warning);
-    --color-danger: var(--ss-danger);
-
-    /* Legacy brand/accent palette kept for the existing views */
-    --color-brand-50: #f0f3ff;
-    --color-brand-100: #dfe6ff;
-    --color-brand-200: #c3d0ff;
-    --color-brand-300: #9db1f5;
-    --color-brand-400: #6d84d8;
-    --color-brand-500: #4359b8;
-    --color-brand-600: #2c3f96;
-    --color-brand-700: #1e2f7c;
-    --color-brand-800: #142464;
-    --color-brand-900: #0e1a4e;
-    --color-brand-950: #090f33;
-    /* Full accent scale: every shade used by a view must exist here, or the
-       utility silently compiles to nothing. */
-    --color-accent-50: #e9faf0;
-    --color-accent-100: #cbf3dd;
-    --color-accent-200: #9fe7c2;
-    --color-accent-300: #66d6a0;
-    --color-accent-400: #34c373;
-    --color-accent-500: #1fa55a;
-    --color-accent-600: #178a4b;
-    --color-accent-700: #126e3c;
-    --color-accent-800: #115a33;
-    --color-accent-900: #0f4a2b;
-    --color-accent-950: #062a17;
 
     --shadow-card: var(--ss-shadow-card);
     --shadow-float: var(--ss-shadow-float);
@@ -295,10 +257,16 @@ html.dark {
         display: none !important;
     }
 
-    /* Badges/captions never smaller than 11px. */
+    /* Badges never smaller than 11px. */
     .ss-badge,
     .ss-caption {
         font-size: max(11px, 0.6875rem);
+    }
+
+    /* Native checkboxes/radios use the brand green in both modes. */
+    input[type='checkbox'],
+    input[type='radio'] {
+        accent-color: var(--ss-primary);
     }
 
     /* One focus language for every interactive element. */
@@ -802,6 +770,53 @@ html.dark {
         min-width: var(--ss-control-md);
         min-height: var(--ss-control-md);
         color: var(--ss-muted);
+    }
+
+    /* ── Admin data-table controls ─────────────────────────── */
+    /* Dense (32–36px) only on fine pointers; touch always gets 44px. */
+    .ss-table-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: var(--ss-control-sm);
+        padding: 0 var(--ss-space-2);
+        border: 1px solid transparent;
+        border-radius: var(--ss-radius-sm);
+        font-family: var(--ss-font-sans);
+        font-size: var(--ss-text-caption);
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .ss-table-action:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
+    @media (pointer: coarse) {
+        .ss-table-action { min-height: var(--ss-control-md); min-width: var(--ss-control-md); }
+    }
+    /* Admin tables may only be dense on pointer devices; touch keeps 44px. */
+    @media (pointer: coarse) {
+        .ss-table-region :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']), select, textarea, button, a[href], label:has(input[type='checkbox']), label:has(input[type='radio'])) {
+            min-height: var(--ss-control-md);
+        }
+        .ss-table-region :is(button, a[href]) { min-width: var(--ss-control-md); }
+    }
+
+    /* Admin form controls keep the 44px default outside data tables. */
+    .admin-main :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']), select, textarea) {
+        min-height: var(--ss-control-md);
+    }
+    .admin-main :is(label:has(input[type='checkbox']), label:has(input[type='radio'])) {
+        display: inline-flex;
+        min-height: var(--ss-control-md);
+        align-items: center;
+    }
+    /* Checkbox hit areas in data tables are always 44px (design contract). */
+    .ss-table-region :is(label:has(input[type='checkbox']), label:has(input[type='radio'])) {
+        display: inline-flex;
+        min-height: var(--ss-control-md);
+        align-items: center;
     }
 
     /* ── Data-category chips (admin mappings/charts only) ──── */

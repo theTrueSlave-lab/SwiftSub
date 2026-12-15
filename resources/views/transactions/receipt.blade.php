@@ -1,30 +1,31 @@
 {{-- dompdf receipt: supports both successful and failed with reason --}}
+<?php $c = config('design'); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <title>SwiftSub Receipt {{ $tx->reference }}</title>
     <style>
-        body { font-family: DejaVu Sans, sans-serif; color: #142464; margin: 24px; }
-        .header { border-bottom: 3px solid {{ $tx->status === 'successful' ? '#1fa55a' : '#ef4444' }}; padding-bottom: 10px; margin-bottom: 16px; }
-        .brand { font-size: 22px; font-weight: bold; color: #142464; }
-        .tag   { font-size: 11px; color: #64748b; }
-        .badge-success { display: inline-block; background: #1fa55a; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
-        .badge-failed { display: inline-block; background: #ef4444; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
-        .badge-refunded { display: inline-block; background: #0ea5e9; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
-        .badge-processing { display: inline-block; background: #d97706; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
-        .badge-pending { display: inline-block; background: #f59e0b; color: #1f2937; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        body { font-family: DejaVu Sans, sans-serif; color: {{ $c['brand'] }}; margin: 24px; }
+        .header { border-bottom: 3px solid {{ $tx->status === 'successful' ? $c['primary_fill'] : $c['danger'] }}; padding-bottom: 10px; margin-bottom: 16px; }
+        .brand { font-size: 22px; font-weight: bold; color: {{ $c['brand'] }}; }
+        .tag   { font-size: 11px; color: {{ $c['muted'] }}; }
+        .badge-success { display: inline-block; background: {{ $c['primary_fill'] }}; color: {{ $c['surface'] }}; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .badge-failed { display: inline-block; background: {{ $c['danger'] }}; color: {{ $c['surface'] }}; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .badge-refunded { display: inline-block; background: {{ $c['trust'] }}; color: {{ $c['surface'] }}; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .badge-processing { display: inline-block; background: {{ $c['warning_fill'] }}; color: {{ $c['ink'] }}; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+        .badge-pending { display: inline-block; background: {{ $c['warning_fill'] }}; color: {{ $c['ink'] }}; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
         table  { width: 100%; border-collapse: collapse; margin-top: 8px; }
-        td     { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
-        td.k   { color: #64748b; width: 40%; }
+        td     { padding: 8px 4px; border-bottom: 1px solid {{ $c['border'] }}; font-size: 13px; }
+        td.k   { color: {{ $c['muted'] }}; width: 40%; }
         td.v   { font-weight: bold; text-align: right; }
-        .total { background: #f0f3ff; }
+        .total { background: {{ $c['trust_soft'] }}; }
         .total td { border-bottom: none; font-size: 15px; }
-        .fail-box { margin-top: 16px; background: #fef2f2; border: 1px solid #fecaca; padding: 12px; border-radius: 8px; }
-        .fail-title { font-size: 12px; font-weight: bold; color: #dc2626; }
-        .fail-reason { font-size: 13px; color: #991b1b; margin-top: 4px; }
-        .success-box { margin-top: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px; border-radius: 8px; font-size: 12px; color: #166534; }
-        .footer { margin-top: 22px; font-size: 10px; color: #94a3b8; text-align: center; line-height: 1.6; }
+        .fail-box { margin-top: 16px; background: {{ $c['danger_soft'] }}; border: 1px solid {{ $c['danger'] }}; padding: 12px; border-radius: 8px; }
+        .fail-title { font-size: 12px; font-weight: bold; color: {{ $c['danger'] }}; }
+        .fail-reason { font-size: 13px; color: {{ $c['danger'] }}; margin-top: 4px; }
+        .success-box { margin-top: 16px; background: {{ $c['primary_soft'] }}; border: 1px solid {{ $c['primary_fill'] }}; padding: 12px; border-radius: 8px; font-size: 12px; color: {{ $c['primary'] }}; }
+        .footer { margin-top: 22px; font-size: 11px; color: {{ $c['muted'] }}; text-align: center; line-height: 1.6; }
     </style>
 </head>
 <body>
@@ -89,7 +90,7 @@
             <div class="fail-title">TRANSACTION {{ strtoupper($statusLabel) }}</div>
             <div class="fail-reason">{{ $reason }}</div>
             @if(in_array($tx->status, ['refunded', 'failed'], true))
-                <div style="margin-top:8px; font-size:11px; color:#16a34a; font-weight:bold;">✅ Refunded: <x-ui.money :amount="$tx->total_debited" /> returned to your wallet</div>
+                <div style="margin-top:8px; font-size:11px; color:{{ $c['primary'] }}; font-weight:bold;">✅ Refunded: <x-ui.money :amount="$tx->total_debited" /> returned to your wallet</div>
             @endif
         </div>
     @else
@@ -122,7 +123,7 @@
         <div class="success-box">
             <div style="font-weight:bold; margin-bottom:6px;">🎓 Your Result-Checker PIN{{ count($cleanPins)>1 ? 's ('.count($cleanPins).')' : '' }}:</div>
             @foreach($cleanPins as $idx=>$p)
-                <div style="margin:4px 0; padding:6px 10px; background:#ffffff; border:1px solid #bbf7d0; border-radius:6px; font-family:monospace; font-weight:bold;">PIN {{ $idx+1 }}: {{ $p['pin'] }}</div>
+                <div style="margin:4px 0; padding:6px 10px; background:{{ $c['surface'] }}; border:1px solid {{ $c['primary_fill'] }}; border-radius:6px; font-family:monospace; font-weight:bold;">PIN {{ $idx+1 }}: {{ $p['pin'] }}</div>
             @endforeach
         </div>
         @else

@@ -1,26 +1,27 @@
+<?php $c = config('design'); ?>
 <!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <style>
-        body { font-family: DejaVu Sans, sans-serif; color: #1a1a2e; font-size: 10px; margin: 34px 40px; }
-        .brand { font-size: 22px; font-weight: bold; color: #0f9d58; }
-        .brand span { color: #1a1a2e; }
-        .tagline { font-size: 10px; color: #666; margin-top: 2px; }
-        h2.section { background: #0f9d58; color: #fff; padding: 5px 9px; font-size: 12px; margin: 16px 0 6px; border-radius: 3px; }
-        h3.network { font-size: 11px; margin: 10px 0 3px; color: #0f9d58; border-bottom: 1px solid #ddd; padding-bottom: 2px; }
+        body { font-family: DejaVu Sans, sans-serif; color: {{ $c['ink'] }}; font-size: 11px; margin: 34px 40px; }
+        .brand { font-size: 22px; font-weight: bold; color: {{ $c['primary'] }}; }
+        .brand span { color: {{ $c['brand'] }}; }
+        .tagline { font-size: 11px; color: {{ $c['muted'] }}; margin-top: 2px; }
+        h2.section { background: {{ $c['primary'] }}; color: {{ $c['surface'] }}; padding: 5px 9px; font-size: 12px; margin: 16px 0 6px; border-radius: 3px; }
+        h3.network { font-size: 11px; margin: 12px 0 3px; color: {{ $c['primary'] }}; border-bottom: 1px solid {{ $c['border'] }}; padding-bottom: 2px; }
         table { width: 100%; border-collapse: collapse; }
-        th { text-align: left; font-size: 9px; color: #888; text-transform: uppercase; padding: 2px 6px; border-bottom: 1px solid #ddd; }
-        td { padding: 3px 6px; border-bottom: 1px solid #f0f0f0; }
+        th { text-align: left; font-size: 11px; color: {{ $c['muted'] }}; text-transform: uppercase; padding: 3px 6px; border-bottom: 1px solid {{ $c['border'] }}; }
+        td { padding: 4px 6px; border-bottom: 1px solid {{ $c['border'] }}; }
         td.price { text-align: right; font-weight: bold; white-space: nowrap; }
-        tr:nth-child(even) td { background: #fafafa; }
-        tr.social td { background: #f3e8ff !important; }
-        .type { color: #555; font-size: 9px; }
-        .social-badge { background: #7c3aed; color: #fff; font-size: 7px; font-weight: bold; padding: 1px 4px; border-radius: 3px; margin-left: 4px; text-transform: uppercase; }
-        .social-label { color: #7c3aed; font-size: 8px; font-weight: bold; }
-        .footer { position: fixed; bottom: -28px; left: 0; right: 0; font-size: 8px; color: #999; text-align: center; }
+        tr:nth-child(even) td { background: {{ $c['canvas'] }}; }
+        tr.social td { background: {{ $c['cat_3_soft'] }} !important; }
+        .type { color: {{ $c['body'] }}; font-size: 11px; }
+        .social-badge { background: {{ $c['cat_3'] }}; color: {{ $c['surface'] }}; font-size: 11px; font-weight: bold; padding: 1px 4px; border-radius: 3px; margin-left: 4px; text-transform: uppercase; }
+        .social-label { color: {{ $c['cat_3'] }}; font-size: 11px; font-weight: bold; }
+        .footer { position: fixed; bottom: -28px; left: 0; right: 0; font-size: 11px; color: {{ $c['muted'] }}; text-align: center; }
         .pagebreak { page-break-before: always; }
-        .legend { background: #f3e8ff; border: 1px solid #c4b5fd; padding: 6px 8px; border-radius: 4px; margin: 8px 0; font-size: 9px; }
+        .legend { background: {{ $c['cat_3_soft'] }}; border: 1px solid {{ $c['cat_3'] }}; padding: 6px 8px; border-radius: 4px; margin: 8px 0; font-size: 11px; }
     </style>
 </head>
 <body>
@@ -30,7 +31,7 @@
 <div class="tagline">Official Price List — generated {{ $generatedAt->format('j M Y') }}. All prices in Naira (₦).</div>
 
 <div class="legend">
-    <strong style="color:#7c3aed;">🟣 SOCIAL BUNDLE</strong> = Works ONLY on specific apps (TikTok, Instagram, YouTube, WhatsApp, Facebook). Not for general browsing. Example: <strong>2GB ₦400 TikTok - TIKTOK ONLY</strong> means 2GB usable only inside TikTok app.
+    <strong style="color:{{ $c['cat_3'] }};">🟣 SOCIAL BUNDLE</strong> = Works ONLY on specific apps (TikTok, Instagram, YouTube, WhatsApp, Facebook). Not for general browsing. Example: <strong>2GB ₦400 TikTok - TIKTOK ONLY</strong> means 2GB usable only inside TikTok app.
 </div>
 
 @foreach ($catalog as $category => $services)
@@ -68,7 +69,7 @@
                                     <span style="font-weight:bold;">{{ $social['display_name'] }}</span>
                                     <span class="social-badge">{{ $social['badge'] }}</span>
                                     <span class="social-label"> - {{ $social['label'] }}</span>
-                                    <br><span style="font-size:7px;color:#7c3aed;">{{ $s->name }} @if($showType) ({{ $type }}) @endif — Works only on {{ $social['label'] }}</span>
+                                    <br><span style="font-size:11px;color:{{ $c['cat_3'] }};">{{ $s->name }} @if($showType) ({{ $type }}) @endif — Works only on {{ $social['label'] }}</span>
                                 @else
                                     {{ $s->name }} @if ($showType)<span class="type">({{ $type }})</span>@endif
                                 @endif

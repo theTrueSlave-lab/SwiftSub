@@ -5,32 +5,31 @@
 @section('content')
 <div class="space-y-4">
     <div>
-        <h1 class="text-lg font-extrabold text-slate-800 dark:text-white">All Transactions</h1>
-        <p class="text-xs text-[var(--color-body)]">Every transaction on the platform, with full vendor payloads.</p>
+        <h1 class="text-lg font-extrabold text-[var(--ss-ink)]">All Transactions</h1>
+        <p class="text-xs text-[var(--ss-body)]">Every transaction on the platform, with full vendor payloads.</p>
     </div>
 
     <form method="GET" class="flex flex-wrap items-center gap-2">
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Search reference or user email…"
-               class="flex-1 rounded-xl border-0 bg-white px-4 py-2.5 text-xs shadow-card outline-none min-w-[180px] dark:bg-slate-900">
-        <select name="type" class="rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold shadow-card dark:bg-slate-900">
+               class="flex-1 rounded-xl border-0 bg-[var(--ss-surface)] px-4 py-2.5 text-xs shadow-card outline-none min-w-[180px]">
+        <select name="type" class="rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold shadow-card">
             <option value="">All services</option>
             @foreach (['deposit', 'data', 'airtime', 'cable', 'electricity', 'education', 'adjustment'] as $t)
                 <option value="{{ $t }}" {{ request('type') === $t ? 'selected' : '' }}>{{ ucfirst($t) }}</option>
             @endforeach
         </select>
-        <select name="status" class="rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold shadow-card dark:bg-slate-900">
+        <select name="status" class="rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold shadow-card">
             <option value="">All statuses</option>
             @foreach (['pending', 'successful', 'failed', 'refunded'] as $st)
                 <option value="{{ $st }}" {{ request('status') === $st ? 'selected' : '' }}>{{ ucfirst($st) }}</option>
             @endforeach
         </select>
-        <button class="rounded-xl bg-brand-800 px-4 py-2.5 text-xs font-bold text-white">Filter</button>
+        <button class="rounded-xl bg-[var(--ss-brand)] px-4 py-2.5 text-xs font-bold text-[var(--ss-on-brand)] min-h-11">Filter</button>
     </form>
 
-    <div class="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <div class="ss-scroll overflow-x-auto">
+    <x-ui.table-region label="All transactions">
             <table class="w-full min-w-[820px] text-left text-sm">
-                <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)] dark:bg-slate-800/80">
+                <thead class="bg-[var(--ss-surface-2)] text-[11px] font-bold uppercase tracking-wider text-[var(--ss-body)]">
                     <tr>
                         <th class="px-5 py-3">Reference</th>
                         <th class="px-5 py-3">User</th>
@@ -41,31 +40,30 @@
                         <th class="px-5 py-3"></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody class="divide-y divide-[var(--ss-border)]">
                     @foreach ($transactions as $tx)
-                        <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+                        <tr class="hover:bg-[var(--ss-surface-2)]">
                             <td class="px-5 py-3">
-                                <p class="ss-num text-xs font-bold text-slate-700 dark:text-slate-200">{{ $tx->reference }}</p>
-                                @if ($tx->external_reference)<p class="ss-num text-[11px] text-[var(--color-body)]">{{ $tx->external_reference }}</p>@endif
+                                <p class="ss-num text-xs font-bold text-[var(--ss-ink)]">{{ $tx->reference }}</p>
+                                @if ($tx->external_reference)<p class="ss-num text-[11px] text-[var(--ss-body)]">{{ $tx->external_reference }}</p>@endif
                             </td>
                             <td class="px-5 py-3">
-                                <p class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $tx->user?->name }}</p>
-                                <p class="text-[11px] text-[var(--color-body)]">{{ $tx->user?->email }}</p>
+                                <p class="text-xs font-bold text-[var(--ss-ink)]">{{ $tx->user?->name }}</p>
+                                <p class="text-[11px] text-[var(--ss-body)]">{{ $tx->user?->email }}</p>
                             </td>
-                            <td class="px-5 py-3"><span class="rounded-full bg-slate-100 px-2 py-px text-[11px] font-extrabold uppercase text-slate-500 dark:bg-slate-800">{{ $tx->service_type }}</span></td>
-                            <td class="px-5 py-3 text-right text-xs font-extrabold text-slate-700 dark:text-slate-200"><x-ui.money :amount="$tx->service_type === 'deposit' ? $tx->amount : $tx->total_debited" /></td>
+                            <td class="px-5 py-3"><span class="rounded-full bg-[var(--ss-surface-2)] px-2 py-px text-[11px] font-extrabold uppercase text-[var(--ss-muted)]">{{ $tx->service_type }}</span></td>
+                            <td class="px-5 py-3 text-right text-xs font-extrabold text-[var(--ss-ink)]"><x-ui.money :amount="$tx->service_type === 'deposit' ? $tx->amount : $tx->total_debited" /></td>
                             <td class="px-5 py-3"><x-ui.status-pill :status="$tx->status" /></td>
-                            <td class="px-5 py-3 text-[11px] text-[var(--color-body)]">{{ $tx->created_at->format('d M Y, H:i') }}</td>
+                            <td class="px-5 py-3 text-[11px] text-[var(--ss-body)]">{{ $tx->created_at->format('d M Y, H:i') }}</td>
                             <td class="px-5 py-3 text-right">
-                                <a href="{{ route('admin.transactions.show', $tx) }}" class="rounded-lg bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">View</a>
+                                <a href="{{ route('admin.transactions.show', $tx) }}" class="ss-table-action bg-[var(--ss-surface-2)] text-[var(--ss-body)] hover:bg-[var(--ss-surface-3)]">View</a>
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
-        </div>
-    </div>
+    </x-ui.table-region>
 
-    {{ $transactions->links() }}
+    <x-ui.pagination :paginator="$transactions" />
 </div>
 @endsection

@@ -44,84 +44,84 @@
         return cat.toLowerCase() === this.categoryFilter.toLowerCase() || cat.toLowerCase().includes(this.categoryFilter.toLowerCase());
     }
 }">
-    <a href="{{ route('admin.providers.edit', $provider) }}" class="text-xs font-bold text-[var(--color-body)] hover:text-brand-700 dark:hover:text-white"> Edit provider</a>
+    <a href="{{ route('admin.providers.edit', $provider) }}" class="inline-flex min-h-11 items-center text-xs font-bold text-[var(--ss-body)] hover:text-[var(--ss-primary-ink)]"> Edit provider</a>
 
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h1 class="text-lg font-extrabold text-slate-800 dark:text-white">{{ $provider->name }}  plans ({{ $codes->count() }} total)</h1>
-            <p class="text-xs text-[var(--color-body)]">
-                Pick multiple plans  bulk mark social / same description. Provider pre-selected as <span class="font-bold text-brand-700">{{ $provider->name }}</span>.
+            <h1 class="text-lg font-extrabold text-[var(--ss-ink)]">{{ $provider->name }}  plans ({{ $codes->count() }} total)</h1>
+            <p class="text-xs text-[var(--ss-body)]">
+                Pick multiple plans  bulk mark social / same description. Provider pre-selected as <span class="font-bold text-[var(--ss-primary-ink)]">{{ $provider->name }}</span>.
             </p>
         </div>
         <div class="flex gap-2">
-            <span class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800">{{ $provider->driver }} driver</span>
-            <span class="rounded-full bg-accent-50 px-3 py-1 text-[11px] font-bold text-accent-600">Priority {{ $provider->priority }}</span>
-            <button @click="showAdd = !showAdd" class="rounded-full bg-brand-800 px-4 py-1.5 text-[11px] font-extrabold text-white">+ Add Service</button>
+            <span class="rounded-full bg-[var(--ss-surface-2)] px-3 py-1 text-[11px] font-bold text-[var(--ss-body)]">{{ $provider->driver }} driver</span>
+            <span class="rounded-full bg-[var(--ss-primary-soft)] px-3 py-1 text-[11px] font-bold text-[var(--ss-primary-ink)]">Priority {{ $provider->priority }}</span>
+            <button @click="showAdd = !showAdd" class="min-h-11 rounded-full bg-[var(--ss-brand)] px-4 py-1.5 text-[11px] font-extrabold text-[var(--ss-on-brand)]">+ Add Service</button>
         </div>
     </div>
 
     @if (session('admin.success'))
-        <div class="rounded-2xl bg-accent-50 px-4 py-3 text-xs font-semibold text-accent-700 dark:bg-accent-500/10">{{ session('admin.success') }}</div>
+        <div class="rounded-2xl bg-[var(--ss-primary-soft)] px-4 py-3 text-xs font-semibold text-[var(--ss-primary-ink)]">{{ session('admin.success') }}</div>
     @endif
     @if (session('admin.error'))
-        <div class="rounded-2xl bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-600 dark:bg-rose-500/10">{{ session('admin.error') }}</div>
+        <div class="rounded-2xl bg-[var(--ss-danger-soft)] px-4 py-3 text-xs font-semibold text-[var(--ss-danger-ink)]">{{ session('admin.error') }}</div>
     @endif
     @if ($errors->any())
-        <div class="rounded-2xl bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-500 dark:bg-rose-500/10">{{ $errors->first() }}</div>
+        <div class="rounded-2xl bg-[var(--ss-danger-soft)] px-4 py-3 text-xs font-semibold text-[var(--ss-danger-ink)]">{{ $errors->first() }}</div>
     @endif
 
     <!-- Provider-Level Pricing Bar - NEW -->
-    <div class="rounded-3xl border-2 border-green-200 bg-green-50 p-4 shadow-sm dark:border-green-800 dark:bg-green-900/10">
+    <div class="rounded-3xl border-2 border-[var(--ss-primary)] bg-[var(--ss-primary-soft)] p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h3 class="text-sm font-extrabold text-green-800 dark:text-green-200">💰 Set Price for All {{ $provider->name }} Services — % Markup</h3>
-                <p class="text-[11px] text-green-600">Set any % and it applies to ALL {{ $codes->count() }} services under this provider. Sell = Cost + %.</p>
+                <h3 class="text-sm font-extrabold text-[var(--ss-primary-ink)]">💰 Set Price for All {{ $provider->name }} Services — % Markup</h3>
+                <p class="text-[11px] text-[var(--ss-primary-ink)]">Set any % and it applies to ALL {{ $codes->count() }} services under this provider. Sell = Cost + %.</p>
                 @if($provider->markupPercent() !== null)
-                    <p class="mt-1 text-[11px] font-bold text-green-700">Saved: {{ $provider->markupPercent() }}% on {{ $provider->markupBase() }} ({{ $provider->markupRound() }})</p>
+                    <p class="mt-1 text-[11px] font-bold text-[var(--ss-primary-ink)]">Saved: {{ $provider->markupPercent() }}% on {{ $provider->markupBase() }} ({{ $provider->markupRound() }})</p>
                 @endif
             </div>
-            <span class="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-green-700 dark:bg-slate-800 dark:text-green-400">{{ $codes->count() }} plans</span>
+            <span class="rounded-full bg-[var(--ss-surface)] px-3 py-1 text-[11px] font-bold text-[var(--ss-primary-ink)]">{{ $codes->count() }} plans</span>
         </div>
         <form method="POST" action="{{ route('admin.providers.pricing', $provider) }}" class="mt-3 grid gap-3 sm:grid-cols-5">
             @csrf
             <div>
-                <label class="text-[11px] font-bold uppercase text-green-700">% Increase</label>
-                <input name="markup_percent" type="number" step="0.1" required value="{{ $provider->markupPercent() ?? 10 }}" class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2.5 text-sm font-extrabold text-green-700 dark:bg-slate-900" placeholder="10">
+                <label class="text-[11px] font-bold uppercase text-[var(--ss-primary-ink)]">% Increase</label>
+                <input name="markup_percent" type="number" step="0.1" required value="{{ $provider->markupPercent() ?? 10 }}" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-sm font-extrabold text-[var(--ss-primary-ink)]" placeholder="10">
             </div>
             <div>
-                <label class="text-[11px] font-bold uppercase text-slate-500">Base</label>
-                <select name="markup_base" class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                <label class="text-[11px] font-bold uppercase text-[var(--ss-muted)]">Base</label>
+                <select name="markup_base" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold">
                     <option value="vendor_cost" {{ $provider->markupBase() === 'vendor_cost' ? 'selected' : '' }}>Vendor Cost</option>
                     <option value="cost_price" {{ $provider->markupBase() === 'cost_price' ? 'selected' : '' }}>Cost Price</option>
                 </select>
             </div>
             <div>
-                <label class="text-[11px] font-bold uppercase text-slate-500">Round</label>
-                <select name="markup_round" class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                <label class="text-[11px] font-bold uppercase text-[var(--ss-muted)]">Round</label>
+                <select name="markup_round" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold">
                     <option value="none" {{ $provider->markupRound() === 'none' ? 'selected' : '' }}>No rounding</option>
                     <option value="5" {{ $provider->markupRound() === '5' ? 'selected' : '' }}>To ₦5</option>
                     <option value="10" {{ $provider->markupRound() === '10' ? 'selected' : '' }}>To ₦10</option>
                 </select>
             </div>
             <div>
-                <label class="text-[11px] font-bold uppercase text-slate-500">Apply To</label>
-                <select name="apply_to" class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                <label class="text-[11px] font-bold uppercase text-[var(--ss-muted)]">Apply To</label>
+                <select name="apply_to" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold">
                     <option value="all">All {{ $codes->count() }}</option>
                     <option value="active_only">Active only</option>
                 </select>
             </div>
             <div class="flex items-end">
-                <button type="submit" onclick="return confirm('Apply '+this.form.markup_percent.value+'% to ALL {{ $codes->count() }} {{ $provider->name }} plans?')" class="w-full rounded-xl bg-green-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-green-700">Apply % to All {{ $provider->name }}</button>
+                <button type="submit" onclick="return confirm('Apply '+this.form.markup_percent.value+'% to ALL {{ $codes->count() }} {{ $provider->name }} plans?')" class="w-full rounded-xl bg-[var(--ss-primary)] px-4 py-3 min-h-11 text-xs font-extrabold text-[var(--ss-on-primary)] hover:bg-[var(--ss-primary-hover)]">Apply % to All {{ $provider->name }}</button>
             </div>
         </form>
-        <p class="mt-2 text-[11px] text-slate-500">Example: 500MB SME Cost ₦294 + 15% = ₦338.10 → rounded to ₦340 sell. Updates selling_price for all services under {{ $provider->name }}. Future cost updates keep this % in meta.</p>
+        <p class="mt-2 text-[11px] text-[var(--ss-muted)]">Example: 500MB SME Cost ₦294 + 15% = ₦338.10 → rounded to ₦340 sell. Updates selling_price for all services under {{ $provider->name }}. Future cost updates keep this % in meta.</p>
     </div>
 
     <!-- Bulk Action Bar - appears when any selected -->
-    <div x-show="bulkSelected.length > 0" x-transition class="sticky top-2 z-20 rounded-3xl border-2 border-purple-300 bg-purple-50 p-4 shadow-lg dark:border-purple-700 dark:bg-purple-900/20">
+    <div x-show="bulkSelected.length > 0" x-transition class="sticky top-2 z-20 rounded-3xl border-2 border-[var(--ss-cat-3-fg)] bg-[var(--ss-cat-3-bg)] p-4 shadow-lg">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-sm font-extrabold text-purple-800 dark:text-purple-200"><span x-text="bulkSelected.length"></span> plan(s) selected - bulk edit social & description</p>
-            <button @click="bulkSelected=[]" class="text-[11px] font-bold text-purple-400">Clear</button>
+            <p class="text-sm font-extrabold text-[var(--ss-cat-3-fg)]"><span x-text="bulkSelected.length"></span> plan(s) selected - bulk edit social & description</p>
+            <button @click="bulkSelected=[]" class="inline-flex min-h-11 items-center text-[11px] font-bold text-[var(--ss-cat-3-fg)]">Clear</button>
         </div>
         <form method="POST" action="{{ route('admin.providers.mappings.bulk', $provider) }}" class="mt-3 grid gap-3 md:grid-cols-6">
             @csrf
@@ -129,52 +129,52 @@
                 <input type="hidden" name="bulk_ids[]" :value="id">
             </template>
             <div class="md:col-span-2">
-                <label class="text-[11px] font-bold uppercase text-slate-600">Same Description for all selected</label>
-                <input name="bulk_description" placeholder="e.g. not for all sims, TikTok only" class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                <label class="text-[11px] font-bold uppercase text-[var(--ss-body)]">Same Description for all selected</label>
+                <input name="bulk_description" placeholder="e.g. not for all sims, TikTok only" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold">
             </div>
             <div>
-                <label class="text-[11px] font-bold uppercase text-purple-700">Social Action</label>
-                <select name="bulk_social_action" class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                <label class="text-[11px] font-bold uppercase text-[var(--ss-cat-3-fg)]">Social Action</label>
+                <select name="bulk_social_action" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold">
                     <option value="keep">Keep as is</option>
                     <option value="mark_social">Mark as Social</option>
                     <option value="unmark_social">Unmark Social</option>
                 </select>
             </div>
             <div>
-                <label class="text-[11px] font-bold uppercase text-purple-600">Social Label (bulk)</label>
-                <input name="bulk_social_label" placeholder="TikTok, Instagram..." class="mt-1 w-full rounded-xl border-0 bg-purple-50 px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                <label class="text-[11px] font-bold uppercase text-[var(--ss-cat-3-fg)]">Social Label (bulk)</label>
+                <input name="bulk_social_label" placeholder="TikTok, Instagram..." class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-cat-3-bg)] px-3 py-2.5 text-xs font-bold">
             </div>
             <div>
-                <label class="text-[11px] font-bold uppercase text-purple-600">Badge (bulk)</label>
-                <input name="bulk_social_badge" placeholder="TIKTOK" class="mt-1 w-full rounded-xl border-0 bg-purple-50 px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                <label class="text-[11px] font-bold uppercase text-[var(--ss-cat-3-fg)]">Badge (bulk)</label>
+                <input name="bulk_social_badge" placeholder="TIKTOK" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-cat-3-bg)] px-3 py-2.5 text-xs font-bold">
             </div>
             <div>
-                <label class="text-[11px] font-bold uppercase text-amber-700">Pause Action</label>
-                <select name="bulk_pause_action" class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                <label class="text-[11px] font-bold uppercase text-[var(--ss-warning-ink)]">Pause Action</label>
+                <select name="bulk_pause_action" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold">
                     <option value="keep">Keep</option>
                     <option value="pause">Pause all</option>
                     <option value="unpause">Unpause all</option>
                 </select>
             </div>
             <div class="md:col-span-6 flex gap-2">
-                <button class="flex-1 rounded-xl bg-purple-600 px-4 py-3 text-sm font-extrabold text-white">Apply bulk to <span x-text="bulkSelected.length"></span> plans</button>
-                <span class="text-[11px] text-purple-400 self-center">Same description & social will reflect on all selected</span>
+                <button class="min-h-11 flex-1 rounded-xl bg-[var(--ss-primary)] px-4 py-3 text-sm font-extrabold text-[var(--ss-on-primary)]">Apply bulk to <span x-text="bulkSelected.length"></span> plans</button>
+                <span class="text-[11px] text-[var(--ss-cat-3-fg)] self-center">Same description & social will reflect on all selected</span>
             </div>
         </form>
         <form method="POST" action="{{ route('admin.providers.mappings.bulk-delete', $provider) }}" class="mt-3 flex gap-2" onsubmit="return confirm('Delete ' + bulkSelected.length + ' selected mappings from {{ $provider->name }}? This cannot be undone!')">
             @csrf
             <template x-for="id in bulkSelected" :key="'del-'+id"><input type="hidden" name="bulk_ids[]" :value="id"></template>
-            <button type="submit" class="w-full rounded-xl bg-rose-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-rose-700">🗑 Delete <span x-text="bulkSelected.length"></span> selected from {{ $provider->name }}</button>
+            <button type="submit" class="w-full rounded-xl bg-[var(--ss-danger)] px-4 py-3 min-h-11 text-sm font-extrabold text-[var(--ss-on-danger)] hover:bg-[var(--ss-danger-hover)]">🗑 Delete <span x-text="bulkSelected.length"></span> selected from {{ $provider->name }}</button>
         </form>
     </div>
 
     <!-- Add Service - 2 modes -->
-    <div x-show="showAdd" x-transition class="rounded-3xl border-2 border-brand-200 bg-white p-5 shadow-card dark:border-slate-700 dark:bg-slate-900">
+    <div x-show="showAdd" x-transition class="rounded-3xl border-2 border-[var(--ss-border)] bg-[var(--ss-surface)] p-5 shadow-card">
         <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-slate-800 dark:text-white">Add Service to {{ $provider->name }}</h3>
-            <div class="flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
-                <button @click="addMode='existing'" :class="addMode==='existing' ? 'bg-white dark:bg-slate-900 shadow text-slate-800 dark:text-white' : 'text-[var(--color-body)]'" class="rounded-lg px-3 py-1.5 text-[11px] font-bold">Existing Service</button>
-                <button @click="addMode='new'" :class="addMode==='new' ? 'bg-white dark:bg-slate-900 shadow text-slate-800 dark:text-white' : 'text-[var(--color-body)]'" class="rounded-lg px-3 py-1.5 text-[11px] font-bold">+ Create New</button>
+            <h3 class="text-sm font-extrabold text-[var(--ss-ink)]">Add Service to {{ $provider->name }}</h3>
+            <div class="flex rounded-xl bg-[var(--ss-surface-2)] p-1">
+                <button @click="addMode='existing'" :class="addMode==='existing' ? 'bg-[var(--ss-surface)] shadow text-[var(--ss-ink)]' : 'text-[var(--ss-body)]'" class="min-h-11 rounded-lg px-3 py-1.5 text-[11px] font-bold">Existing Service</button>
+                <button @click="addMode='new'" :class="addMode==='new' ? 'bg-[var(--ss-surface)] shadow text-[var(--ss-ink)]' : 'text-[var(--ss-body)]'" class="min-h-11 rounded-lg px-3 py-1.5 text-[11px] font-bold">+ Create New</button>
             </div>
         </div>
 
@@ -182,8 +182,8 @@
             <form method="POST" action="{{ route('admin.providers.mappings.add', $provider) }}" class="grid gap-3 md:grid-cols-5">
                 @csrf
                 <div class="md:col-span-2">
-                    <label class="text-[11px] font-bold uppercase text-[var(--color-body)]">Service ({{ $availableServices->count() }} available)</label>
-                    <select name="service_id" required class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                    <label class="text-[11px] font-bold uppercase text-[var(--ss-body)]">Service ({{ $availableServices->count() }} available)</label>
+                    <select name="service_id" required class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold">
                         <option value="">-- Select --</option>
                         @foreach($availableServices->groupBy('category') as $cat => $list)
                             <optgroup label="{{ strtoupper($cat) }} ({{ $list->count() }})">
@@ -195,16 +195,16 @@
                     </select>
                 </div>
                 <div>
-                    <label class="text-[11px] font-bold uppercase text-[var(--color-body)]">Vendor Plan Code *</label>
-                    <input name="provider_plan_code" required placeholder="{{ $tokenVtu ? 'e.g. 14' : 'e.g. mtn_1gb' }}" class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                    <label class="text-[11px] font-bold uppercase text-[var(--ss-body)]">Vendor Plan Code *</label>
+                    <input name="provider_plan_code" required placeholder="{{ $tokenVtu ? 'e.g. 14' : 'e.g. mtn_1gb' }}" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold">
                 </div>
                 <div>
-                    <label class="text-[11px] font-bold uppercase text-amber-600">Vendor Cost</label>
-                    <input name="vendor_cost" type="number" step="0.01" min="0" placeholder="e.g. 240" class="mt-1 w-full rounded-xl border-0 bg-amber-50 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                    <label class="text-[11px] font-bold uppercase text-[var(--ss-warning-ink)]">Vendor Cost</label>
+                    <input name="vendor_cost" type="number" step="0.01" min="0" placeholder="e.g. 240" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-warning-soft)] px-3 py-2.5 text-xs font-bold">
                 </div>
                 <div class="flex items-end gap-2">
-                    <label class="flex items-center gap-2 text-[11px] font-bold"><input type="checkbox" name="is_active" value="1" checked> Active</label>
-                    <button class="flex-1 rounded-xl bg-brand-800 px-4 py-2.5 text-xs font-extrabold text-white">Add</button>
+                    <label class="flex min-h-11 items-center gap-2 text-[11px] font-bold"><input type="checkbox" name="is_active" value="1" checked> Active</label>
+                    <button class="min-h-11 flex-1 rounded-xl bg-[var(--ss-brand)] px-4 py-2.5 text-xs font-extrabold text-[var(--ss-on-brand)]">Add</button>
                 </div>
             </form>
         </div>
@@ -216,8 +216,8 @@
                 <input type="hidden" name="service_id" value="new">
                 <div class="grid gap-3 md:grid-cols-4">
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-[var(--color-body)]">Category *</label>
-                        <select name="category" required class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-body)]">Category *</label>
+                        <select name="category" required class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold">
                             <option value="data">DATA</option>
                             <option value="airtime">AIRTIME</option>
                             <option value="cable">CABLE</option>
@@ -226,52 +226,52 @@
                         </select>
                     </div>
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-[var(--color-body)]">Network / Provider *</label>
-                        <input name="network_or_provider" required placeholder="MTN, DSTV..." class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-body)]">Network / Provider *</label>
+                        <input name="network_or_provider" required placeholder="MTN, DSTV..." class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold">
                     </div>
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-[var(--color-body)]">Type</label>
-                        <input name="type_or_subcategory" placeholder="SME, GIFTING, VTU..." class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-body)]">Type</label>
+                        <input name="type_or_subcategory" placeholder="SME, GIFTING, VTU..." class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold">
                     </div>
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-[var(--color-body)]">Face Value</label>
-                        <input name="face_value" type="number" step="0.01" placeholder="1, 2..." class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-body)]">Face Value</label>
+                        <input name="face_value" type="number" step="0.01" placeholder="1, 2..." class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold">
                     </div>
                 </div>
                 <div class="grid gap-3 md:grid-cols-3">
                     <div class="md:col-span-2">
-                        <label class="text-[11px] font-bold uppercase text-[var(--color-body)]">Service Name *</label>
-                        <input name="name" required placeholder="e.g. 1GB MTN SME - 30 days" class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-body)]">Service Name *</label>
+                        <input name="name" required placeholder="e.g. 1GB MTN SME - 30 days" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold">
                     </div>
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-[var(--color-body)]">Description</label>
-                        <input name="description" placeholder="e.g. not for all sims" class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-body)]">Description</label>
+                        <input name="description" placeholder="e.g. not for all sims" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold">
                     </div>
                 </div>
-                <div class="grid gap-3 md:grid-cols-6 rounded-2xl bg-brand-50/50 p-3 dark:bg-slate-800/50">
+                <div class="grid gap-3 md:grid-cols-6 rounded-2xl bg-[var(--ss-surface-2)] p-3">
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-amber-700">Cost Price *</label>
-                        <input name="cost_price" required type="number" step="0.01" min="0" placeholder="240" class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-warning-ink)]">Cost Price *</label>
+                        <input name="cost_price" required type="number" step="0.01" min="0" placeholder="240" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold">
                     </div>
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-green-700">Selling Price *</label>
-                        <input name="selling_price" required type="number" step="0.01" min="0" placeholder="270" class="mt-1 w-full rounded-xl border-0 bg-white px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-primary-ink)]">Selling Price *</label>
+                        <input name="selling_price" required type="number" step="0.01" min="0" placeholder="270" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-bold">
                     </div>
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-slate-800">Vendor Plan Code * for {{ $provider->name }}</label>
-                        <input name="provider_plan_code" required placeholder="{{ $tokenVtu ? '14' : 'mtn_1gb' }}" class="mt-1 w-full rounded-xl border-2 border-brand-300 bg-white px-3 py-2.5 text-xs font-extrabold dark:bg-slate-900">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-ink)]">Vendor Plan Code * for {{ $provider->name }}</label>
+                        <input name="provider_plan_code" required placeholder="{{ $tokenVtu ? '14' : 'mtn_1gb' }}" class="mt-1 w-full rounded-xl border-2 border-[var(--ss-border-control)] bg-[var(--ss-surface)] px-3 py-2.5 text-xs font-extrabold">
                     </div>
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-purple-600">Social Label</label>
-                        <input name="social_label" placeholder="TikTok..." class="mt-1 w-full rounded-xl border-0 bg-purple-50 px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-cat-3-fg)]">Social Label</label>
+                        <input name="social_label" placeholder="TikTok..." class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-cat-3-bg)] px-3 py-2.5 text-xs font-bold">
                     </div>
                     <div>
-                        <label class="text-[11px] font-bold uppercase text-purple-600">Badge</label>
-                        <input name="social_badge" placeholder="TIKTOK" class="mt-1 w-full rounded-xl border-0 bg-purple-50 px-3 py-2.5 text-xs font-bold dark:bg-slate-900">
+                        <label class="text-[11px] font-bold uppercase text-[var(--ss-cat-3-fg)]">Badge</label>
+                        <input name="social_badge" placeholder="TIKTOK" class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-cat-3-bg)] px-3 py-2.5 text-xs font-bold">
                     </div>
                     <div class="flex items-end gap-2">
-                        <label class="flex items-center gap-1 text-[11px] font-bold"><input type="checkbox" name="is_social" value="1"> Social?</label>
-                        <button class="flex-1 rounded-xl bg-brand-800 px-3 py-2.5 text-xs font-extrabold text-white">Create & Map</button>
+                        <label class="flex min-h-11 items-center gap-1 text-[11px] font-bold"><input type="checkbox" name="is_social" value="1"> Social?</label>
+                        <button class="min-h-11 flex-1 rounded-xl bg-[var(--ss-brand)] px-3 py-2.5 text-xs font-extrabold text-[var(--ss-on-brand)]">Create & Map</button>
                     </div>
                 </div>
             </form>
@@ -279,15 +279,15 @@
     </div>
 
     <!-- Search & Filter -->
-    <div class="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div class="rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-surface)] p-4 shadow-sm">
         <div class="flex flex-wrap gap-3">
             <div class="flex-1 min-w-[160px]">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)]">Search Data ID / Name / Description</label>
-                <input x-model="search" type="text" placeholder="e.g. 14, 1GB, not for all sims, TikTok..." class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-2.5 text-sm font-bold outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800" />
+                <label class="text-[11px] font-bold uppercase tracking-wider text-[var(--ss-body)]">Search Data ID / Name / Description</label>
+                <input x-model="search" type="text" placeholder="e.g. 14, 1GB, not for all sims, TikTok..." class="mt-1 w-full rounded-xl border-0 bg-[var(--ss-surface-2)] px-4 py-2.5 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--ss-primary)]" />
             </div>
             <div>
-                <label class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-body)]">Filter Category</label>
-                <select x-model="categoryFilter" class="mt-1 rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-[var(--ss-body)]">Filter Category</label>
+                <select x-model="categoryFilter" class="mt-1 rounded-xl border-0 bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold">
                     <option value="all">All ({{ $codes->groupBy('category')->count() }})</option>
                     @foreach($codes->groupBy('category')->sortKeys() as $cat => $g)
                         <option value="{{ $cat }}">{{ strtoupper($cat) }} ({{ $g->count() }})</option>
@@ -295,7 +295,7 @@
                 </select>
             </div>
             <div class="flex items-end">
-                <button @click="search=''; categoryFilter='all'" class="rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-600 dark:bg-slate-800">Clear</button>
+                <button @click="search=''; categoryFilter='all'" class="rounded-xl bg-[var(--ss-surface-2)] px-4 py-2.5 text-xs font-bold text-[var(--ss-body)] min-h-11">Clear</button>
             </div>
         </div>
     </div>
@@ -325,8 +325,9 @@
         }
     }">
         @csrf
+        <x-ui.table-region label="Plan mappings" class="mt-4 rounded-none border-0 bg-transparent">
         @foreach ($codes->groupBy('category') as $category => $group)
-            <div x-show="matchesGroup('{{ $category }}')" class="mt-4 overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900" 
+            <div x-show="matchesGroup('{{ $category }}')" class="mt-4 overflow-hidden rounded-3xl border border-[var(--ss-border)] bg-[var(--ss-surface)] shadow-card" 
                  x-data="{ 
                     localGroup: {{ Js::from($group->map(fn($c)=>[
                         'id'=>$c->id,
@@ -345,60 +346,61 @@
                     ])->values()) }},
                     get sorted() { return this.getSorted(this.localGroup); }
                  }">
-                <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                <div class="flex items-center justify-between border-b border-[var(--ss-border)] px-5 py-3.5 bg-[var(--ss-surface-2)]">
                     <div class="flex items-center gap-3">
-                        <label class="flex items-center gap-1 text-[11px] font-bold"><input type="checkbox" @click="selectAllCategory(localGroup)" :checked="localGroup.every(c => bulkSelected.includes(c.id))" class="accent-purple-600"> Select All {{ $category }}</label>
-                        <p class="text-sm font-extrabold capitalize text-slate-800 dark:text-white">{{ $category }} ({{ $group->count() }})</p>
+                        <label class="flex min-h-11 items-center gap-1 text-[11px] font-bold"><input type="checkbox" @click="selectAllCategory(localGroup)" :checked="localGroup.every(c => bulkSelected.includes(c.id))" class="accent-[var(--ss-cat-3-fg)]"> Select All {{ $category }}</label>
+                        <span class="ss-cat ss-cat-{{ ($loop->index % 6) + 1 }}">{{ strtoupper($category) }}</span><p class="text-sm font-extrabold text-[var(--ss-ink)]">({{ $group->count() }})</p>
                     </div>
-                    <p class="text-[11px] font-semibold text-[var(--color-body)]">Bulk: tick boxes  top bulk bar -  = delete</p>
+                    <p class="text-[11px] font-semibold text-[var(--ss-body)]">Bulk: tick boxes  top bulk bar -  = delete</p>
                 </div>
-                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                <div class="divide-y divide-[var(--ss-border)]">
                     <template x-for="code in sorted" :key="code.id">
-                        <div x-show="matches(code)" class="flex flex-col gap-2 px-5 py-3" :class="code.is_active ? '' : 'opacity-50 bg-amber-50/30'">
+                        <div x-show="matches(code)" class="flex flex-col gap-2 px-5 py-3" :class="code.is_active ? '' : 'opacity-50 bg-[var(--ss-warning-soft)]'">
                             <div class="flex flex-wrap items-center gap-2">
-                                <input type="checkbox" :checked="isBulkSelected(code.id)" @click="toggleBulk(code.id)" class="h-4 w-4 rounded accent-purple-600" :title="'Select for bulk - ID '+code.id">
+                                <label class="inline-flex min-h-11 min-w-11 items-center justify-center rounded accent-[var(--ss-cat-3-fg)]" :title="'Select for bulk - ID '+code.id"><input type="checkbox" :checked="isBulkSelected(code.id)" @click="toggleBulk(code.id)" class="h-4 w-4 rounded"><span class="sr-only">Select mapping</span></label>
                                 <div class="min-w-0 flex-1">
-                                    <p class="flex items-center gap-2 truncate text-xs font-bold text-slate-700 dark:text-slate-200">
-                                        <span class="inline-flex min-w-[36px] justify-center rounded-lg bg-slate-900 px-2 py-0.5 text-[11px] font-extrabold text-white dark:bg-white dark:text-slate-900" x-text="code.provider_plan_code || '-'"></span>
+                                    <p class="flex items-center gap-2 truncate text-xs font-bold text-[var(--ss-ink)]">
+                                        <span class="inline-flex min-w-[36px] justify-center rounded-lg bg-[var(--ss-ink)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--ss-surface)]" x-text="code.provider_plan_code || '-'"></span>
                                         <span x-text="code.service_name"></span>
-                                        <span x-show="code.is_social" class="rounded-full bg-purple-100 px-2 py-0.5 text-[11px] font-extrabold text-purple-600" x-text="code.social_badge || 'SOCIAL'"></span>
-                                        <span x-show="!code.is_active" class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-extrabold text-amber-600">PAUSED</span>
-                                        <span x-show="isBulkSelected(code.id)" class="rounded-full bg-purple-600 px-2 py-0.5 text-[11px] font-bold text-white">SELECTED</span>
+                                        <span x-show="code.is_social" class="rounded-full bg-[var(--ss-cat-3-bg)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--ss-cat-3-fg)]" x-text="code.social_badge || 'SOCIAL'"></span>
+                                        <span x-show="!code.is_active" class="rounded-full bg-[var(--ss-warning-soft)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--ss-warning-ink)]">PAUSED</span>
+                                        <span x-show="isBulkSelected(code.id)" class="rounded-full bg-[var(--ss-cat-3-fg)] px-2 py-0.5 text-[11px] font-bold text-[var(--ss-surface)]">SELECTED</span>
                                     </p>
-                                    <p class="text-[11px] text-[var(--color-body)]" x-text="`${code.network_or_provider} - ${code.category} - ${code.face_value ? code.face_value + 'GB' : ''} - ${code.description || ''}`"></p>
+                                    <p class="text-[11px] text-[var(--ss-body)]" x-text="`${code.network_or_provider} - ${code.category} - ${code.face_value ? code.face_value + 'GB' : ''} - ${code.description || ''}`"></p>
                                 </div>
-                                <input :name="`codes[${code.id}]`" :value="code.provider_plan_code" placeholder="Data ID" class="ss-num w-[68px] rounded-xl border-0 bg-slate-100 px-2 py-2 text-center text-xs font-bold dark:bg-slate-800">
-                                <label class="flex items-center gap-1 text-[11px] font-bold text-amber-600">Cost<input :name="`costs[${code.id}]`" :value="code.vendor_cost ? Number(code.vendor_cost).toFixed(2) : ''" class="ml-1 w-[68px] rounded-xl border-0 bg-amber-50 px-2 py-2 text-center text-xs font-bold dark:bg-slate-800"></label>
-                                <label class="flex items-center gap-1 text-[11px] font-bold text-green-600">Sell<input :name="`sells[${code.id}]`" :value="Number(code.selling_price).toFixed(2)" class="ml-1 w-[72px] rounded-xl border-0 bg-green-50 px-2 py-2 text-center text-xs font-extrabold dark:bg-green-900/20"></label>
-                                <label class="flex items-center gap-1 text-[11px] font-bold text-[var(--color-body)]"><input type="checkbox" name="paused[]" :value="code.id" :checked="!code.is_active" class="accent-amber-500">Pause</label>
+                                <input :name="`codes[${code.id}]`" :value="code.provider_plan_code" placeholder="Data ID" class="ss-num w-16 min-w-16 shrink-0 rounded-xl border-0 bg-[var(--ss-surface-2)] px-2 py-2 text-center text-xs font-bold">
+                                <label class="flex min-h-11 items-center gap-1 text-[11px] font-bold text-[var(--ss-warning-ink)]">Cost<input :name="`costs[${code.id}]`" :value="code.vendor_cost ? Number(code.vendor_cost).toFixed(2) : ''" class="ml-1 w-16 min-w-16 shrink-0 rounded-xl border-0 bg-[var(--ss-warning-soft)] px-2 py-2 text-center text-xs font-bold"></label>
+                                <label class="flex min-h-11 items-center gap-1 text-[11px] font-bold text-[var(--ss-primary-ink)]">Sell<input :name="`sells[${code.id}]`" :value="Number(code.selling_price).toFixed(2)" class="ml-1 w-[72px] min-w-[72px] shrink-0 rounded-xl border-0 bg-[var(--ss-primary-soft)] px-2 py-2 text-center text-xs font-extrabold"></label>
+                                <label class="flex min-h-11 items-center gap-1 text-[11px] font-bold text-[var(--ss-body)]"><input type="checkbox" name="paused[]" :value="code.id" :checked="!code.is_active" class="accent-[var(--ss-warning-fill)]">Pause</label>
                                 <form :action="`/admin/providers/{{ $provider->id }}/mappings/${code.id}`" method="POST" onsubmit="return confirm('Delete this mapping?')">
                                     <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                     <input type="hidden" name="_method" value="DELETE">
-                                    <button type="submit" class="rounded-lg bg-rose-50 px-2 py-1.5 text-[11px] font-extrabold text-rose-600 hover:bg-rose-100 dark:bg-rose-500/10"></button>
+                                    <button type="submit" class="ss-table-action bg-[var(--ss-danger-soft)] text-[var(--ss-danger-ink)]"></button>
                                 </form>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 p-2 dark:bg-slate-800/50">
-                                <label class="flex-1 min-w-[160px] text-[11px] font-bold text-slate-500">Description
-                                    <input :name="`descriptions[${code.id}]`" :value="code.description || ''" placeholder="e.g. not for all sims, TikTok only" class="mt-1 w-full rounded-lg border-0 bg-white px-2 py-1.5 text-[11px] font-bold dark:bg-slate-900">
+                            <div class="flex flex-wrap items-center gap-2 rounded-xl bg-[var(--ss-surface-2)] p-2">
+                                <label class="flex-1 min-w-[160px] text-[11px] font-bold text-[var(--ss-muted)]">Description
+                                    <input :name="`descriptions[${code.id}]`" :value="code.description || ''" placeholder="e.g. not for all sims, TikTok only" class="mt-1 w-full rounded-lg border-0 bg-[var(--ss-surface)] px-2 py-1.5 text-[11px] font-bold">
                                 </label>
-                                <label class="flex items-center gap-1 text-[11px] font-bold text-purple-600"><input type="checkbox" :name="`is_social[${code.id}]`" :value="code.id" :checked="code.is_social" class="accent-purple-600"> Social?</label>
-                                <label class="text-[11px] font-bold text-purple-600">Label
-                                    <input :name="`social_labels[${code.id}]`" :value="code.social_label || ''" placeholder="TikTok" class="mt-1 w-[90px] rounded-lg border-0 bg-purple-50 px-2 py-1.5 text-[11px] font-bold dark:bg-slate-900">
+                                <label class="flex min-h-11 items-center gap-1 text-[11px] font-bold text-[var(--ss-cat-3-fg)]"><input type="checkbox" :name="`is_social[${code.id}]`" :value="code.id" :checked="code.is_social" class="accent-[var(--ss-cat-3-fg)]"> Social?</label>
+                                <label class="text-[11px] font-bold text-[var(--ss-cat-3-fg)]">Label
+                                    <input :name="`social_labels[${code.id}]`" :value="code.social_label || ''" placeholder="TikTok" class="mt-1 w-[90px] rounded-lg border-0 bg-[var(--ss-cat-3-bg)] px-2 py-1.5 text-[11px] font-bold">
                                 </label>
-                                <label class="text-[11px] font-bold text-purple-600">Badge
-                                    <input :name="`social_badges[${code.id}]`" :value="code.social_badge || ''" placeholder="TIKTOK" class="mt-1 w-[70px] rounded-lg border-0 bg-purple-50 px-2 py-1.5 text-[11px] font-bold dark:bg-slate-900">
+                                <label class="text-[11px] font-bold text-[var(--ss-cat-3-fg)]">Badge
+                                    <input :name="`social_badges[${code.id}]`" :value="code.social_badge || ''" placeholder="TIKTOK" class="mt-1 w-[70px] rounded-lg border-0 bg-[var(--ss-cat-3-bg)] px-2 py-1.5 text-[11px] font-bold">
                                 </label>
                             </div>
                         </div>
                     </template>
-                    <div x-show="sorted.filter(c=>matches(c)).length===0" class="px-5 py-6 text-center text-xs text-[var(--color-body)]">No match</div>
+                    <div x-show="sorted.filter(c=>matches(c)).length===0" class="px-5 py-6 text-center text-xs text-[var(--ss-body)]">No match</div>
                 </div>
             </div>
         @endforeach
+        </x-ui.table-region>
 
         <div class="sticky bottom-4 mt-6 flex gap-3">
-            <button class="flex-1 rounded-xl bg-accent-500 py-3.5 text-sm font-bold text-white shadow-lg"> Save all changes (plan ID, cost, sell, description, social)</button>
-            <a href="{{ route('admin.providers.index') }}" class="rounded-xl bg-slate-100 px-6 py-3.5 text-sm font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Back</a>
+            <button class="min-h-11 flex-1 rounded-xl bg-[var(--ss-primary)] py-3.5 text-sm font-bold text-[var(--ss-on-primary)] shadow-lg"> Save all changes (plan ID, cost, sell, description, social)</button>
+            <a href="{{ route('admin.providers.index') }}" class="inline-flex min-h-11 items-center rounded-xl bg-[var(--ss-surface-2)] px-6 py-3.5 text-sm font-bold text-[var(--ss-body)]">Back</a>
         </div>
     </form>
 </div>

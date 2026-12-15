@@ -4,56 +4,77 @@
 
 @section('content')
 <div class="space-y-5">
-    <div class="flex justify-between items-center">
+    <div class="flex items-center justify-between">
         <div>
-            <h1 class="text-lg font-extrabold">Expenses</h1>
-            <p class="text-xs text-slate-400">Track gateway fees, hosting, SMS, other costs — total ₦{{ number_format($total,2) }}</p>
+            <h1 class="text-lg font-extrabold text-[var(--ss-ink)]">Expenses</h1>
+            <p class="text-xs text-[var(--ss-muted)]">Track gateway fees, hosting, SMS, other costs — total ₦{{ number_format($total,2) }}</p>
         </div>
     </div>
 
-    <div class="rounded-3xl border bg-white p-5 dark:bg-slate-900 dark:border-slate-800">
+    <div class="rounded-3xl border border-[var(--ss-border)] bg-[var(--ss-surface)] p-5">
         <form method="POST" action="{{ route('admin.expenses.store') }}" class="grid gap-3 sm:grid-cols-5">
             @csrf
-            <select name="category" required class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-bold dark:bg-slate-800">
+            <select name="category" required class="min-h-11 rounded-xl bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs font-bold text-[var(--ss-ink)]">
                 @foreach($categories as $k=>$label)
                     <option value="{{ $k }}">{{ $label }}</option>
                 @endforeach
             </select>
-            <input name="amount" type="number" step="0.01" required placeholder="Amount" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs dark:bg-slate-800">
-            <input name="provider" placeholder="Provider (e.g. paymentpoint, hosting)" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs dark:bg-slate-800">
-            <input name="expense_date" type="date" required value="{{ now()->format('Y-m-d') }}" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs dark:bg-slate-800">
-            <input name="note" placeholder="Note" class="rounded-xl bg-slate-100 px-3 py-2.5 text-xs dark:bg-slate-800">
-            <div class="sm:col-span-5"><button class="rounded-xl bg-brand-800 px-6 py-2.5 text-xs font-bold text-white">Add Expense</button></div>
+            <input name="amount" type="number" step="0.01" required placeholder="Amount" class="min-h-11 rounded-xl bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs text-[var(--ss-ink)]">
+            <input name="provider" placeholder="Provider (e.g. paymentpoint, hosting)" class="min-h-11 rounded-xl bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs text-[var(--ss-ink)]">
+            <input name="expense_date" type="date" required value="{{ now()->format('Y-m-d') }}" class="min-h-11 rounded-xl bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs text-[var(--ss-ink)]">
+            <input name="note" placeholder="Note" class="min-h-11 rounded-xl bg-[var(--ss-surface-2)] px-3 py-2.5 text-xs text-[var(--ss-ink)]">
+            <div class="sm:col-span-5">
+                <button class="min-h-11 rounded-xl bg-[var(--ss-brand)] px-6 py-2.5 text-xs font-bold text-[var(--ss-on-brand)]">Add Expense</button>
+            </div>
         </form>
     </div>
 
-    <form method="GET" class="flex gap-2">
-        <select name="category" class="rounded-xl bg-white px-3 py-2 text-xs dark:bg-slate-900"><option value="">All categories</option>@foreach($categories as $k=>$l)<option value="{{ $k }}" {{ request('category')===$k?'selected':'' }}>{{ $l }}</option>@endforeach</select>
-        <input type="date" name="from" value="{{ request('from') }}" class="rounded-xl bg-white px-3 py-2 text-xs dark:bg-slate-900">
-        <input type="date" name="to" value="{{ request('to') }}" class="rounded-xl bg-white px-3 py-2 text-xs dark:bg-slate-900">
-        <button class="rounded-xl bg-slate-800 px-4 py-2 text-xs font-bold text-white">Filter</button>
+    <form method="GET" class="flex flex-wrap gap-2">
+        <select name="category" class="min-h-11 rounded-xl bg-[var(--ss-surface)] px-3 py-2 text-xs text-[var(--ss-ink)]">
+            <option value="">All categories</option>
+            @foreach($categories as $k=>$l)
+                <option value="{{ $k }}" {{ request('category')===$k?'selected':'' }}>{{ $l }}</option>
+            @endforeach
+        </select>
+        <input type="date" name="from" value="{{ request('from') }}" class="min-h-11 rounded-xl bg-[var(--ss-surface)] px-3 py-2 text-xs text-[var(--ss-ink)]">
+        <input type="date" name="to" value="{{ request('to') }}" class="min-h-11 rounded-xl bg-[var(--ss-surface)] px-3 py-2 text-xs text-[var(--ss-ink)]">
+        <button class="min-h-11 rounded-xl bg-[var(--ss-surface-2)] px-4 py-2 text-xs font-bold text-[var(--ss-ink)]">Filter</button>
     </form>
 
-    <div class="overflow-hidden rounded-3xl border bg-white dark:bg-slate-900 dark:border-slate-800">
-        <table class="w-full text-left text-xs">
-            <thead class="bg-slate-50 text-[10px] uppercase text-slate-400 dark:bg-slate-800"><tr><th class="px-4 py-2">Date</th><th class="px-4 py-2">Category</th><th class="px-4 py-2">Provider</th><th class="px-4 py-2 text-right">Amount</th><th class="px-4 py-2">Note</th><th class="px-4 py-2">Ref</th><th></th></tr></thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+    <x-ui.table-region label="Expenses">
+        <table class="w-full min-w-[760px] text-left text-xs">
+            <thead class="bg-[var(--ss-surface-2)] text-[11px] uppercase text-[var(--ss-muted)]">
+                <tr>
+                    <th class="px-4 py-2">Date</th>
+                    <th class="px-4 py-2">Category</th>
+                    <th class="px-4 py-2">Provider</th>
+                    <th class="px-4 py-2 text-right">Amount</th>
+                    <th class="px-4 py-2">Note</th>
+                    <th class="px-4 py-2">Ref</th>
+                    <th class="px-4 py-2"></th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--ss-border)]">
                 @foreach($expenses as $exp)
                     <tr>
-                        <td class="px-4 py-2">{{ $exp->expense_date->format('Y-m-d') }}</td>
-                        <td class="px-4 py-2"><span class="rounded-full bg-slate-100 px-2 py-px text-[9px] font-bold uppercase dark:bg-slate-800">{{ $exp->category }}</span></td>
-                        <td class="px-4 py-2">{{ $exp->provider ?? '—' }}</td>
-                        <td class="px-4 py-2 text-right font-extrabold">₦{{ number_format($exp->amount,2) }}</td>
-                        <td class="px-4 py-2 text-[11px]">{{ $exp->note ?? '—' }}</td>
-                        <td class="px-4 py-2 text-[10px] text-slate-400">{{ $exp->reference ?? '—' }}</td>
+                        <td class="px-4 py-2 text-[var(--ss-body)]">{{ $exp->expense_date->format('Y-m-d') }}</td>
+                        <td class="px-4 py-2"><span class="rounded-full bg-[var(--ss-surface-2)] px-2 py-px text-[11px] font-bold uppercase text-[var(--ss-body)]">{{ $exp->category }}</span></td>
+                        <td class="px-4 py-2 text-[var(--ss-body)]">{{ $exp->provider ?? '—' }}</td>
+                        <td class="px-4 py-2 text-right font-extrabold text-[var(--ss-ink)]">₦{{ number_format($exp->amount,2) }}</td>
+                        <td class="px-4 py-2 text-[11px] text-[var(--ss-body)]">{{ $exp->note ?? '—' }}</td>
+                        <td class="px-4 py-2 text-[11px] text-[var(--ss-muted)]">{{ $exp->reference ?? '—' }}</td>
                         <td class="px-4 py-2 text-right">
-                            <form method="POST" action="{{ route('admin.expenses.destroy', $exp) }}" onsubmit="return confirm('Delete?')">@csrf @method('DELETE')<button class="text-rose-500 font-bold">Delete</button></form>
+                            <form method="POST" action="{{ route('admin.expenses.destroy', $exp) }}" onsubmit="return confirm('Delete?')">
+                                @csrf @method('DELETE')
+                                <button class="ss-table-action text-[var(--ss-danger-ink)]">Delete</button>
+                            </form>
                         </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
-        <div class="p-4">{{ $expenses->links() }}</div>
-    </div>
+    </x-ui.table-region>
+
+    <div><x-ui.pagination :paginator="$expenses" /></div>
 </div>
 @endsection

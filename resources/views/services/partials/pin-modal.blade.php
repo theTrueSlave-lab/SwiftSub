@@ -18,18 +18,18 @@
      :class="{ 'hidden': ! confirmOpen }"
      x-effect="document.body.style.overflow = confirmOpen ? 'hidden' : ''"
      @keydown.escape.window="if (confirmOpen && !submitting) { reset(); confirmOpen = false }"
+     @click.self="if (!submitting) { reset(); confirmOpen = false }"
      class="ss-modal-backdrop"
      role="dialog" aria-modal="true" aria-labelledby="pin-dialog-title">
     <div :class="{ 'hidden': ! confirmOpen }"
          x-effect="syncOpen(confirmOpen)"
          x-ref="panel"
          @keydown.tab="trapTab($event)"
-         @click.outside="if (!submitting) { reset(); confirmOpen = false }"
          class="ss-modal-panel ss-modal-in">
 
         <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--ss-brand)] text-[var(--ss-on-brand)]" aria-hidden="true">
+                <span class="flex h-11 w-11 items-center justify-center rounded-[var(--ss-radius-md)] bg-[var(--ss-brand)] text-[var(--ss-on-brand)]" aria-hidden="true">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                 </span>
                 <div>
@@ -45,7 +45,7 @@
 
         <!-- live lockout state, polled from /pin-status -->
         <div x-show="lockState.locked" x-cloak role="alert"
-             class="mt-4 rounded-2xl bg-[var(--ss-danger-soft)] px-4 py-3 text-[var(--ss-danger-ink)]">
+             class="mt-4 rounded-[var(--ss-radius-md)] bg-[var(--ss-danger-soft)] px-4 py-3 text-[var(--ss-danger-ink)]">
             <p class="text-xs font-extrabold">🔒 PIN temporarily locked</p>
             <p class="mt-1 text-[11px]">
                 Too many incorrect attempts. You can try again in

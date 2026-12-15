@@ -6,161 +6,141 @@
 <div class="mx-auto max-w-3xl space-y-5">
 
     <div>
-        <h1 class="text-xl font-extrabold text-slate-800 dark:text-white">Profile &amp; Settings</h1>
-        <p class="text-xs text-[var(--color-body)]">Account details, security and appearance.</p>
+        <h1 class="text-xl font-extrabold text-[var(--ss-ink)]">Profile &amp; Settings</h1>
+        <p class="text-xs text-[var(--ss-body)]">Account details, security and appearance.</p>
     </div>
 
     <!-- Profile card -->
-    <div class="flex items-center gap-4 rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-900 text-2xl font-extrabold text-white">
-            {{ strtoupper(substr($user->name, 0, 1)) }}
-        </span>
-        <div class="min-w-0 flex-1">
-            <p class="truncate text-base font-extrabold text-slate-800 dark:text-white">{{ $user->name }}</p>
-            <p class="truncate text-xs text-[var(--color-body)]">{{ $user->email }} · {{ $user->phone }}</p>
-            <div class="mt-1 flex items-center gap-2">
-                <span class="rounded bg-brand-800 px-1.5 py-px text-[11px] font-extrabold tracking-wider text-white">{{ $user->tierLabel() }}</span>
-                <span class="rounded-full px-2 py-px text-[11px] font-extrabold uppercase {{ $user->is_active ? 'bg-accent-50 text-accent-600' : 'bg-rose-100 text-rose-500' }} dark:bg-accent-500/15 dark:text-accent-300 dark:text-rose-300">
-                    {{ $user->is_active ? 'Active' : 'Deactivated' }}
-                </span>
+    <x-ui.card>
+        <div class="flex flex-wrap items-center gap-4">
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--ss-brand)] text-2xl font-extrabold text-[var(--ss-on-brand)]">
+                {{ strtoupper(substr($user->name, 0, 1)) }}
+            </span>
+            <div class="min-w-0 flex-1">
+                <p class="truncate text-base font-extrabold text-[var(--ss-ink)]">{{ $user->name }}</p>
+                <p class="truncate text-xs text-[var(--ss-body)]">{{ $user->email }} · {{ $user->phone }}</p>
+                <div class="mt-1 flex flex-wrap items-center gap-2">
+                    <span class="rounded bg-[var(--ss-brand)] px-1.5 py-px text-[11px] font-extrabold tracking-wider text-[var(--ss-on-brand)]">{{ $user->tierLabel() }}</span>
+                    <span class="ss-pill {{ $user->is_active ? 'ss-pill-success' : 'ss-pill-danger' }}">
+                        {{ $user->is_active ? 'Active' : 'Deactivated' }}
+                    </span>
+                </div>
             </div>
+            <x-ui.button :href="route('verify-tier')" variant="secondary" class="shrink-0">Verify Tier</x-ui.button>
         </div>
-        <a href="{{ route('verify-tier') }}" class="shrink-0 rounded-xl bg-brand-800 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-900">Verify Tier</a>
-    </div>
+    </x-ui.card>
 
     <div class="grid gap-5 sm:grid-cols-2">
         <!-- Appearance -->
-        <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900"
-             x-data @click="$store.theme.toggle()">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-extrabold text-slate-800 dark:text-white">Appearance</p>
-                    <p class="text-xs text-[var(--color-body)]">Dark Mode / Light Mode</p>
+        <x-ui.card @click="$store.theme.toggle()">
+            <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p class="text-sm font-extrabold text-[var(--ss-ink)]">Appearance</p>
+                    <p class="text-xs text-[var(--ss-body)]">Dark Mode / Light Mode</p>
                 </div>
-                <!-- switch -->
-                <div class="relative h-7 w-12 cursor-pointer rounded-full transition"
-                     :class="$store.theme.dark ? 'bg-accent-500' : 'bg-slate-300'">
-                    <div class="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all"
-                         :class="$store.theme.dark ? 'left-[22px]' : 'left-0.5'"></div>
-                </div>
+                {{-- switch: 44px hit area; the card itself stays clickable --}}
+                <button type="button" role="switch" :aria-checked="$store.theme.dark ? 'true' : 'false'"
+                        aria-label="Toggle dark mode" @click.stop="$store.theme.toggle()"
+                        class="flex min-h-[44px] min-w-[44px] items-center justify-center">
+                    <span class="relative block h-7 w-12 rounded-full transition"
+                          :class="$store.theme.dark ? 'bg-[var(--ss-primary)]' : 'bg-[var(--ss-border-control)]'">
+                        <span class="absolute top-0.5 h-6 w-6 rounded-full bg-[var(--ss-surface)] shadow transition-all"
+                              :class="$store.theme.dark ? 'left-[22px]' : 'left-0.5'"></span>
+                    </span>
+                </button>
             </div>
-            <p class="mt-3 text-[11px] text-[var(--color-body)]">Tap the switch (or the moon/sun in the header) to toggle. Your choice is remembered on this device.</p>
-        </div>
+            <p class="mt-3 text-[11px] text-[var(--ss-body)]">Tap the switch (or the moon/sun in the header) to toggle. Your choice is remembered on this device.</p>
+        </x-ui.card>
 
         <!-- PaymentPoint VA -->
-        <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-            <p class="text-sm font-extrabold text-slate-800 dark:text-white">PaymentPoint Funding Account</p>
+        <x-ui.card>
+            <p class="text-sm font-extrabold text-[var(--ss-ink)]">PaymentPoint Funding Account</p>
             @if ($va)
-                <p class="ss-num mt-2 text-xl font-extrabold tracking-wide text-brand-800 dark:text-brand-300">{{ $va->account_number }}</p>
-                <p class="text-xs text-[var(--color-body)]">{{ $va->bank_name }} · {{ $va->account_name }}</p>
+                <p class="ss-num mt-2 break-all text-xl font-extrabold tracking-wide text-[var(--ss-ink)]">{{ $va->account_number }}</p>
+                <p class="break-words text-xs text-[var(--ss-body)]">{{ $va->bank_name }} · {{ $va->account_name }}</p>
             @else
-                <p class="mt-2 text-xs text-[var(--color-body)]">Not provisioned yet.</p>
+                <p class="mt-2 text-xs text-[var(--ss-body)]">Not provisioned yet.</p>
             @endif
-        </div>
+        </x-ui.card>
     </div>
 
     <!-- Identity: name / phone -->
-    <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <p class="text-sm font-extrabold text-slate-800 dark:text-white">Name &amp; phone</p>
+    <x-ui.card>
+        <p class="text-sm font-extrabold text-[var(--ss-ink)]">Name &amp; phone</p>
         <form method="POST" action="{{ route('profile.update') }}" class="mt-3 grid gap-3 sm:grid-cols-3">
             @csrf
             <div class="sm:col-span-2">
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Full name</label>
-                <input name="name" required maxlength="120" value="{{ $user->name }}"
-                       class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('name') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
+                <x-ui.input name="name" label="Full name" required maxlength="120" :value="$user->name" />
             </div>
-            <div>
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Phone</label>
-                <input name="phone" required inputmode="numeric" maxlength="11" value="{{ $user->phone }}"
-                       class="ss-num mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('phone') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
-            </div>
+            <x-ui.input name="phone" label="Phone" required inputmode="numeric" maxlength="11"
+                        :value="$user->phone" class="ss-num" />
             <div class="sm:col-span-3">
-                <button class="rounded-xl bg-brand-800 px-6 py-3 text-sm font-bold text-white hover:bg-brand-900">Save changes</button>
+                <x-ui.button type="submit" variant="secondary">Save changes</x-ui.button>
             </div>
         </form>
-    </div>
+    </x-ui.card>
 
     <!-- Email change (re-verifies) -->
-    <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <p class="text-sm font-extrabold text-slate-800 dark:text-white">Email address</p>
-        <p class="mt-0.5 text-xs text-[var(--color-body)]">Changing your email signs the new address in immediately but <b>locks funding &amp; purchases</b> until you verify it (we'll email a link).</p>
+    <x-ui.card>
+        <p class="text-sm font-extrabold text-[var(--ss-ink)]">Email address</p>
+        <p class="mt-0.5 text-xs text-[var(--ss-body)]">Changing your email signs the new address in immediately but <b>locks funding &amp; purchases</b> until you verify it (we'll email a link).</p>
         <form method="POST" action="{{ route('profile.email') }}" class="mt-3 grid gap-3 sm:grid-cols-3">
             @csrf
             <div class="sm:col-span-2">
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">New email</label>
-                <input type="email" name="email" required value="{{ $user->email }}"
-                       class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('email') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
+                <x-ui.input name="email" type="email" label="New email" required :value="$user->email" />
             </div>
-            <div>
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Current password</label>
-                <input type="password" name="password" required
-                       class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('password') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
-            </div>
+            <x-ui.input name="password" type="password" label="Current password" required autocomplete="current-password" />
             <div class="sm:col-span-3">
-                <button class="rounded-xl bg-brand-800 px-6 py-3 text-sm font-bold text-white hover:bg-brand-900">Change email</button>
+                <x-ui.button type="submit" variant="secondary">Change email</x-ui.button>
             </div>
         </form>
-    </div>
+    </x-ui.card>
 
     <!-- Password change -->
-    <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <p class="text-sm font-extrabold text-slate-800 dark:text-white">Password</p>
+    <x-ui.card>
+        <p class="text-sm font-extrabold text-[var(--ss-ink)]">Password</p>
         <form method="POST" action="{{ route('profile.password') }}" class="mt-3 grid gap-3 sm:grid-cols-3">
             @csrf
-            <div>
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Current password</label>
-                <input type="password" name="current_password" required
-                       class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('current_password') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
-            </div>
-            <div>
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">New password</label>
-                <input type="password" name="password" required
-                       class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-                @error('password') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
-            </div>
-            <div>
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Confirm new password</label>
-                <input type="password" name="password_confirmation" required
-                       class="mt-1 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-500 dark:bg-slate-800">
-            </div>
+            <x-ui.input name="current_password" type="password" label="Current password" required autocomplete="current-password" />
+            <x-ui.input name="password" type="password" label="New password" required autocomplete="new-password" />
+            <x-ui.input name="password_confirmation" type="password" label="Confirm new password" required autocomplete="new-password" />
             <div class="sm:col-span-3">
-                <button class="rounded-xl bg-brand-800 px-6 py-3 text-sm font-bold text-white hover:bg-brand-900">Update password</button>
+                <x-ui.button type="submit" variant="secondary">Update password</x-ui.button>
             </div>
         </form>
-    </div>
+    </x-ui.card>
 
     <!-- Fingerprint Login -->
-    <div class="flex items-center gap-4 rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-green-50 text-lg dark:bg-green-500/10">🔐</span>
-        <div class="flex-1">
-            <p class="text-sm font-extrabold text-slate-800 dark:text-white">Fingerprint Login</p>
-            <p class="text-xs text-[var(--color-body)]">{{ $user->hasWebAuthn() ? $user->webauthnCredentials()->count().' device(s) registered' : 'Secure login with Face ID / Touch ID / Fingerprint' }}</p>
+    <x-ui.card>
+        <div class="flex flex-wrap items-center gap-4">
+            <span class="flex h-11 w-11 items-center justify-center rounded-[var(--ss-radius-md)] bg-[var(--ss-primary-soft)] text-lg" aria-hidden="true">🔐</span>
+            <div class="min-w-0 flex-1">
+                <p class="text-sm font-extrabold text-[var(--ss-ink)]">Fingerprint Login</p>
+                <p class="text-xs text-[var(--ss-body)]">{{ $user->hasWebAuthn() ? $user->webauthnCredentials()->count().' device(s) registered' : 'Secure login with Face ID / Touch ID / Fingerprint' }}</p>
+            </div>
+            <x-ui.button :href="route('profile.webauthn')" :variant="$user->hasWebAuthn() ? 'primary' : 'secondary'">{{ $user->hasWebAuthn() ? 'Manage' : 'Enable' }} →</x-ui.button>
         </div>
-        <a href="{{ route('profile.webauthn') }}" class="rounded-xl {{ $user->hasWebAuthn() ? 'bg-green-600' : 'bg-brand-800' }} px-4 py-2.5 text-xs font-bold text-white hover:opacity-90">{{ $user->hasWebAuthn() ? 'Manage' : 'Enable' }} →</a>
-    </div>
+    </x-ui.card>
 
     <!-- Saved beneficiaries -->
-    <div class="flex items-center gap-4 rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-lg dark:bg-brand-500/10">👥</span>
-        <div class="flex-1">
-            <p class="text-sm font-extrabold text-slate-800 dark:text-white">Saved beneficiaries</p>
-            <p class="text-xs text-[var(--color-body)]">{{ $beneficiaryCount }} saved quick-select numbers.</p>
+    <x-ui.card>
+        <div class="flex flex-wrap items-center gap-4">
+            <span class="flex h-11 w-11 items-center justify-center rounded-[var(--ss-radius-md)] bg-[var(--ss-trust-soft)] text-lg" aria-hidden="true">👥</span>
+            <div class="min-w-0 flex-1">
+                <p class="text-sm font-extrabold text-[var(--ss-ink)]">Saved beneficiaries</p>
+                <p class="text-xs text-[var(--ss-body)]">{{ $beneficiaryCount }} saved quick-select numbers.</p>
+            </div>
+            <x-ui.button :href="route('beneficiaries.index')" variant="secondary">Manage →</x-ui.button>
         </div>
-        <a href="{{ route('beneficiaries.index') }}" class="rounded-xl bg-brand-800 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-900">Manage →</a>
-    </div>
+    </x-ui.card>
 
     <!-- Change PIN -->
-    <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <p class="text-sm font-extrabold text-slate-800 dark:text-white">Change Transaction PIN</p>
-        <p class="text-xs text-[var(--color-body)]">Used to authorise every purchase.</p>
+    <x-ui.card>
+        <p class="text-sm font-extrabold text-[var(--ss-ink)]">Change Transaction PIN</p>
+        <p class="text-xs text-[var(--ss-body)]">Used to authorise every purchase.</p>
 
         {{-- Security explainer: why password + current PIN --}}
-        <div class="mt-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-xs leading-relaxed text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-200" role="note">
+        <div class="mt-3 rounded-[var(--ss-radius-md)] bg-[var(--ss-trust-soft)] p-4 text-xs leading-relaxed text-[var(--ss-trust-ink)]" role="note">
             <p class="font-extrabold">Why we ask for your password AND your current PIN</p>
             <p class="mt-1">
                 Your 4-digit PIN alone could be changed by anyone holding your unlocked phone.
@@ -175,35 +155,22 @@
         <form method="POST" action="{{ route('profile.pin') }}" class="mt-4 grid gap-4 sm:grid-cols-3">
             @csrf
             <div class="sm:col-span-3">
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Account Password</label>
-                <input type="password" name="current_password" autocomplete="current-password" required
-                       class="mt-1.5 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
-                @error('current_password') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
+                <x-ui.input name="current_password" type="password" label="Account Password"
+                            autocomplete="current-password" required />
             </div>
-            <div>
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Current PIN</label>
-                <input type="password" name="current_pin" maxlength="4" inputmode="numeric" autocomplete="current-password" required
-                       oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) this.form.elements['transaction_pin'].focus()"
-                       class="ss-num mt-1.5 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm tracking-[0.5em] outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
-                @error('current_pin') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
-            </div>
-            <div>
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">New PIN</label>
-                <input type="password" name="transaction_pin" maxlength="4" inputmode="numeric" autocomplete="new-password" required
-                       oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) this.form.elements['transaction_pin_confirmation'].focus()"
-                       class="ss-num mt-1.5 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm tracking-[0.5em] outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
-                @error('transaction_pin') <p class="mt-1 text-xs font-semibold text-rose-500 dark:text-rose-300">{{ $message }}</p> @enderror
-            </div>
-            <div>
-                <label class="text-xs font-bold text-slate-500 dark:text-slate-300">Confirm new PIN</label>
-                <input type="password" name="transaction_pin_confirmation" maxlength="4" inputmode="numeric" autocomplete="new-password" required
-                       oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)"
-                       class="ss-num mt-1.5 w-full rounded-xl border-0 bg-slate-100 px-4 py-3 text-sm tracking-[0.5em] outline-none ring-1 ring-transparent focus:ring-accent-500 dark:bg-slate-800">
-            </div>
+            <x-ui.input name="current_pin" type="password" label="Current PIN" maxlength="4" inputmode="numeric"
+                        autocomplete="current-password" required class="ss-num tracking-[0.5em]"
+                        oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) this.form.elements['transaction_pin'].focus()" />
+            <x-ui.input name="transaction_pin" type="password" label="New PIN" maxlength="4" inputmode="numeric"
+                        autocomplete="new-password" required class="ss-num tracking-[0.5em]"
+                        oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) this.form.elements['transaction_pin_confirmation'].focus()" />
+            <x-ui.input name="transaction_pin_confirmation" type="password" label="Confirm new PIN" maxlength="4"
+                        inputmode="numeric" autocomplete="new-password" required class="ss-num tracking-[0.5em]"
+                        oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" />
             <div class="sm:col-span-3">
-                <button class="rounded-xl bg-brand-800 px-6 py-3 text-sm font-bold text-white hover:bg-brand-900">Update PIN</button>
+                <x-ui.button type="submit" variant="secondary">Update PIN</x-ui.button>
             </div>
         </form>
-    </div>
+    </x-ui.card>
 </div>
 @endsection

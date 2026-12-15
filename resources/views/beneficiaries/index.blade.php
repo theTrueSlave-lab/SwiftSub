@@ -4,62 +4,61 @@
 
 @section('content')
 <div class="mx-auto max-w-2xl space-y-4">
-    <a href="{{ route('profile') }}" class="text-xs font-bold text-[var(--color-body)] hover:text-brand-700 dark:hover:text-white">← Profile</a>
+    <a href="{{ route('profile') }}" class="inline-flex min-h-[44px] items-center text-xs font-bold text-[var(--ss-body)] hover:text-[var(--ss-ink)]">← Profile</a>
 
     <div>
-        <h1 class="text-xl font-extrabold text-slate-800 dark:text-white">Saved Beneficiaries</h1>
-        <p class="text-xs text-[var(--color-body)]">Your quick-select numbers (max {{ \App\Models\Beneficiary::MAX_PER_CATEGORY }} per category). Remove any you no longer use.</p>
+        <h1 class="text-xl font-extrabold text-[var(--ss-ink)]">Saved Beneficiaries</h1>
+        <p class="text-xs text-[var(--ss-body)]">Your quick-select numbers (max {{ \App\Models\Beneficiary::MAX_PER_CATEGORY }} per category). Remove any you no longer use.</p>
     </div>
 
     @if (session('purchase.success'))
-        <div class="rounded-2xl bg-accent-50 px-4 py-3 text-xs font-bold text-accent-600 dark:bg-accent-500/10 dark:text-accent-300">{{ session('purchase.success') }}</div>
+        <div class="rounded-[var(--ss-radius-md)] bg-[var(--ss-primary-soft)] px-4 py-3 text-xs font-bold text-[var(--ss-primary-ink)]">{{ session('purchase.success') }}</div>
     @endif
 
     @forelse (['data' => '📶 Data', 'airtime' => '📱 Airtime', 'electricity' => '⚡ Electricity', 'cable' => '📺 Cable TV'] as $cat => $label)
         @php($rows = $grouped->get($cat, collect()))
-        <div class="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900">
-            <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5 dark:border-slate-800">
-                <p class="text-sm font-extrabold text-slate-800 dark:text-white">{{ $label }}</p>
-                <span class="text-[11px] font-bold text-[var(--color-body)]">{{ $rows->count() }}/{{ \App\Models\Beneficiary::MAX_PER_CATEGORY }}</span>
-            </div>
+        <x-ui.card padding="p-0">
+            <x-slot:header>
+                <p class="text-sm font-extrabold text-[var(--ss-ink)]">{{ $label }}</p>
+                <span class="text-[11px] font-bold text-[var(--ss-muted)]">{{ $rows->count() }}/{{ \App\Models\Beneficiary::MAX_PER_CATEGORY }}</span>
+            </x-slot:header>
+
             @if ($rows->isEmpty())
-                <p class="px-5 py-4 text-xs text-[var(--color-body)]">Nothing saved yet — tick "Save this number" during a purchase.</p>
+                <p class="px-5 py-4 text-xs text-[var(--ss-body)]">Nothing saved yet — tick "Save this number" during a purchase.</p>
             @else
-                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                <div class="divide-y divide-[var(--ss-border)]">
                     @foreach ($rows as $b)
-                        <div class="flex items-center gap-3 px-5 py-3">
+                        <div class="flex flex-wrap items-center gap-3 px-5 py-2">
                             <div class="min-w-0 flex-1">
-                                <p class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $b->label }}</p>
-                                <p class="ss-num text-[11px] text-[var(--color-body)]">{{ $b->value }}{{ $b->network_or_provider ? ' · '.\Illuminate\Support\Str::title(str_replace('_', ' ', $b->network_or_provider)) : '' }}</p>
+                                <p class="break-words text-xs font-bold text-[var(--ss-ink)]">{{ $b->label }}</p>
+                                <p class="ss-num break-all text-[11px] text-[var(--ss-body)]">{{ $b->value }}{{ $b->network_or_provider ? ' · '.\Illuminate\Support\Str::title(str_replace('_', ' ', $b->network_or_provider)) : '' }}</p>
                             </div>
                             <form method="POST" action="{{ route('beneficiaries.delete', $b) }}">
                                 @csrf
-                                <button class="rounded-lg bg-rose-50 px-3 py-1.5 text-[11px] font-bold text-rose-500 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300">Remove</button>
+                                <button class="min-h-[44px] rounded-[var(--ss-radius-sm)] bg-[var(--ss-danger-soft)] px-3 text-[11px] font-bold text-[var(--ss-danger-ink)] hover:bg-[var(--ss-danger)] hover:text-[var(--ss-on-danger)]">Remove</button>
                             </form>
                         </div>
                     @endforeach
                 </div>
             @endif
-        </div>
+        </x-ui.card>
     @empty
     @endforelse
 
-    <div class="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <p class="text-sm font-extrabold text-slate-800 dark:text-white">Add one manually</p>
+    <x-ui.card>
+        <p class="text-sm font-extrabold text-[var(--ss-ink)]">Add one manually</p>
         <form method="POST" action="{{ route('beneficiaries.store') }}" class="mt-3 grid gap-2 sm:grid-cols-4">
             @csrf
-            <select name="category" class="rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs font-bold outline-none dark:bg-slate-800">
+            <x-ui.select name="category" aria-label="Beneficiary category">
                 @foreach (\App\Models\Beneficiary::CATEGORIES as $c)
                     <option value="{{ $c }}">{{ ucfirst($c) }}</option>
                 @endforeach
-            </select>
-            <input name="label" required maxlength="60" placeholder="Label (e.g. Mum)"
-                   class="rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs outline-none dark:bg-slate-800">
-            <input name="value" required inputmode="numeric" placeholder="Number"
-                   class="ss-num rounded-xl border-0 bg-slate-100 px-3 py-2.5 text-xs outline-none dark:bg-slate-800">
-            <button class="rounded-xl bg-accent-500 text-xs font-bold text-white hover:bg-accent-600">Save</button>
-            @error('value') <p class="text-[11px] font-semibold text-rose-500 sm:col-span-4 dark:text-rose-300">{{ $message }}</p> @enderror
+            </x-ui.select>
+            <x-ui.input name="label" label="" placeholder="Label (e.g. Mum)" required maxlength="60" />
+            <x-ui.input name="value" label="" placeholder="Number" required inputmode="numeric" class="ss-num" />
+            <x-ui.button type="submit" class="w-full self-end">Save</x-ui.button>
+            @error('value') <p class="text-[11px] font-semibold text-[var(--ss-danger-ink)] sm:col-span-4">{{ $message }}</p> @enderror
         </form>
-    </div>
+    </x-ui.card>
 </div>
 @endsection

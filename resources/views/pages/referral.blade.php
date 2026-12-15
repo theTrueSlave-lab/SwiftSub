@@ -5,125 +5,138 @@
 @section('content')
 <div class="mx-auto max-w-4xl">
     <div class="mb-6">
-        <h1 class="text-2xl font-extrabold text-slate-800 dark:text-white">Refer & Earn</h1>
-        <p class="text-sm text-[var(--color-body)]">Invite friends, earn ₦90 instantly + 5% of their funding for 30 days</p>
+        <h1 class="text-2xl font-extrabold text-[var(--ss-ink)]">Refer &amp; Earn</h1>
+        <p class="text-sm text-[var(--ss-body)]">Invite friends, earn ₦90 instantly + 5% of their funding for 30 days</p>
     </div>
 
     <!-- Referral Link Card -->
-    <div class="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-50 to-white p-6 shadow-card dark:from-amber-500/10 dark:to-slate-900">
+    <x-ui.card>
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-amber-600">Your Referral Code</p>
-                <p class="mt-1 text-2xl font-extrabold tracking-wider text-slate-800 dark:text-white">{{ $stats['referral_code'] }}</p>
-                <p class="mt-2 text-xs text-[var(--color-body)]">Share this link:</p>
-                <p class="mt-1 break-all rounded-xl bg-white px-3 py-2 text-xs font-bold text-brand-800 dark:bg-slate-800 dark:text-white border border-slate-200 dark:border-slate-700">{{ $stats['referral_link'] }}</p>
+            <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ss-warning-ink)]">Your Referral Code</p>
+                <p class="ss-num mt-1 break-all text-2xl font-extrabold tracking-wider text-[var(--ss-ink)]">{{ $stats['referral_code'] }}</p>
+                <p class="mt-2 text-xs text-[var(--ss-body)]">Share this link:</p>
+                <p class="mt-1 min-w-0 break-all rounded-[var(--ss-radius-md)] border border-[var(--ss-border)] bg-[var(--ss-surface-2)] px-3 py-2 text-xs font-bold text-[var(--ss-ink)]">{{ $stats['referral_link'] }}</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button x-data="copier" @click="copy('{{ $stats['referral_link'] }}')" class="rounded-xl bg-brand-800 px-5 py-3 text-xs font-bold text-white hover:bg-brand-900 shadow-float" x-text="copied ? 'Copied ✓' : 'Copy Link'">Copy Link</button>
-                <a href="https://wa.me/?text={{ urlencode('Join SwiftSub and get cheap data! Use my referral link: '.$stats['referral_link']) }}" target="_blank" class="rounded-xl bg-accent-500 px-5 py-3 text-xs font-bold text-white hover:bg-accent-600 shadow-float">Share on WhatsApp</a>
+                <button x-data="copier" @click="copy('{{ $stats['referral_link'] }}')"
+                        class="ss-btn ss-btn-primary shadow-float" x-text="copied ? 'Copied ✓' : 'Copy Link'">Copy Link</button>
+                {{-- Brand exception: WhatsApp green is isolated to this share action; --ss-on-whatsapp keeps AA in both modes. --}}
+                <a href="https://wa.me/?text={{ urlencode('Join SwiftSub and get cheap data! Use my referral link: '.$stats['referral_link']) }}" target="_blank" rel="noopener"
+                   class="ss-btn bg-[var(--ss-whatsapp)] text-[var(--ss-on-whatsapp)] shadow-float hover:brightness-95">
+                    Share on WhatsApp
+                </a>
             </div>
         </div>
-        <div class="mt-4 grid grid-cols-3 gap-3">
-            <div class="rounded-2xl bg-white p-4 text-center dark:bg-slate-800">
-                <p class="text-[11px] font-bold uppercase text-[var(--color-body)]">Total Referred</p>
-                <p class="mt-1 text-xl font-extrabold text-slate-800 dark:text-white">{{ $stats['total_referred'] }}</p>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="min-w-0 rounded-[var(--ss-radius-md)] bg-[var(--ss-surface-2)] p-4 text-center">
+                <p class="text-[11px] font-bold uppercase text-[var(--ss-muted)]">Total Referred</p>
+                <p class="mt-1 text-xl font-extrabold text-[var(--ss-ink)]">{{ $stats['total_referred'] }}</p>
             </div>
-            <div class="rounded-2xl bg-white p-4 text-center dark:bg-slate-800">
-                <p class="text-[11px] font-bold uppercase text-[var(--color-body)]">Total Earned</p>
-                <p class="mt-1 text-xl font-extrabold text-green-600">₦{{ number_format($stats['total_earnings'], 2) }}</p>
+            <div class="min-w-0 rounded-[var(--ss-radius-md)] bg-[var(--ss-surface-2)] p-4 text-center">
+                <p class="text-[11px] font-bold uppercase text-[var(--ss-muted)]">Total Earned</p>
+                <p class="mt-1"><x-ui.money :amount="$stats['total_earnings']" class="text-xl font-extrabold text-[var(--ss-primary-ink)]" /></p>
             </div>
-            <div class="rounded-2xl bg-white p-4 text-center dark:bg-slate-800">
-                <p class="text-[11px] font-bold uppercase text-[var(--color-body)]">Pending 5% Bonus</p>
-                <p class="mt-1 text-xl font-extrabold text-amber-600">{{ $stats['pending_monthly'] }}</p>
+            <div class="min-w-0 rounded-[var(--ss-radius-md)] bg-[var(--ss-surface-2)] p-4 text-center">
+                <p class="text-[11px] font-bold uppercase text-[var(--ss-muted)]">Pending 5% Bonus</p>
+                <p class="mt-1 text-xl font-extrabold text-[var(--ss-warning-ink)]">{{ $stats['pending_monthly'] }}</p>
             </div>
         </div>
-    </div>
+    </x-ui.card>
 
     <!-- How it works -->
-    <div class="mt-6 rounded-3xl border border-slate-200/70 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <h2 class="text-sm font-extrabold text-slate-800 dark:text-white">How it works</h2>
+    <x-ui.card class="mt-6">
+        <h2 class="text-sm font-extrabold text-[var(--ss-ink)]">How it works</h2>
         <div class="mt-4 grid gap-4 sm:grid-cols-3">
             <div class="flex gap-3">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-800 text-xs font-bold text-white">1</span>
-                <div>
-                    <p class="text-xs font-bold text-slate-800 dark:text-white">Share your link</p>
-                    <p class="text-[11px] text-[var(--color-body)]">Your friend registers using your referral code/link</p>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ss-brand)] text-xs font-bold text-[var(--ss-on-brand)]">1</span>
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-[var(--ss-ink)]">Share your link</p>
+                    <p class="text-[11px] text-[var(--ss-body)]">Your friend registers using your referral code/link</p>
                 </div>
             </div>
             <div class="flex gap-3">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-500 text-xs font-bold text-white">2</span>
-                <div>
-                    <p class="text-xs font-bold text-slate-800 dark:text-white">They fund wallet</p>
-                    <p class="text-[11px] text-[var(--color-body)]">When they fund min ₦100, you get <span class="font-bold text-green-600">₦90 instantly</span></p>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ss-primary)] text-xs font-bold text-[var(--ss-on-primary)]">2</span>
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-[var(--ss-ink)]">They fund wallet</p>
+                    <p class="text-[11px] text-[var(--ss-body)]">When they fund min ₦100, you get <span class="font-bold text-[var(--ss-primary-ink)]">₦90 instantly</span></p>
                 </div>
             </div>
             <div class="flex gap-3">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white">3</span>
-                <div>
-                    <p class="text-xs font-bold text-slate-800 dark:text-white">Earn 5% monthly</p>
-                    <p class="text-[11px] text-[var(--color-body)]">After 30 days, you get <span class="font-bold text-amber-600">5% of their total funding</span> in first 30 days</p>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ss-warning-fill)] text-xs font-bold text-[var(--ss-on-warning)]">3</span>
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-[var(--ss-ink)]">Earn 5% monthly</p>
+                    <p class="text-[11px] text-[var(--ss-body)]">After 30 days, you get <span class="font-bold text-[var(--ss-warning-ink)]">5% of their total funding</span> in first 30 days</p>
                 </div>
             </div>
         </div>
-    </div>
+    </x-ui.card>
 
     <!-- Earnings history -->
-    <div class="mt-6 rounded-3xl border border-slate-200/70 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <h2 class="text-sm font-extrabold text-slate-800 dark:text-white">Recent Earnings</h2>
+    <x-ui.card class="mt-6">
+        <h2 class="text-sm font-extrabold text-[var(--ss-ink)]">Recent Earnings</h2>
         @if($stats['earnings']->isEmpty())
-            <p class="mt-4 text-center text-xs text-[var(--color-body)]">No earnings yet — share your link to start earning!</p>
+            <p class="mt-4 text-center text-xs text-[var(--ss-body)]">No earnings yet — share your link to start earning!</p>
         @else
             <div class="mt-4 space-y-2">
                 @foreach($stats['earnings'] as $earn)
-                    <div class="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-800/60">
-                        <div>
-                            <p class="text-xs font-bold text-slate-800 dark:text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2 rounded-[var(--ss-radius-md)] bg-[var(--ss-surface-2)] px-4 py-3">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-[var(--ss-ink)]">
                                 @if($earn->type === 'signup_bonus') 🎉 ₦90 Signup Bonus @else 💰 5% Monthly Bonus @endif
                             </p>
-                            <p class="text-[11px] text-[var(--color-body)]">{{ $earn->description }} • {{ $earn->created_at->diffForHumans() }}</p>
+                            <p class="break-words text-[11px] text-[var(--ss-body)]">{{ $earn->description }} • {{ $earn->created_at->diffForHumans() }}</p>
                         </div>
-                        <p class="text-sm font-extrabold text-green-600">+₦{{ number_format($earn->amount, 2) }}</p>
+                        <p class="shrink-0 text-sm font-extrabold text-[var(--ss-primary-ink)]">+<x-ui.money :amount="$earn->amount" /></p>
                     </div>
                 @endforeach
             </div>
         @endif
-    </div>
+    </x-ui.card>
 
     <!-- Referred users -->
-    <div class="mt-6 rounded-3xl border border-slate-200/70 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
-        <h2 class="text-sm font-extrabold text-slate-800 dark:text-white">People You Referred ({{ $stats['total_referred'] }})</h2>
+    <x-ui.card class="mt-6">
+        <h2 class="text-sm font-extrabold text-[var(--ss-ink)]">People You Referred ({{ $stats['total_referred'] }})</h2>
         @if($stats['referrals']->isEmpty())
-            <p class="mt-4 text-center text-xs text-[var(--color-body)]">You haven't referred anyone yet</p>
+            <p class="mt-4 text-center text-xs text-[var(--ss-body)]">You haven't referred anyone yet</p>
         @else
-            <div class="mt-4 overflow-x-auto">
-                <table class="w-full text-left text-xs">
+            <x-ui.table-region label="Referred users" class="mt-4">
+                <table class="min-w-[640px] text-left text-xs">
                     <thead>
-                        <tr class="border-b border-slate-100 text-[11px] uppercase text-[var(--color-body)] dark:border-slate-800">
-                            <th class="pb-2">User</th>
-                            <th class="pb-2">Joined</th>
-                            <th class="pb-2">₦90 Bonus</th>
-                            <th class="pb-2">5% Bonus</th>
-                            <th class="pb-2">Total Funded (30d)</th>
+                        <tr>
+                            <th>User</th>
+                            <th>Joined</th>
+                            <th>₦90 Bonus</th>
+                            <th>5% Bonus</th>
+                            <th>Total Funded (30d)</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($stats['referrals'] as $ref)
-                            <tr class="border-b border-slate-50 dark:border-slate-800/50">
-                                <td class="py-3 font-bold text-slate-700 dark:text-slate-200">{{ $ref->referred->name ?? 'User #'.$ref->referred_id }}<br><span class="text-[11px] font-normal text-[var(--color-body)]">{{ $ref->referred->email ?? '' }}</span></td>
-                                <td class="py-3 text-slate-500">{{ $ref->created_at->format('M d, Y') }}</td>
-                                <td class="py-3">
-                                    @if($ref->signup_bonus_credited) <span class="rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-bold text-green-600">Paid</span> @else <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-600">Pending funding</span> @endif
+                            <tr>
+                                <td class="font-bold text-[var(--ss-ink)]">{{ $ref->referred->name ?? 'User #'.$ref->referred_id }}<br><span class="text-[11px] font-normal text-[var(--ss-body)]">{{ $ref->referred->email ?? '' }}</span></td>
+                                <td class="whitespace-nowrap text-[var(--ss-body)]">{{ $ref->created_at->format('M d, Y') }}</td>
+                                <td>
+                                    @if($ref->signup_bonus_credited)
+                                        <span class="ss-pill ss-pill-success">Paid</span>
+                                    @else
+                                        <span class="ss-pill ss-pill-warning">Pending funding</span>
+                                    @endif
                                 </td>
-                                <td class="py-3">
-                                    @if($ref->monthly_bonus_credited) <span class="rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-bold text-green-600">₦{{ number_format($ref->monthly_bonus_amount, 0) }}</span> @else <span class="text-[11px] text-[var(--color-body)]">Due {{ $ref->eligible_for_monthly_at?->diffForHumans() }}</span> @endif
+                                <td>
+                                    @if($ref->monthly_bonus_credited)
+                                        <span class="ss-pill ss-pill-success">₦{{ number_format($ref->monthly_bonus_amount, 0) }}</span>
+                                    @else
+                                        <span class="text-[11px] text-[var(--ss-body)]">Due {{ $ref->eligible_for_monthly_at?->diffForHumans() }}</span>
+                                    @endif
                                 </td>
-                                <td class="py-3 font-bold">₦{{ number_format($ref->total_funded_first_30_days, 2) }}</td>
+                                <td class="ss-num whitespace-nowrap font-bold text-[var(--ss-ink)]"><x-ui.money :amount="$ref->total_funded_first_30_days" /></td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
-            </div>
+            </x-ui.table-region>
         @endif
-    </div>
+    </x-ui.card>
 </div>
 @endsection

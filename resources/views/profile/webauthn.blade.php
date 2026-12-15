@@ -5,13 +5,13 @@
 @section('content')
 <div class="mx-auto max-w-3xl space-y-5">
     <div>
-        <h1 class="text-xl font-extrabold text-[var(--color-ink)]">Fingerprint Login</h1>
-        <p class="text-xs text-[var(--color-body)]">Use Face ID, Touch ID or fingerprint to log in securely — no password needed.</p>
+        <h1 class="text-xl font-extrabold text-[var(--ss-ink)]">Fingerprint Login</h1>
+        <p class="text-xs text-[var(--ss-body)]">Use Face ID, Touch ID or fingerprint to log in securely — no password needed.</p>
     </div>
 
     <x-ui.card>
         <div class="flex items-start gap-4">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-800 text-white" aria-hidden="true">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--ss-radius-md)] bg-[var(--ss-brand)] text-[var(--ss-on-brand)]" aria-hidden="true">
                 <svg viewBox="0 0 100 100" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M56.00 55.50A3.5 4.5 0 1 1 54.25 56.10"/>
                     <path d="M51.58 69.34A10 11 0 1 1 63.66 53.50"/>
@@ -33,37 +33,37 @@
                 </svg>
             </span>
             <div class="min-w-0 flex-1">
-                <p class="text-sm font-extrabold text-[var(--color-ink)]">Enable fingerprint on this device</p>
-                <p class="mt-1 text-xs text-[var(--color-body)]">Works on Android Chrome (fingerprint) and iPhone Safari (Face ID). Your biometrics never leave the device.</p>
+                <p class="text-sm font-extrabold text-[var(--ss-ink)]">Enable fingerprint on this device</p>
+                <p class="mt-1 text-xs text-[var(--ss-body)]">Works on Android Chrome (fingerprint) and iPhone Safari (Face ID). Your biometrics never leave the device.</p>
 
                 <div class="mt-4 flex flex-wrap gap-3">
                     <x-ui.button type="button" id="webauthn-register-btn">Enable Fingerprint</x-ui.button>
-                    <a href="{{ route('profile') }}" class="tap-target inline-flex items-center rounded-xl bg-slate-100 px-6 py-3 text-sm font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Back</a>
+                    <x-ui.button :href="route('profile')" variant="outline">Back</x-ui.button>
                 </div>
 
-                <p id="passkey-status" role="status" aria-live="polite" class="mt-3 min-h-[20px] text-xs font-bold text-slate-600 dark:text-slate-300"></p>
+                <p id="passkey-status" role="status" aria-live="polite" class="mt-3 min-h-[20px] text-xs font-bold text-[var(--ss-body)]"></p>
             </div>
         </div>
     </x-ui.card>
 
     <x-ui.card>
-        <p class="text-sm font-extrabold text-[var(--color-ink)]">Registered devices ({{ $credentials->count() }})</p>
+        <p class="text-sm font-extrabold text-[var(--ss-ink)]">Registered devices ({{ $credentials->count() }})</p>
 
         <div class="mt-4 space-y-3">
             @forelse($credentials as $cred)
-                <div class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
+                <div class="flex flex-wrap items-center justify-between gap-3 rounded-[var(--ss-radius-md)] bg-[var(--ss-surface-2)] p-4">
                     <div class="flex min-w-0 items-center gap-3">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-lg shadow-sm dark:bg-slate-900" aria-hidden="true">📱</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-[var(--ss-radius-sm)] bg-[var(--ss-surface)] text-lg shadow-sm" aria-hidden="true">📱</span>
                         <div class="min-w-0">
-                            <p class="truncate text-sm font-bold text-[var(--color-ink)]">{{ Str::limit($cred->device_name, 40) }}</p>
-                            <p class="text-[11px] text-[var(--color-body)]">Added {{ $cred->created_at->diffForHumans() }}</p>
+                            <p class="truncate text-sm font-bold text-[var(--ss-ink)]">{{ Str::limit($cred->device_name, 40) }}</p>
+                            <p class="text-[11px] text-[var(--ss-body)]">Added {{ $cred->created_at->diffForHumans() }}</p>
                         </div>
                     </div>
                     <button type="button" data-remove-passkey="{{ $cred->id }}"
-                            class="tap-target rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-600 dark:bg-rose-500/15 dark:text-rose-300">Remove</button>
+                            class="min-h-[44px] rounded-[var(--ss-radius-sm)] bg-[var(--ss-danger-soft)] px-3 text-xs font-bold text-[var(--ss-danger-ink)] hover:bg-[var(--ss-danger)] hover:text-[var(--ss-on-danger)]">Remove</button>
                 </div>
             @empty
-                <p class="rounded-2xl bg-amber-50 p-4 text-xs text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
+                <p class="rounded-[var(--ss-radius-md)] bg-[var(--ss-warning-soft)] p-4 text-xs text-[var(--ss-warning-ink)]">
                     No fingerprint registered yet. Tap “Enable Fingerprint” above (Android Chrome or iPhone Safari).
                 </p>
             @endforelse
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!status) return;
         status.textContent = message;
         status.className = 'mt-3 min-h-[20px] text-xs font-bold ' +
-            (tone === 'error' ? 'text-rose-600' : tone === 'ok' ? 'text-emerald-600' : 'text-slate-600 dark:text-slate-300');
+            (tone === 'error' ? 'text-[var(--ss-danger-ink)]' : tone === 'ok' ? 'text-[var(--ss-primary-ink)]' : 'text-[var(--ss-body)]');
     };
 
     if (registerBtn) {

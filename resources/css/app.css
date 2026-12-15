@@ -169,6 +169,7 @@
     --ss-focus: #126e3c;
     --ss-focus-offset: #ffffff;
     --ss-whatsapp: #25D366; /* brand exception: WhatsApp entry point only */
+    --ss-on-whatsapp: #0f172a; /* dark ink on WhatsApp green: 9.4:1, same in both modes */
 
     /* Code surfaces (API docs, curl/JSON snippets). Always dark, in both
        modes, like a terminal: the panel is the same surface in Light and

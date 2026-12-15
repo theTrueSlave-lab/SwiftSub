@@ -275,7 +275,7 @@
         </div>
         <div class="divide-y divide-[var(--ss-border)]">
             @foreach ($waNumbers as $i => $number)
-                <a href="{{ $waSettings->waLink($number) }}" target="_blank" rel="noopener"
+                <a href="{{ $waSettings->waLink($number) }}" target="_blank" rel="noopener noreferrer"
                    class="flex min-h-[44px] items-center gap-3 px-5 py-3.5 transition hover:bg-[var(--ss-surface-2)]">
                     <span class="ss-num flex h-9 w-9 items-center justify-center rounded-[var(--ss-radius-md)] bg-[var(--ss-whatsapp)]/15 text-xs font-extrabold text-[var(--ss-primary-ink)]">WA</span>
                     <div class="min-w-0 flex-1">

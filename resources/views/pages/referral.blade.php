@@ -22,7 +22,7 @@
                 <button x-data="copier" @click="copy('{{ $stats['referral_link'] }}')"
                         class="ss-btn ss-btn-primary shadow-float" x-text="copied ? 'Copied ✓' : 'Copy Link'">Copy Link</button>
                 {{-- Brand exception: WhatsApp green is isolated to this share action; --ss-on-whatsapp keeps AA in both modes. --}}
-                <a href="https://wa.me/?text={{ urlencode('Join SwiftSub and get cheap data! Use my referral link: '.$stats['referral_link']) }}" target="_blank" rel="noopener"
+                <a href="https://wa.me/?text={{ urlencode('Join SwiftSub and get cheap data! Use my referral link: '.$stats['referral_link']) }}" target="_blank" rel="noopener noreferrer"
                    class="ss-btn bg-[var(--ss-whatsapp)] text-[var(--ss-on-whatsapp)] shadow-float hover:brightness-95">
                     Share on WhatsApp
                 </a>
